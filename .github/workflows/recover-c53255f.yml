@@ -1,0 +1,186 @@
+name: v0.4.1rc1 원본 Git 이력 일회 전송 및 네이티브 검증
+on:
+  push:
+    branches: [recovery/transport-c53255f]
+    paths: [".github/workflows/recover-c53255f.yml"]
+permissions: {}
+jobs:
+  transfer:
+    name: 고정한 원본 커밋 전송
+    if: github.repository == 'jhchoi0309/Project-CHIRON' && github.ref == 'refs/heads/recovery/transport-c53255f' && github.event.before == '87bf217823116611f82271c88b9ed81d85b5f05a' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 87bf217823116611f82271c88b9ed81d85b5f05a
+          fetch-depth: 1
+      - name: 지문과 양쪽 부모를 대조하고 새 브랜치로 일반 전송
+        shell: bash
+        env:
+          BASE: 87bf217823116611f82271c88b9ed81d85b5f05a
+          TIP: c53255f93e69df36a2a8daefdad56eaf6ba267ee
+          TREE: 93e12f3f2feea47cb7d6f23144d6d5a6576c92f1
+          TARGET: refs/heads/recovery/v041rc1-verified-20261205
+          DELTA: cf9b9839907ec103dc471bbf38d94cfd2c33a55f440b05c6b85393496aa4e078
+        run: |
+          set -euo pipefail
+          origin_url="$(git remote get-url origin)"
+          test "${origin_url%.git}" = "https://github.com/jhchoi0309/Project-CHIRON"
+          git fetch --unshallow --no-tags origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          git fetch --no-tags origin refs/heads/recovery/transport-c53255f
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git show "$GITHUB_SHA:recovery-input/chiron-delta.bundle" > "$RUNNER_TEMP/chiron-delta.bundle"
+          echo "$DELTA  $RUNNER_TEMP/chiron-delta.bundle" | sha256sum -c -
+          git bundle verify "$RUNNER_TEMP/chiron-delta.bundle"
+          test "$(git bundle list-heads "$RUNNER_TEMP/chiron-delta.bundle")" = "$TIP $TARGET"
+          git fetch --no-tags "$RUNNER_TEMP/chiron-delta.bundle" "$TARGET"
+          test "$(git rev-parse FETCH_HEAD)" = "$TIP"
+          test "$(git rev-parse "$TIP^{tree}")" = "$TREE"
+          test "$(git show -s --format=%P "$TIP")" = "f5f2bb213bad3d34f698dcdb361822650897aaa2 491e5d5e54d55c205239a1e20dd1043fceca255f"
+          git merge-base --is-ancestor "$BASE" "$TIP"
+          git diff --exit-code "$BASE" "$TIP" -- .github/workflows/ deploy/be-my-agent/
+          git diff --exit-code 8d0470f1cd02d398e7fee7b6984c560d42a32746 "$TIP" -- src/ scripts/ plugins/ configs/ distribution/ pyproject.toml
+          test -z "$(git ls-remote --heads origin "$TARGET")"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
+          git push origin "$TIP:$TARGET"
+          test "$(git ls-remote origin "$TARGET" | cut -f1)" = "$TIP"
+  native:
+    name: 복구 후보 실기 / ${{ matrix.os }}
+    needs: transfer
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PRODUCT: 8d0470f1cd02d398e7fee7b6984c560d42a32746
+      CHIRON_CI_PYTHON: "3.14"
+      CHIRON_CI_RUNNER: ${{ matrix.os }}
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_NO_CACHE_DIR: "1"
+    steps:
+      - name: 패키지 소스 고정
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 8d0470f1cd02d398e7fee7b6984c560d42a32746
+          persist-credentials: false
+      - name: CPython 준비
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+          architecture: x64
+      - name: 커밋과 러너 확인
+        id: identity
+        shell: python
+        run: |
+          import os, platform, subprocess, sys
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == os.environ["PRODUCT"]
+          assert not subprocess.check_output(["git", "status", "--porcelain"])
+          assert sys.version_info[:2] == (3, 14)
+          assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux"}[os.environ["CHIRON_CI_RUNNER"]]
+          assert platform.machine().lower() in {"x86_64", "amd64"}
+          print(platform.platform(), sys.version, os.environ["PRODUCT"])
+      - name: 공개 v0.4.0의 고정 패키지로 후보 ZIP 및 wheel 재빌드
+        id: build
+        shell: python
+        run: |
+          import hashlib, io, json, os, subprocess, sys, urllib.request, zipfile
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1"
+          root.mkdir()
+          label = "macos-arm64-cp314"
+          mac_house = root / label
+          mac_house.mkdir()
+          url = "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/project-chiron-v0.4.0.zip"
+          with urllib.request.urlopen(url, timeout=60) as response:
+              baseline = response.read(20_000_001)
+          assert hashlib.sha256(baseline).hexdigest() == "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+          prefix = "project-chiron/wheelhouses/" + label + "/"
+          with zipfile.ZipFile(io.BytesIO(baseline)) as archive:
+              for member in archive.namelist():
+                  if member.startswith(prefix) and not member.endswith("/"):
+                      name = member.removeprefix(prefix)
+                      assert Path(name).name == name
+                      (mac_house / name).write_bytes(archive.read(member))
+          subprocess.run([sys.executable, "-m", "pip", "install", "--only-binary=:all:", "setuptools==84.2.1"], check=True)
+          subprocess.run([sys.executable, "scripts/build_distribution.py", "--public", "--revision", os.environ["PRODUCT"],
+                          "--wheelhouse", f"{label}={mac_house}", "--output", str(root / "dist")], check=True)
+          wheel, = (root / "dist").glob("*.whl")
+          bundle, = (root / "dist").glob("*.zip")
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          manifest = json.loads(subprocess.check_output([sys.executable, "scripts/verify_release.py", bundle, "--sha256", digest(bundle)]))
+          assert manifest["git_commit"] == os.environ["PRODUCT"] and manifest["distribution"] == "public-synthetic"
+          result = {"wheel_sha256": digest(wheel), "zip_sha256": digest(bundle),
+                    "wheel_matches_mac": digest(wheel) == "e3dd084be4c21595900a811f017613975b456928c338c1276f60d572c8eaa38e",
+                    "zip_matches_mac": digest(bundle) == "78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9"}
+          print(json.dumps(result))
+          (root / "identity.json").write_text(json.dumps(result), encoding="utf-8")
+      - name: 해당 OS용 고정 의존성으로 실제 설치 후 공개 MCP 7개 호출 및 재연결
+        id: install
+        shell: python
+        run: |
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1"
+          wheel, = (root / "dist").glob("*.whl")
+          house = root / "native-wheels"
+          home = root / "client"
+          (home / ".codex").mkdir(parents=True)
+          data = root / "data"
+          subprocess.run([sys.executable, "scripts/prepare_wheelhouse.py", "--profile", "mcp", "--output", house], check=True)
+          lock = house / "requirements.lock"
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          result = json.loads(subprocess.check_output([sys.executable, "scripts/install.py", "install", "--client", "codex", "--scope", "user",
+                              "--project-dir", root, "--client-home", home, "--data-dir", data, "--prefix", root / "installed",
+                              "--source", wheel, "--sha256", digest(wheel), "--profile", "mcp", "--offline", "--wheelhouse", house,
+                              "--lock-sha256", digest(lock), "--yes", "--json"]))
+          probe = result["public_mcp_probe"]
+          assert result["state"]["version"] == "0.4.1rc1" and probe["ok"] and probe["public_only"]
+          assert len(probe["called_tools"]) == 7 and probe["same_notice_after_reconnect"] and probe["initialized_sessions"] == 2
+          assert not (data / "private.sqlite3").exists()
+          (root / "installed-python.txt").write_text(result["python"], encoding="utf-8")
+          print(json.dumps({k: probe[k] for k in ("called_tools", "protocol_version", "initialized_sessions", "same_notice_after_reconnect")}, ensure_ascii=False))
+      - name: v0.4.0 DB의 명시적 이전과 복원, 권한 범위 및 OS별 파일 권한
+        shell: python
+        run: |
+          import os, subprocess
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1"
+          python = (root / "installed-python.txt").read_text(encoding="utf-8")
+          subprocess.run([python, "-IB", "benchmarks/qualification_readiness/migration.py", "run"], check=True)
+          tests = ["tests.test_qualification_mcp", "tests.test_install.LifecycleTests.test_lifecycle_offline_stable_rollback_repair_and_owned_only"]
+          if os.name == "nt":
+              tests.extend(["tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+                            "tests.test_windows_private_permissions"])
+          else:
+              tests.append("tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove")
+          subprocess.run([python, "-m", "unittest", "-v", *tests], check=True)
+      - name: 저장소의 기존 전체 네이티브 호환성 검사
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        env:
+          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-native-receipts
+        run: python scripts/ci_compatibility.py native
+      - name: 단계별 결과와 미실행 항목 기록
+        if: ${{ always() && steps.identity.outcome == 'success' }}
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "chiron-native-receipts"
+          for name in ("summary", "core-suite", "dev-suite", "remote-socket", "packages", "installation"):
+              path = out / (name + ".json")
+              if not path.exists():
+                  print(name, "검사 결과 없음")
+                  continue
+              result = json.loads(path.read_bytes())
+              if name == "packages":
+                  result = {k: result.get(k) for k in ("git_commit", "version", "wheel_sha256", "repacked_wheel_sha256", "git_archive_sha256")}
+              print(name, json.dumps(result, ensure_ascii=False))
