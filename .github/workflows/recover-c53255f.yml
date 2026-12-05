@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   windows_repro:
-    name: Windows core 실패 및 복구 패키지 지문 진단
+    name: 고정한 원본 ZIP의 Windows 실설치
     permissions:
       contents: read
     runs-on: windows-2025
@@ -40,50 +40,189 @@ jobs:
           assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux"}[os.environ["CHIRON_CI_RUNNER"]]
           assert platform.machine().lower() in {"x86_64", "amd64"}
           print(platform.platform(), sys.version, os.environ["PRODUCT"])
-      - name: Windows 플러그인 런처의 실제 경로 및 소유 영수증 대조
+      - name: 원본 Windows 검증에 사용할 설치 ZIP과 wheel 재현
+        id: exact
         if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         shell: python
         run: |
-          import ctypes, json, os, shutil, subprocess, tempfile, venv
-          from ctypes import wintypes
+          import base64, csv, hashlib, io, json, os, re, subprocess, sys, urllib.request, zipfile, zlib
+          from pathlib import Path
+
+          product = "8d0470f1cd02d398e7fee7b6984c560d42a32746"
+          base_sha = "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+          wheel_sha = "e3dd084be4c21595900a811f017613975b456928c338c1276f60d572c8eaa38e"
+          bundle_sha = "78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9"
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1-exact"
+          root.mkdir()
+          assert subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip() == product
+          base = root / "project-chiron-v0.4.0.zip"
+          with urllib.request.urlopen("https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/project-chiron-v0.4.0.zip",timeout=60) as response:
+              base.write_bytes(response.read(20_000_001))
+          digest = lambda b: hashlib.sha256(b).hexdigest()
+          assert digest(base.read_bytes()) == base_sha
+          sys.path.insert(0,str(Path.cwd() / "scripts"))
+          from build_plugins import source_members
+          from public_distribution import INSTALL_FILES, public_files
+          label = "macos-arm64-cp314"
+          inputs = set(INSTALL_FILES) | {"distribution/public-sample.json","distribution/PUBLIC-README.md","docs/RELEASE-0.4.1rc1.md"}
+          inputs.update(f"configs/wheelhouses/{label}.{ext}" for ext in ("json","lock"))
+          for mapping in source_members().values():
+              inputs.update(mapping.values())
+          names = subprocess.check_output(["git","ls-tree","-r","--name-only",product,"--","src/chiron"],text=True).splitlines()
+          inputs.update(n for n in names if n.endswith(".py") or re.fullmatch(r"src/chiron/migrations/[\w.-]+\.sql",n))
+          source = {n:subprocess.check_output(["git","cat-file","blob",f"{product}:{n}"]) for n in inputs}
+          files = public_files(source,product,(label,))
+          version = "0.4.1rc1"
+          wheel_name = f"project_chiron-{version}-py3-none-any.whl"
+          wheel_rows = json.loads(zlib.decompress(base64.b64decode('eNqtV02P4zYM/S9zbjIzu7MfPQ52B+ihRYHFAj0UhaDIdMKJLGooOR//vrSdZGLZig20l0FG75GiKPKJ/vvObJDJ3SuFDqNSS3+8++V9sdLo0sUtqwJDZDQx9BBdaB9xB2rPGNGt+6D3Fo2OSE4Z8mgpZvGCTF2BS91fMUriKgt6shg2WZjBFcBZeE+8LS3tc4R+UEYzAGciPoGVjrKQ5OOMQUV87CMW0//FsyTNlbgeQzxwhSEMYyNrwbSH0kWFLge+0ipryOA1coJW3kIEByEMAArY2Gkrlm81MoxkhVzRkqTkgu/2yRAiHGICtZWjtDHD3TtokD5i6C8wFBIUatt3UIDB0O7K2kACVdRfQL12FCKaxIec2MT0Rs/VoQxwxLIppL5/sLjGFVqMx9x6c/+DdIBbowM1CK9Ep52REyrynjjW0tsIIcNpGKX0DCUE6TGpXe/T0t0cV4yFkmAkUYPbQ1eyFnmoTayTzEuhqatOGmDoot72TSwZiXCkSyrZQ/rnEnsCjnScI7kuUAEq7QYXR9JEI+2dT5+3OrYZ4lq8Vf2oL1GpYDZQ1DaBmaRR5FxBirYPvdXadhXStu2wzPuEALxDc8NF35hBFzjo28uq9Kz0sFRqMWpruMbY1nFw2odNouAM6zakwZmulKDtrW16Mww7hD0UylGRpDnoRmz6S6eUcrpKVnPYoM+tD/skXFQuo1XnYhGGPHiw0zaBh+kPW7RWBHeHgTitmhPYqIBOn88Ok6fV0A6Sau+wZv962DodWJFUKfEI0lyMNOSYx0Ml7c+0gjH9Jw7jc8EVrmPUZjMm8heKCJdrf6pTurPM8bNfE85COq4vV8xr5YSD6K7PB5gRsitGc1mUD6vRAZ33b2GtTdbYQWxGjhxMZdmoFtM+698XZTu1AGcZ9cq2RVwyJJPRFWtMya5gUUG5m5C+USLasD5p53i59BirGm06fo0RlHS52eZp5+e+Mj5P6jKvujlpkjaSwx5NtmoF9xbnlGntMc/pS/jNA4gmUQSl67iZJK1rzcUka852AWIzv4dbxNDPZ4XvKWDcyYCjHh4el+HNTnA+zOB8nMF5msH5NIPzeQbnywzO1xmcX/OcroxupvBM+TBN+ThNeZqmfJqmfJ6mfJmmfJ2mTKfu8SFLOTcMy9sehknunsZu8gjtLKdXFhZY6TUsyFnRv6KcpG/lu0O7RTd1nizkqX0VNVWd5eJh+bR8ZPO4lHlL37d/wka+C+9PvMX7B5F8+p2PtjjNRK+B3H/3KXoOSzj8ry77U8eUU2Et5KOB7v94+fn8/fnn8yzyX7+9vPw+iynSz0f5UMBmRomHOMsoklcWdmBnW/x4+fbnj+93//wLP4Fr5A==')))
+          old_dist = "project_chiron-0.4.0.dist-info/"
+          dist = f"project_chiron-{version}.dist-info/"
+          wheel_payload = {n.removeprefix("src/"):v for n,v in files.items() if n.startswith("src/chiron/")}
+          with zipfile.ZipFile(base) as old:
+              reference = old.getinfo("project-chiron/RELEASE-MANIFEST.json")
+              with base.open("rb") as stream:
+                  stream.seek(reference.header_offset)
+                  header = stream.read(30)
+                  length = int.from_bytes(header[26:28],"little") + int.from_bytes(header[28:30],"little")
+                  stream.read(length)
+                  expected_deflate = stream.read(reference.compress_size)
+              compressor = zlib.compressobj(9,zlib.DEFLATED,-15)
+              default_deflate_matches = compressor.compress(old.read(reference)) + compressor.flush() == expected_deflate
+              old_wheel = old.read("project-chiron/dist/project_chiron-0.4.0-py3-none-any.whl")
+              for n in old.namelist():
+                  if n.startswith(f"project-chiron/wheelhouses/{label}/") and not n.endswith("/"):
+                      files[n.removeprefix("project-chiron/")] = old.read(n)
+          with zipfile.ZipFile(io.BytesIO(old_wheel)) as old:
+              for leaf in ("WHEEL","entry_points.txt","top_level.txt"):
+                  wheel_payload[dist+leaf] = old.read(old_dist+leaf)
+              headers = old.read(old_dist+"METADATA").split(b"\n\n",1)[0]
+              assert headers.count(b"\nVersion: 0.4.0\n") == 1
+              wheel_payload[dist+"METADATA"] = headers.replace(b"\nVersion: 0.4.0\n",b"\nVersion: 0.4.1rc1\n")+b"\n\n"+files["README.md"]
+          for n in ("public-sample.json","site.example.json","skill_registry.json"):
+              wheel_payload[f"project_chiron-{version}.data/data/share/project-chiron/configs/{n}"] = files["configs/"+n]
+          record = dist+"RECORD"
+          assert wheel_rows[-1] == record and set(wheel_rows[:-1]) == set(wheel_payload)
+          rows = io.StringIO(newline="")
+          writer = csv.writer(rows,lineterminator="\n")
+          for n in wheel_rows[:-1]:
+              raw = wheel_payload[n]
+              writer.writerow([n,"sha256="+base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).rstrip(b"=").decode(),len(raw)])
+          writer.writerow([record,"",""])
+          wheel_payload[record] = rows.getvalue().encode()
+
+          def zipped(entries, stamp=(1980,1,1,0,0,0), method=zipfile.ZIP_DEFLATED, level=9):
+              stream = io.BytesIO()
+              with zipfile.ZipFile(stream,"w") as z:
+                  for n,raw,mode in entries:
+                      info = zipfile.ZipInfo(n,stamp)
+                      info.create_system, info.external_attr = 3,mode << 16
+                      z.writestr(info,raw,compress_type=method,compresslevel=level)
+              return stream.getvalue()
+
+          def wheel_bytes():
+              return zipped(((n,wheel_payload[n],0o100664 if n == record else 0o100644) for n in wheel_rows),
+                            stamp=(2026,11,28,6,10,20),level=6)
+          wheel = wheel_bytes()
+          if digest(wheel) != wheel_sha or not default_deflate_matches:
+              # 일부 CPython 배포판의 기본 압축기가 참조 zlib와 다른 DEFLATE 바이트를 만든다.
+              # 같은 공개 버전 zlib를 고정 Git 객체에서 컴파일하고 이 실행의 ZIP 압축에만 쓴다.
+              import ctypes
+              zsrc = root/"zlib-source"
+              zbuild = root/"zlib-build"
+              commit = "21767c654d31d2dccdde4330529775c6c5fd5389"
+              subprocess.run(["git","init",str(zsrc)],check=True)
+              subprocess.run(["git","-C",str(zsrc),"fetch","--depth=1","https://github.com/madler/zlib.git",commit],check=True)
+              subprocess.run(["git","-C",str(zsrc),"checkout","--detach","FETCH_HEAD"],check=True)
+              assert subprocess.check_output(["git","-C",str(zsrc),"rev-parse","HEAD"],text=True).strip() == commit
+              subprocess.run(["cmake","-S",zsrc,"-B",zbuild,"-A","x64","-DCMAKE_POLICY_VERSION_MINIMUM=3.5"],check=True)
+              subprocess.run(["cmake","--build",zbuild,"--config","Release","--target","zlib"],check=True)
+              dll, = [p for p in zbuild.rglob("*.dll") if p.name.lower() in {"zlib.dll","zlib1.dll"}]
+              lib = ctypes.CDLL(str(dll))
+              ulong = ctypes.c_ulong
+              lib.compressBound.argtypes = [ulong]
+              lib.compressBound.restype = ulong
+              lib.compress2.argtypes = [ctypes.c_void_p,ctypes.POINTER(ulong),ctypes.c_void_p,ulong,ctypes.c_int]
+              class ReferenceDeflate:
+                  def __init__(self, level):
+                      self.level, self.buffer = level, bytearray()
+                  def compress(self,data):
+                      self.buffer.extend(data)
+                      return b""
+                  def flush(self):
+                      raw = bytes(self.buffer)
+                      size = ulong(lib.compressBound(len(raw)))
+                      output = ctypes.create_string_buffer(size.value)
+                      assert lib.compress2(output,ctypes.byref(size),raw,len(raw),self.level) == 0
+                      return output.raw[2:size.value-4]
+              original_compressor = zipfile._get_compressor
+              zipfile._get_compressor = lambda kind, compresslevel=None: ReferenceDeflate(-1 if compresslevel is None else compresslevel) if kind == zipfile.ZIP_DEFLATED else original_compressor(kind,compresslevel)
+              wheel = wheel_bytes()
+          assert digest(wheel) == wheel_sha, "고정 후보 wheel 바이트 불일치"
+          (root/wheel_name).write_bytes(wheel)
+          files["dist/"+wheel_name] = wheel
+          for target,mapping in source_members().items():
+              ext = "mcpb" if target == "claude-desktop" else "zip"
+              files[f"dist/plugins/chiron-{target}-{version}.{ext}"] = zipped(((n,files[s],0o100644) for n,s in sorted(mapping.items())),method=zipfile.ZIP_STORED,level=None)
+          manifest = {"git_commit":product,"files":{n:digest(d) for n,d in sorted(files.items())},"distribution":"public-synthetic"}
+          files["RELEASE-MANIFEST.json"] = (json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode()
+          out = zipped((("project-chiron/"+n,raw,0o100755 if n == "install.sh" else 0o100644) for n,raw in sorted(files.items())))
+          assert digest(out) == bundle_sha, "고정 후보 ZIP 바이트 불일치"
+          (root/"project-chiron-v0.4.1rc1.zip").write_bytes(out)
+          print(json.dumps({"product":product,"zip_sha256":digest(out),"wheel_sha256":digest(wheel),"zip_members":len(files)}))
+      - name: Windows 원본 ZIP 오프라인 업데이트와 MCP 재접속 및 롤백
+        id: original_win
+        if: ${{ !cancelled() && steps.exact.outcome == 'success' }}
+        shell: python
+        run: |
+          import hashlib, json, os, subprocess, sys, zipfile
           from pathlib import Path
           assert os.name == "nt"
-          get_short = ctypes.WinDLL("kernel32", use_last_error=True).GetShortPathNameW
-          get_short.argtypes = (wintypes.LPCWSTR, wintypes.LPWSTR, wintypes.DWORD)
-          get_short.restype = wintypes.DWORD
-          def short_path(path):
-              length = get_short(str(path), None, 0)
-              if not length:
-                  return None
-              buf = ctypes.create_unicode_buffer(length)
-              n = get_short(str(path), buf, length)
-              return buf.value if 0 < n < length else None
-          node = shutil.which("node")
-          assert node
-          launcher = Path.cwd() / "plugins/chiron/server/launch.cjs"
-          with tempfile.TemporaryDirectory() as temporary:
-              tmp = Path(temporary)
-              runtime, data = tmp / "managed runtime", tmp / "public data"
-              venv.EnvBuilder(with_pip=False).create(runtime / "venv")
-              data.mkdir()
-              (data / "public.sqlite3").touch()
-              owner_prefix = str(runtime.resolve())
-              (runtime / "owner.json").write_text(json.dumps({"manager": "org.project-chiron.installer/1", "prefix": owner_prefix}), encoding="utf-8")
-              (runtime / "current.json").write_text(json.dumps({"manager": "org.project-chiron.installer/1", "data_dir": str(data.resolve())}), encoding="utf-8")
-              js = """
-          const fs = require('node:fs'), path = require('node:path');
-          const [modulePath, prefix, data] = process.argv.slice(1);
-          const api = require(modulePath), receipt = JSON.parse(fs.readFileSync(path.join(prefix,'owner.json'),'utf8'));
-          const report = { node:process.version,
-            js_realpath_matches_receipt: path.relative(fs.realpathSync(prefix), receipt.prefix) === '',
-            native_realpath_matches_receipt: path.relative(fs.realpathSync.native(prefix), receipt.prefix) === '',
-            public_db_exists: fs.lstatSync(path.join(data,'public.sqlite3')).isFile() };
-          try { report.accepted = true; report.returned_canonical = path.relative(api.managedDataDirectory(prefix,data),fs.realpathSync.native(data)) === ''; }
-          catch (error) { report.accepted = false; report.error = error.message; }
-          console.log(JSON.stringify(report));
-          """
-              for label, prefix in (("temp", str(runtime)), ("resolved", owner_prefix), ("short", short_path(runtime))):
-                  if prefix:
-                      print(label, subprocess.check_output([node, "-e", js, str(launcher), prefix, str(data)], text=True).strip())
-                  else:
-                      print(label, "운영체제가 짧은 경로를 반환하지 않음")
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1-exact"
+          old = root / "project-chiron-v0.4.0.zip"
+          new = root / "project-chiron-v0.4.1rc1.zip"
+          pins = {old:"48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+                  new:"78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9"}
+          sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+          assert all(sha(p) == pin for p,pin in pins.items())
+          house = root / "windows-wheels"
+          subprocess.run([sys.executable,"scripts/prepare_wheelhouse.py","--profile","mcp","--output",house],check=True)
+          lock = sha(house/"requirements.lock")
+          data, home, prefix = root/"data",root/"client",root/"install"
+          (home/".codex").mkdir(parents=True)
+          scripts = {}
+          for archive,folder in ((old,"old"),(new,"new")):
+              scripts[archive] = root/folder/"scripts"/"install.py"
+              with zipfile.ZipFile(archive) as z:
+                  for name in z.namelist():
+                      if name.startswith("project-chiron/") and not name.endswith("/"):
+                          path = (root/folder)/name.removeprefix("project-chiron/")
+                          path.parent.mkdir(exist_ok=True,parents=True)
+                          path.write_bytes(z.read(name))
+          managed = ["--prefix",prefix,"--client-home",home,"--project-dir",root,"--yes","--json"]
+          def run_json(args):
+              result = subprocess.run(args,check=False,text=True,encoding="utf-8",errors="replace",capture_output=True,timeout=360)
+              if result.returncode:
+                  raise RuntimeError(result.stderr[-2000:] or result.stdout[-2000:])
+              return json.loads(result.stdout)
+          def install(action, package):
+              flags = ["--data-dir",data] if action=="install" else []
+              return run_json([sys.executable,"-B",scripts[package],action,*managed,*flags,"--client","codex","--scope","user",
+                               "--profile","mcp","--source",package,"--sha256",pins[package],"--offline","--wheelhouse",house,"--lock-sha256",lock])
+          def check_mcp(probe):
+              expected = {"get_coverage","get_opportunity","get_opportunity_evidence","get_opportunity_history","get_source_status","list_sources","search_opportunities"}
+              assert set(probe["called_tools"]) == expected and probe["initialized_sessions"] == 2 and probe["same_notice_after_reconnect"]
+          first = install("install",old)
+          assert first["state"]["version"] == "0.4.0" and first["public_mcp_probe"]["public_only"]
+          check_mcp(first["public_mcp_probe"])
+          second = install("update",new)
+          assert second["state"]["version"] == "0.4.1rc1" and second["state"]["previous_generation"] == first["state"]["generation"]
+          assert second["public_mcp_probe"]["public_only"] and not (data/"private.sqlite3").exists()
+          check_mcp(second["public_mcp_probe"])
+          restored = run_json([sys.executable,"-B",scripts[new],"rollback",*managed])
+          assert restored["state"]["generation"] == first["state"]["generation"] and restored["state"]["version"] == "0.4.0"
+          post = run_json([restored["python"],"-I","-m","chiron","--data-dir",data,"doctor","--json","--probe"])
+          assert post["ok"] and post["probe"]["status"]=="passed" and not (data/"private.sqlite3").exists()
+          check_mcp(post["probe"])
+          print(json.dumps({"native":sys.platform,"original_zip_sha256":sha(new),"windows_wheel_lock_sha256":lock,
+                            "installed":first["state"]["version"],"updated":second["state"]["version"],
+                            "rollback":restored["state"]["version"],"public_tools":7,"sessions_per_probe":2,"private_db_created":False}))
