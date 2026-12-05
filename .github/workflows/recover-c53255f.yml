@@ -1,68 +1,80 @@
-name: v0.4.1rc1 원본 Git 이력 일회 전송 및 네이티브 검증
+name: 복구 호환성 재검증
 on:
   push:
     branches: [recovery/transport-c53255f]
-    paths: [".github/workflows/recover-c53255f.yml"]
-permissions: {}
+    paths: [.github/workflows/recover-c53255f.yml]
+permissions:
+  contents: read
 jobs:
-  transfer:
-    name: 고정한 원본 커밋 전송
-    if: github.repository == 'jhchoi0309/Project-CHIRON' && github.ref == 'refs/heads/recovery/transport-c53255f' && github.event.before == '87bf217823116611f82271c88b9ed81d85b5f05a' && github.run_attempt == 1
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
-        with:
-          ref: 87bf217823116611f82271c88b9ed81d85b5f05a
-          fetch-depth: 1
-      - name: 지문과 양쪽 부모를 대조하고 새 브랜치로 일반 전송
-        shell: bash
-        env:
-          BASE: 87bf217823116611f82271c88b9ed81d85b5f05a
-          TIP: c53255f93e69df36a2a8daefdad56eaf6ba267ee
-          TREE: 93e12f3f2feea47cb7d6f23144d6d5a6576c92f1
-          TARGET: refs/heads/recovery/v041rc1-verified-20261205
-          DELTA: cf9b9839907ec103dc471bbf38d94cfd2c33a55f440b05c6b85393496aa4e078
-        run: |
-          set -euo pipefail
-          origin_url="$(git remote get-url origin)"
-          test "${origin_url%.git}" = "https://github.com/jhchoi0309/Project-CHIRON"
-          git fetch --unshallow --no-tags origin refs/heads/main
-          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
-          git fetch --no-tags origin refs/heads/recovery/transport-c53255f
-          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
-          git show "$GITHUB_SHA:recovery-input/chiron-delta.bundle" > "$RUNNER_TEMP/chiron-delta.bundle"
-          echo "$DELTA  $RUNNER_TEMP/chiron-delta.bundle" | sha256sum -c -
-          git bundle verify "$RUNNER_TEMP/chiron-delta.bundle"
-          test "$(git bundle list-heads "$RUNNER_TEMP/chiron-delta.bundle")" = "$TIP $TARGET"
-          git fetch --no-tags "$RUNNER_TEMP/chiron-delta.bundle" "$TARGET"
-          test "$(git rev-parse FETCH_HEAD)" = "$TIP"
-          test "$(git rev-parse "$TIP^{tree}")" = "$TREE"
-          test "$(git show -s --format=%P "$TIP")" = "f5f2bb213bad3d34f698dcdb361822650897aaa2 491e5d5e54d55c205239a1e20dd1043fceca255f"
-          git merge-base --is-ancestor "$BASE" "$TIP"
-          git diff --exit-code "$BASE" "$TIP" -- .github/workflows/ deploy/be-my-agent/
-          git diff --exit-code 8d0470f1cd02d398e7fee7b6984c560d42a32746 "$TIP" -- src/ scripts/ plugins/ configs/ distribution/ pyproject.toml
-          test -z "$(git ls-remote --heads origin "$TARGET")"
-          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$BASE"
-          git push origin "$TIP:$TARGET"
-          test "$(git ls-remote origin "$TARGET" | cut -f1)" = "$TIP"
   native:
     name: 복구 후보 실기 / ${{ matrix.os }}
-    needs: transfer
     permissions:
       contents: read
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
-      PRODUCT: 8d0470f1cd02d398e7fee7b6984c560d42a32746
+      PRODUCT: b30f035c62e44ba7d62b2c5c91bae85653b6d0be
       CHIRON_CI_PYTHON: "3.14"
       CHIRON_CI_RUNNER: ${{ matrix.os }}
+      PYTHONUTF8: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_NO_CACHE_DIR: "1"
+    steps:
+      - name: 패키지 소스 고정
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: b30f035c62e44ba7d62b2c5c91bae85653b6d0be
+          persist-credentials: false
+      - name: CPython 준비
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+          architecture: x64
+      - name: 커밋과 러너 확인
+        id: identity
+        shell: python
+        run: |
+          import os, platform, subprocess, sys
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == os.environ["PRODUCT"]
+          assert not subprocess.check_output(["git", "status", "--porcelain"])
+          assert sys.version_info[:2] == (3, 14)
+          assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux"}[os.environ["CHIRON_CI_RUNNER"]]
+          assert platform.machine().lower() in {"x86_64", "amd64"}
+          print(platform.platform(), sys.version, os.environ["PRODUCT"])
+      - name: 저장소의 기존 전체 네이티브 호환성 검사
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
+        env:
+          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-native-receipts
+        run: python scripts/ci_compatibility.py native
+      - name: 단계별 결과와 미실행 항목 기록
+        if: ${{ always() && steps.identity.outcome == 'success' }}
+        shell: python
+        run: |
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "chiron-native-receipts"
+          for name in ("summary", "core-suite", "dev-suite", "remote-socket", "packages", "installation"):
+              path = out / (name + ".json")
+              if not path.exists():
+                  print(name, "검사 결과 없음")
+                  continue
+              result = json.loads(path.read_bytes())
+              if name == "packages":
+                  result = {k: result.get(k) for k in ("git_commit", "version", "wheel_sha256", "repacked_wheel_sha256", "git_archive_sha256")}
+              print(name, json.dumps(result, ensure_ascii=False))
+  windows_repro:
+    name: Windows core 실패 및 복구 패키지 지문 진단
+    permissions:
+      contents: read
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      PRODUCT: 8d0470f1cd02d398e7fee7b6984c560d42a32746
+      CHIRON_CI_RUNNER: windows-2025
       PYTHONUTF8: "1"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
       PIP_NO_CACHE_DIR: "1"
@@ -88,7 +100,52 @@ jobs:
           assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux"}[os.environ["CHIRON_CI_RUNNER"]]
           assert platform.machine().lower() in {"x86_64", "amd64"}
           print(platform.platform(), sys.version, os.environ["PRODUCT"])
+      - name: 이전 core 실행의 실패 15개를 포함하는 테스트 메서드 10개와 traceback
+        shell: python
+        run: |
+          import os, re, subprocess, tempfile, uuid, venv
+          from pathlib import Path
+          methods = [
+              "collector_tls_022.CollectorTLS.test_missing_mac_roots_use_os_bundle_and_respect_explicit_or_lazy_trust",
+              "install.LifecycleTests.test_dry_run_detects_clients_without_writes_and_rejects_conflicting_data",
+              "install.SourceTests.test_archive_path_aliases_and_traversal",
+              "master_portfolio.MasterPortfolioTests.test_original_revision_locator_review_and_reimport",
+              "client_config.ClientConfigTests.test_legacy_receipt_can_be_read_removed_restored_and_explicitly_hardened",
+              "client_plugins.PluginPackageTests.test_conflicting_path_and_incomplete_managed_state_stop_before_launch",
+              "install.LifecycleTests.test_auto_selects_one_session_and_does_not_guess_from_installed_programs",
+              "install.SourceTests.test_no_lock_index_override_or_unpinned_dependencies",
+              "paired_evaluation.PairedEvaluations.test_observer_checks_actions_and_isolates_repeated_cases",
+              "shared_local_memory.SharedMemoryTests.test_exports_detect_edits_and_restore_verified_backup_independently",
+          ]
+          root = Path.cwd()
+          with tempfile.TemporaryDirectory() as tmp:
+              folder = Path(tmp)
+              venv.EnvBuilder(with_pip=False).create(folder / "core")
+              python = folder / "core/Scripts/python.exe"
+              env = {k: v for k, v in os.environ.items()
+                     if not k.startswith(("CHIRON_", "PIP_")) and k not in {"PYTHONPATH", "PYTHONHOME"}
+                     and not re.search(r"TOKEN|PASSWORD|SECRET|PRIVATE_KEY|CREDENTIAL", k, re.I)}
+              env.update(PYTHONDONTWRITEBYTECODE="1", PYTHONUTF8="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
+              code = """
+          import importlib.util, os, sys, unittest
+          sys.path.insert(0, os.getcwd())
+          assert all(importlib.util.find_spec(name) is None for name in ("mcp", "pypdf", "ruff", "pip"))
+          suite = unittest.defaultTestLoader.loadTestsFromNames(sys.argv[1:])
+          result = unittest.TextTestRunner(verbosity=2, buffer=False).run(suite)
+          raise SystemExit(0 if result.wasSuccessful() and result.testsRun == 10 else 1)
+          """
+              execution = subprocess.run([python, "-IB", "-c", code, *["tests.test_" + name for name in methods]],
+                                         env=env, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+              output = execution.stdout.decode("utf-8", errors="replace")
+              output = re.sub(r"(?i)(bearer\s+)[a-z0-9._~+/=-]+", r"\1[가림]", output)
+              output = re.sub(r"(?:gh[pousr]_[a-zA-Z0-9_]+|github_pat_[a-zA-Z0-9_]+)", "[가림]", output)
+              marker = uuid.uuid4().hex
+              print("::stop-commands::" + marker, flush=True)
+              print(output, flush=True)
+              print("::" + marker + "::", flush=True)
+              raise SystemExit(execution.returncode)
       - name: 공개 v0.4.0의 고정 패키지로 후보 ZIP 및 wheel 재빌드
+        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         id: build
         shell: python
         run: |
@@ -123,64 +180,68 @@ jobs:
                     "zip_matches_mac": digest(bundle) == "78b92695afa7476e1684dc211cfb0e64aba9017d1ba678896f702551ae1c5fc9"}
           print(json.dumps(result))
           (root / "identity.json").write_text(json.dumps(result), encoding="utf-8")
-      - name: 해당 OS용 고정 의존성으로 실제 설치 후 공개 MCP 7개 호출 및 재연결
-        id: install
+      - name: Mac 기준 대비 Windows ZIP 구성과 경로별 변경 종류 집계
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: python
-        run: |
-          import hashlib, json, os, subprocess, sys
-          from pathlib import Path
-          root = Path(os.environ["RUNNER_TEMP"]) / "rc1"
-          wheel, = (root / "dist").glob("*.whl")
-          house = root / "native-wheels"
-          home = root / "client"
-          (home / ".codex").mkdir(parents=True)
-          data = root / "data"
-          subprocess.run([sys.executable, "scripts/prepare_wheelhouse.py", "--profile", "mcp", "--output", house], check=True)
-          lock = house / "requirements.lock"
-          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
-          result = json.loads(subprocess.check_output([sys.executable, "scripts/install.py", "install", "--client", "codex", "--scope", "user",
-                              "--project-dir", root, "--client-home", home, "--data-dir", data, "--prefix", root / "installed",
-                              "--source", wheel, "--sha256", digest(wheel), "--profile", "mcp", "--offline", "--wheelhouse", house,
-                              "--lock-sha256", digest(lock), "--yes", "--json"]))
-          probe = result["public_mcp_probe"]
-          assert result["state"]["version"] == "0.4.1rc1" and probe["ok"] and probe["public_only"]
-          assert len(probe["called_tools"]) == 7 and probe["same_notice_after_reconnect"] and probe["initialized_sessions"] == 2
-          assert not (data / "private.sqlite3").exists()
-          (root / "installed-python.txt").write_text(result["python"], encoding="utf-8")
-          print(json.dumps({k: probe[k] for k in ("called_tools", "protocol_version", "initialized_sessions", "same_notice_after_reconnect")}, ensure_ascii=False))
-      - name: v0.4.0 DB의 명시적 이전과 복원, 권한 범위 및 OS별 파일 권한
-        shell: python
-        run: |
-          import os, subprocess
-          from pathlib import Path
-          root = Path(os.environ["RUNNER_TEMP"]) / "rc1"
-          python = (root / "installed-python.txt").read_text(encoding="utf-8")
-          subprocess.run([python, "-IB", "benchmarks/qualification_readiness/migration.py", "run"], check=True)
-          tests = ["tests.test_qualification_mcp", "tests.test_install.LifecycleTests.test_lifecycle_offline_stable_rollback_repair_and_owned_only"]
-          if os.name == "nt":
-              tests.extend(["tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
-                            "tests.test_windows_private_permissions"])
-          else:
-              tests.append("tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove")
-          subprocess.run([python, "-m", "unittest", "-v", *tests], check=True)
-      - name: 저장소의 기존 전체 네이티브 호환성 검사
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
         env:
-          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-native-receipts
-        run: python scripts/ci_compatibility.py native
-      - name: 단계별 결과와 미실행 항목 기록
-        if: ${{ always() && steps.identity.outcome == 'success' }}
-        shell: python
+          MAC_ZIP_INDEX: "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"
         run: |
-          import json, os
+          import base64, collections, hashlib, json, os, subprocess, zipfile, zlib
           from pathlib import Path
-          out = Path(os.environ["RUNNER_TEMP"]) / "chiron-native-receipts"
-          for name in ("summary", "core-suite", "dev-suite", "remote-socket", "packages", "installation"):
-              path = out / (name + ".json")
-              if not path.exists():
-                  print(name, "검사 결과 없음")
+          ref = json.loads(zlib.decompress(base64.b64decode(os.environ["MAC_ZIP_INDEX"])))
+          root = Path(os.environ["RUNNER_TEMP"]) / "rc1" / "dist"
+          sha = lambda b: hashlib.sha256(b).hexdigest()
+          config = subprocess.run(["git", "config", "--get", "core.autocrlf"], capture_output=True, text=True)
+          assert config.returncode in (0, 1)
+          endings = subprocess.check_output(["git", "ls-files", "--eol"]).decode("utf-8", errors="replace")
+          print("Git core.autocrlf", config.stdout.strip() if config.returncode == 0 else "unset")
+          print("Git 인덱스와 작업 파일 줄끝/속성", json.dumps(dict(collections.Counter(row.split("\t", 1)[0].strip() for row in endings.splitlines()))))
+          print("고정 .gitattributes 지문", sha(subprocess.check_output(["git", "show", "HEAD:.gitattributes"])))
+          for archive in sorted(root.iterdir()):
+              if archive.suffix not in ref:
                   continue
-              result = json.loads(path.read_bytes())
-              if name == "packages":
-                  result = {k: result.get(k) for k in ("git_commit", "version", "wheel_sha256", "repacked_wheel_sha256", "git_archive_sha256")}
-              print(name, json.dumps(result, ensure_ascii=False))
+              mac = ref[archive.suffix]
+              rows = {row[0]: row for row in mac["rows"]}
+              with zipfile.ZipFile(archive) as z:
+                  names = z.namelist()
+                  totals = collections.Counter()
+                  groups = collections.defaultdict(collections.Counter)
+                  meta_changes = collections.Counter()
+                  fields = ["create_system", "create_version", "extract_version", "compress_type", "external_attr",
+                            "internal_attr", "flag_bits", "date_time", "extra", "comment"]
+                  for info in z.infolist():
+                      name = info.filename
+                      path = name.removeprefix("project-chiron/")
+                      chunks = path.split("/")
+                      group = "/".join(chunks[:2]) if len(chunks) > 2 else chunks[0]
+                      sums = groups[group]
+                      sums["members"] += 1
+                      if name not in rows:
+                          sums["added"] += 1
+                          continue
+                      row = rows[name]
+                      raw = z.read(info)
+                      h = sha(raw)
+                      if h != row[1]:
+                          sums["payload_changed"] += 1
+                          norm = raw.replace(b"\r\n", b"\n") if b"\x00" not in raw else raw
+                          if sha(norm) == (row[4] if len(row) == 5 else row[1]):
+                              sums["only_crlf_lf"] += 1
+                      values = [info.create_system, info.create_version, info.extract_version, info.compress_type,
+                                info.external_attr, info.internal_attr, info.flag_bits, list(info.date_time), info.extra.hex(), info.comment.hex()]
+                      previous = mac["meta"][row[2]]
+                      if values != previous:
+                          sums["zipinfo_changed"] += 1
+                          for field, old, new in zip(fields, previous, values):
+                              if old != new:
+                                  meta_changes[str((field,old,new))] += 1
+                      if info.compress_size != row[3]:
+                          sums["compressed_length_changed"] += 1
+                  totals.update(missing=len(rows.keys() - set(names)), repeated_members=len(names) - len(set(names)))
+                  for sums in groups.values():
+                      totals.update(sums)
+                  observed_sha = sha(archive.read_bytes())
+                  print(json.dumps({"name":archive.name, "sha256":observed_sha, "canonical_sha256":mac["sha256"],
+                                    "canonical_bytes":observed_sha == mac["sha256"], "same_member_order":names == list(rows),
+                                    "counts":dict(totals), "changed_groups":{g:dict(c) for g,c in groups.items() if len(c)>1},
+                                    "zipinfo_differences":dict(meta_changes)},ensure_ascii=False))
