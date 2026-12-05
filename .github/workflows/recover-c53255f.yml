@@ -17,7 +17,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
-      PRODUCT: e7b176ad74a8a1e7cbb723c3f4ff0e42b7f4481a
+      PRODUCT: ce2481f6df7ad6af9e89896280c839910a4f77cd
       CHIRON_CI_PYTHON: "3.14"
       CHIRON_CI_RUNNER: ${{ matrix.os }}
       PYTHONUTF8: "1"
@@ -27,7 +27,7 @@ jobs:
       - name: 패키지 소스 고정
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: e7b176ad74a8a1e7cbb723c3f4ff0e42b7f4481a
+          ref: ce2481f6df7ad6af9e89896280c839910a4f77cd
           persist-credentials: false
       - name: CPython 준비
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
