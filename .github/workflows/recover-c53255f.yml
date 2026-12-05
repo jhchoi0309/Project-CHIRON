@@ -6,20 +6,15 @@ on:
 permissions:
   contents: read
 jobs:
-  native:
-    name: 복구 후보 실기 / ${{ matrix.os }}
+  windows_repro:
+    name: Windows 개발 의존성과 설치 단계 진단
     permissions:
       contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    runs-on: windows-2025
+    timeout-minutes: 25
     env:
       PRODUCT: ce2481f6df7ad6af9e89896280c839910a4f77cd
-      CHIRON_CI_PYTHON: "3.14"
-      CHIRON_CI_RUNNER: ${{ matrix.os }}
+      CHIRON_CI_RUNNER: windows-2025
       PYTHONUTF8: "1"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
       PIP_NO_CACHE_DIR: "1"
@@ -33,7 +28,7 @@ jobs:
         uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
         with:
           python-version: "3.14"
-          architecture: ${{ matrix.os == 'macos-15' && 'arm64' || 'x64' }}
+          architecture: x64
       - name: 커밋과 러너 확인
         id: identity
         shell: python
@@ -42,27 +37,40 @@ jobs:
           assert subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == os.environ["PRODUCT"]
           assert not subprocess.check_output(["git", "status", "--porcelain"])
           assert sys.version_info[:2] == (3, 14)
-          assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux", "macos-15": "Darwin"}[os.environ["CHIRON_CI_RUNNER"]]
-          assert platform.machine().lower() in ({"arm64", "aarch64"} if platform.system() == "Darwin" else {"x86_64", "amd64"})
+          assert platform.system() == {"windows-2025": "Windows", "ubuntu-24.04": "Linux"}[os.environ["CHIRON_CI_RUNNER"]]
+          assert platform.machine().lower() in {"x86_64", "amd64"}
           print(platform.platform(), sys.version, os.environ["PRODUCT"])
-      - name: 저장소의 기존 전체 네이티브 호환성 검사
-        if: ${{ !cancelled() && steps.identity.outcome == 'success' }}
-        env:
-          CHIRON_CI_OUTPUT: ${{ runner.temp }}/chiron-native-receipts
-        run: python scripts/ci_compatibility.py native
-      - name: 단계별 결과와 미실행 항목 기록
-        if: ${{ always() && steps.identity.outcome == 'success' }}
+      - name: Windows 개발 의존성 준비 및 뒤 단계 독립 확인
         shell: python
         run: |
-          import json, os
+          import os, sys, tempfile, subprocess
           from pathlib import Path
-          out = Path(os.environ["RUNNER_TEMP"]) / "chiron-native-receipts"
-          for name in ("summary", "core-suite", "dev-suite", "remote-socket", "packages", "installation"):
-              path = out / (name + ".json")
-              if not path.exists():
-                  print(name, "검사 결과 없음")
-                  continue
-              result = json.loads(path.read_bytes())
-              if name == "packages":
-                  result = {k: result.get(k) for k in ("git_commit", "version", "wheel_sha256", "repacked_wheel_sha256", "git_archive_sha256")}
-              print(name, json.dumps(result, ensure_ascii=True))
+          repo = Path.cwd()
+          sys.path.insert(0,str(repo))
+          from scripts.ci_compatibility import NativeRun
+          with tempfile.TemporaryDirectory(prefix="chiron-ci-") as name:
+              work=Path(name)
+              out=work/"결과"
+              out.mkdir()
+              run=NativeRun(work,out)
+              run.dependencies("dev")
+              code = "import sys,unittest; from pathlib import Path; root=Path.cwd(); sys.path[:0]=[str(root),str(root/'src')]; unittest.main(module=None,argv=['unittest','-v','tests.test_client_plugins.PluginProtocolTests'])"
+              env={k:v for k,v in os.environ.items() if k.upper() in {"PATH","PATHEXT","SYSTEMROOT","WINDIR","COMSPEC","USERPROFILE","HOME","APPDATA","LOCALAPPDATA","TEMP","TMP","PROGRAMFILES","PROGRAMFILES(X86)","NUMBER_OF_PROCESSORS","PROCESSOR_ARCHITECTURE","PUBLIC"}}
+              env.update(PYTHONUTF8="1",PYTHONDONTWRITEBYTECODE="1")
+              check=subprocess.run([run.python,"-IB","-c",code],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=150)
+              output=check.stdout.decode("utf-8",errors="replace").splitlines()
+              for line in output:
+                  if any(term in line.lower() for term in ("chiron:","error","failed","python","denied","cannot","could not","no module","not found","initialize")):
+                      print("  "+line[:500].replace("::",": :"))
+              failed=bool(check.returncode)
+              for step, function in (("streamable_http_socket",run.remote_socket),("ruff",run.lint),("git_archive_wheel_plugins",run.build),("managed_runtime",run.installation)):
+                  if step=="managed_runtime" and not hasattr(run,"release"):
+                      print(step,"빌드 결과 없음")
+                      continue
+                  try:
+                      function()
+                      print(step,"통과",flush=True)
+                  except Exception as exc:
+                      print(step,"실패",type(exc).__name__,str(exc)[:1200],flush=True)
+                      failed=True
+              raise SystemExit(int(failed))
