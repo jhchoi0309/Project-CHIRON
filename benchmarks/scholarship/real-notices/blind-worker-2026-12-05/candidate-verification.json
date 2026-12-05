@@ -1,0 +1,434 @@
+{
+  "note": "검토 후보 검증 결과일 뿐 판정이 아니다. 검증 통과 후보도 지원 가능·불가를 확정하지 않는다.",
+  "two_runs": true,
+  "candidates": 30,
+  "unparsed_leaves": 7,
+  "verified_rate": {
+    "numerator": 24,
+    "denominator": 30,
+    "ratio": 0.8
+  },
+  "rejection_reasons": {
+    "runs_disagree": 6
+  },
+  "verified_precision_vs_gold": {
+    "numerator": 17,
+    "denominator": 24,
+    "ratio": 0.7083
+  },
+  "rejected_precision_vs_gold": {
+    "numerator": 0,
+    "denominator": 6,
+    "ratio": 0.0
+  },
+  "rows": [
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "completed_semesters",
+        "op": "gte",
+        "value": 1
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "percentile",
+        "period": "previous_term",
+        "op": "gte",
+        "value": "80"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "percentile",
+        "period": "cumulative",
+        "op": "gte",
+        "value": "80"
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "credits",
+        "period": "previous_term",
+        "op": "gte",
+        "value": 12
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "aid_bracket",
+        "op": "lte",
+        "value": 8,
+        "term": "2026-2"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-cnu-geo-insong-2026",
+      "segment_id": "2ef45c99366fe84217a9772e",
+      "role": "required",
+      "candidate": {
+        "kind": "prior_award_type",
+        "value": "living",
+        "term": "2026-2"
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "year_in",
+        "value": [
+          3
+        ]
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "percentile",
+        "period": "previous_term",
+        "op": "gte",
+        "value": "87"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "credits",
+        "period": "previous_term",
+        "op": "gte",
+        "value": 12
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "entry_type",
+        "value": "readmitted"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-hallym-national-excellence-stem-2026",
+      "segment_id": "21615845bb3e5200dae745d8",
+      "role": "required",
+      "candidate": {
+        "kind": "prior_award",
+        "value": "국가우수장학금(이공계)"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-hanyang-kc-future-9th-2026",
+      "segment_id": "4ca547924b852939358d5238",
+      "role": "required",
+      "candidate": {
+        "kind": "year_in",
+        "value": [
+          2,
+          3
+        ]
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-hanyang-kc-future-9th-2026",
+      "segment_id": "4ca547924b852939358d5238",
+      "role": "required",
+      "candidate": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-hanyang-kc-future-9th-2026",
+      "segment_id": "4ca547924b852939358d5238",
+      "role": "required",
+      "candidate": {
+        "kind": "aid_bracket",
+        "op": "lte",
+        "value": 9
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-inu-insong-2026",
+      "segment_id": "3251d7f5d1b4fde5d15ad79d",
+      "role": "required",
+      "candidate": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-inu-insong-2026",
+      "segment_id": "3251d7f5d1b4fde5d15ad79d",
+      "role": "required",
+      "candidate": {
+        "kind": "gpa",
+        "period": "previous_term",
+        "op": "gte",
+        "value": "3.0"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-inu-insong-2026",
+      "segment_id": "3251d7f5d1b4fde5d15ad79d",
+      "role": "required",
+      "candidate": {
+        "kind": "gpa",
+        "period": "cumulative",
+        "op": "gte",
+        "value": "3.0"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-inu-insong-2026",
+      "segment_id": "3251d7f5d1b4fde5d15ad79d",
+      "role": "required",
+      "candidate": {
+        "kind": "credits",
+        "period": "previous_term",
+        "op": "gte",
+        "value": 12
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-inu-insong-2026",
+      "segment_id": "3251d7f5d1b4fde5d15ad79d",
+      "role": "required",
+      "candidate": {
+        "kind": "aid_bracket",
+        "op": "lte",
+        "value": 8,
+        "term": "2026-2"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "7c8d43699fb5c62abb4e9d2f",
+      "role": "required",
+      "candidate": {
+        "kind": "citizenship",
+        "value": "KR"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "enrollment",
+        "value": "enrolled"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "registered_semesters",
+        "op": "lte",
+        "value": 8
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "major",
+        "value": "건축학부 건축학전공"
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "registered_semesters",
+        "op": "lte",
+        "value": 10
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "gpa",
+        "period": "previous_term",
+        "op": "gte",
+        "value": "3.0",
+        "scale": "4.5"
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "credits",
+        "period": "previous_term",
+        "op": "gte",
+        "value": 12
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": true
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "disability_registered",
+        "value": true
+      },
+      "status": "CANDIDATE_REJECTED",
+      "problems": [
+        "runs_disagree"
+      ],
+      "matches_gold_leaf": false
+    },
+    {
+      "notice": "dev-ssu-hana-recommend-2026-2",
+      "segment_id": "ae819207faca586062509105",
+      "role": "required",
+      "candidate": {
+        "kind": "aid_bracket",
+        "op": "lte",
+        "value": 5
+      },
+      "status": "CANDIDATE_VERIFIED",
+      "problems": [],
+      "matches_gold_leaf": false
+    }
+  ]
+}

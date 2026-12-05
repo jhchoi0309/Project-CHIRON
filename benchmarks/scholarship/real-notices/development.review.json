@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dev-chosun-national-work-2026-2-3rd",
+    "field": "requirements_complete",
+    "reason": "붙임3 '국가근로장학생 선발기준(안).pdf'를 확보하지 않음. 선발기준에 추가 자격이 있으면 false로 바꿔야 함."
+  },
+  {
+    "id": "dev-chosun-national-work-2026-2-3rd",
+    "field": "required_rule",
+    "reason": "평점 만점(4.5/4.3)과 지원구간 기준 학기가 본문에 명시되지 않아 scale/term을 비워 둠. 프로필 판정이 확인 필요로 남는 것이 의도인지 합의 필요."
+  },
+  {
+    "id": "dev-ssu-hana-recommend-2026-2",
+    "field": "required_rule",
+    "reason": "지원구간 기준 학기를 제출서류 '2026-2학기 학자금 지원구간 통지서'에서 가져와 2026-2로 둠. 자격 표에는 학기가 없음."
+  },
+  {
+    "id": "dev-ssu-hana-recommend-2026-2",
+    "field": "required_rule",
+    "reason": "'장애인 성적 요건 미적용'을 평점·이수학점 각각의 OR 예외로 표현함. 이수학점까지 성적 요건에 포함되는지 해석 합의 필요."
+  },
+  {
+    "id": "dev-seoultech-woogang-2026",
+    "field": "decisions",
+    "reason": "이미 선발이 끝난 공고. 마감 이후 공고를 NOT_APPLICABLE로 볼지, 자격만 평가할지 합의 필요(현재는 자격만 평가)."
+  },
+  {
+    "id": "dev-seoultech-woogang-2026",
+    "field": "required_rule",
+    "reason": "'백분위 90점(평점평균 3.63)'에서 만점을 4.5로 단정할 근거가 본문에 없어 scale을 비워 둠."
+  },
+  {
+    "id": "dev-hallym-national-excellence-stem-2026",
+    "field": "required_rule",
+    "reason": "'전액장학생은 지원 불가'가 3. 장학금액 항목 아래에 있음. 지원 자격(필수 제외)으로 볼지 합의 필요(현재 포함)."
+  },
+  {
+    "id": "dev-yonsei-gyeongwon-7th-2026",
+    "field": "required_rule",
+    "reason": "'2026년도 1학기 이수학점'을 2026-2학기 기준 직전학기(previous_term)로 해석함."
+  },
+  {
+    "id": "dev-yonsei-gyeongwon-7th-2026",
+    "field": "requirements_complete",
+    "reason": "본문이 첨부파일을 참조하므로 false. 첨부(재단 요강)를 확보하면 다시 판단."
+  },
+  {
+    "id": "dev-hanyang-kc-future-9th-2026",
+    "field": "required_rule",
+    "reason": "'경제적 도움이 필요한자 우대'는 우대(preferred)라 필수식에서 뺌. 학년은 '2026년도 기준'이라 프로필 학년(2026-2 기준)과 같다고 봄."
+  },
+  {
+    "id": "dev-hanyang-kc-future-9th-2026",
+    "field": "body",
+    "reason": "수집 도구가 11번 제출서류 이후를 잘랐음. 자격 항목은 온전함. 원문 대조 필요."
+  },
+  {
+    "id": "dev-msu-national-work-2026-2-3rd",
+    "field": "deadline_at",
+    "reason": "[해결] 2026-12-04 원문 재확인으로 깨진 일정 줄 3개(근로·접수·면접기간)를 원문대로 고침. 마감 '10. 02(금) 오전 12:00'이 자정인지 정오인지 모호해 날짜만 정답으로 둠."
+  },
+  {
+    "id": "dev-msu-national-work-2026-2-3rd",
+    "field": "hourly_wage",
+    "reason": "교내 10,320원, 교외 12,790원 두 값이라 단일 정답이 없어 뺌."
+  },
+  {
+    "id": "dev-msu-national-work-2026-2-3rd",
+    "field": "required_rule",
+    "reason": "'직전 성적 70점'은 백분위라 gpa로 바꾸지 않고 unparsed로 둠. '1차, 2차 합격자 제외'가 공고 끝에 따로 있어 완전성 근거를 그 줄로 둠."
+  },
+  {
+    "id": "dev-inha-hana-2026-corrected",
+    "field": "required_rule",
+    "reason": "제목의 '(수정)' 이전 판본과 무엇이 바뀌었는지 확인하지 못함. 이전 판본이 공개돼 있으면 정정 전후 충돌 사례로 쓸 수 있음."
+  },
+  {
+    "id": "dev-inha-hana-2026-corrected",
+    "field": "required_rule",
+    "reason": "'생활비성 장학금 수혜 이력 학생은 제외될 수 있음'은 '될 수 있음'이라 필수 제외가 아닌 문맥으로 봄."
+  },
+  {
+    "id": "dev-inha-hana-2026-corrected",
+    "field": "deadline_at",
+    "reason": "연도를 두 자리('26.')로 표기한 공고. 2026년으로 해석함."
+  },
+  {
+    "id": "dev-inu-insong-2026",
+    "field": "deadline_at",
+    "reason": "마감 연도가 본문에 없음(10월2일). 공고 연도 2026으로 해석함."
+  },
+  {
+    "id": "dev-cnu-geo-insong-2026",
+    "field": "body",
+    "reason": "원문은 한 덩어리 문단으로 수집돼 항목 기호 기준으로 줄을 나눴음. 5)와 6)이 같은 문장으로 중복된 것은 원문 그대로임."
+  },
+  {
+    "id": "dev-cnu-geo-insong-2026",
+    "field": "required_rule",
+    "reason": "백분위 80점 기준은 평점 만점 환산 근거가 없어 unparsed로 둠."
+  }
+]
