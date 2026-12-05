@@ -1,0 +1,681 @@
+name: RC2 동일 설치 ZIP 네이티브 검증
+on:
+  push:
+    branches: ['verification/041-final-distribution']
+    paths: ['.github/workflows/distribution-041rc2.yml']
+permissions:
+  contents: read
+env:
+  PRODUCT: 'f0e4316eaa57af48cae036535847cb187d0e6f5b'
+  HARNESS: 'bc240a4edcd4fe151867c05748bfd7929af2c1da'
+  PIN_ZIP: 'f7840acb64c7bc6b9e3899d1b38ce24d8b367652fa0b60eff2361c88ae02ce49'
+  PIN_WHEEL: '36ba8b3b33f8b184a42b5e44f9f4a2cc5afeaeecf4c9afb1b956f1a7bf2a6b2b'
+  PYTHONUTF8: '1'
+  PIP_NO_CACHE_DIR: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+jobs:
+  canonical:
+    name: 확정 설치 ZIP 재현 및 전달
+    if: github.repository == 'jhchoi0309/Project-CHIRON' && github.event.repository.private == false
+    runs-on: macos-15
+    timeout-minutes: 20
+    outputs:
+      artifact-id: ${{ steps.store.outputs.artifact-id }}
+    steps:
+      - name: 검증 코드 및 제품 이력 읽기
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 'bc240a4edcd4fe151867c05748bfd7929af2c1da'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 빌드 Python 준비
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.14'
+          architecture: arm64
+      - name: 빌드와 원본 지문 대조
+        shell: python
+        env:
+          RC2_STAGE: build
+        run: |
+          """확정 ZIP을 빌드 러너에서 대조하고 각 실기에서 동일 파일과 의존성을 검증한다."""
+
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import urllib.request
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          import tomllib
+
+          BASE = "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+          MAC_LOCK = "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255"
+          WINDOWS_LOCK = "233ee7ca73f5e7e87698ccd8348e5a181d45312aa39185d1bbfdb42dfb280e21"
+          LABEL = "macos-arm64-cp314"
+          VERSION = "0.4.1rc2"
+          BASE_NAME = "project-chiron-v0.4.0.zip"
+          CANDIDATE = f"project-chiron-v{VERSION}.zip"
+
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open("rb") as src:
+                  return hashlib.file_digest(src, "sha256").hexdigest()
+
+
+          def baseline(root):
+              path = root / BASE_NAME
+              url = (
+                  "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/"
+                  + BASE_NAME
+              )
+              with urllib.request.urlopen(url, timeout=90) as src, path.open("xb") as dst:
+                  shutil.copyfileobj(src, dst)
+              require(digest(path) == BASE, "기존 배포 ZIP 지문 불일치")
+              return path
+
+
+          def pinned_zip(repo, path, product, expected_zip, expected_wheel, version):
+              result = json.loads(
+                  subprocess.check_output(
+                      [
+                          sys.executable,
+                          "-E",
+                          "-s",
+                          "-B",
+                          repo / "scripts/verify_release.py",
+                          path,
+                          "--sha256",
+                          expected_zip,
+                      ]
+                  )
+              )
+              require(
+                  result["git_commit"] == product
+                  and result["distribution"] == "public-synthetic",
+                  "후보 ZIP 제품 커밋 또는 배포 범위 불일치",
+              )
+              dist = f"project-chiron/dist/project_chiron-{version}-py3-none-any.whl"
+              with ZipFile(path) as z, z.open(dist) as stream:
+                  wheel = hashlib.file_digest(stream, "sha256").hexdigest()
+              require(wheel == expected_wheel, "내장 제품 wheel 지문 불일치")
+              return result
+
+
+          def read_macos_house(archive, house):
+              prefix = f"project-chiron/wheelhouses/{LABEL}/"
+              house.mkdir()
+              with ZipFile(archive) as z:
+                  for info in z.infolist():
+                      if info.filename.startswith(prefix) and not info.is_dir():
+                          name = info.filename.removeprefix(prefix)
+                          require(name == Path(name).name, "내장 의존성 이름 오류")
+                          with z.open(info) as src, (house / name).open("xb") as dst:
+                              shutil.copyfileobj(src, dst)
+              require(
+                  digest(house / "requirements.lock") == MAC_LOCK, "내장 의존성 잠금 지문 불일치"
+              )
+
+
+          def inventory(house, target, origin):
+              lock = house / "requirements.lock"
+              rows = lock.read_bytes().decode("utf-8").splitlines()
+              hashes = sorted(digest(p) for p in house.glob("*.whl"))
+              expected = [
+                  re.fullmatch(r"[A-Za-z0-9_.-]+==[^ ]+ --hash=sha256:([a-f0-9]{64})", r)
+                  for r in rows
+              ]
+              require(
+                  all(expected) and rows and sorted(m[1] for m in expected) == hashes,
+                  "실제 wheel과 잠금 파일의 항목 또는 지문 불일치",
+              )
+              require(
+                  digest(lock) == target["lock_sha256"] and len(rows) == target["wheels"],
+                  "wheelhouse 대상 영수증 불일치",
+              )
+              return {
+                  "source": origin,
+                  "requirements_lock_lines": rows,
+                  "lock_sha256": digest(lock),
+                  "target": target,
+                  "wheel_sha256_by_filename": {
+                      p.name: digest(p) for p in sorted(house.glob("*.whl"))
+                  },
+              }
+
+
+          def native_house(repo, bundle, root):
+              house = root / "native-wheels"
+              if platform.system() == "Darwin":
+                  read_macos_house(bundle, house)
+                  target = {
+                      "target": LABEL,
+                      "os": platform.system(),
+                      "architecture": platform.machine(),
+                      "python": platform.python_version(),
+                      "profile": "mcp",
+                      "wheels": len(list(house.glob("*.whl"))),
+                      "lock_sha256": MAC_LOCK,
+                  }
+                  origin = "후보 ZIP의 내장 macos-arm64-cp314 wheelhouse"
+              else:
+                  subprocess.run(
+                      [
+                          sys.executable,
+                          "-IB",
+                          repo / "scripts/prepare_wheelhouse.py",
+                          "--profile",
+                          "mcp",
+                          "--output",
+                          house,
+                      ],
+                      check=True,
+                  )
+                  target = json.loads((house / "target.json").read_bytes())
+                  require(
+                      target["profile"] == "mcp"
+                      and target["os"] == platform.system()
+                      and target["python"] == platform.python_version()
+                      and target["architecture"] == platform.machine(),
+                      "외부 wheelhouse의 운영체제·ABI 정보 불일치",
+                  )
+                  if os.name == "nt":
+                      require(
+                          target["lock_sha256"] == WINDOWS_LOCK,
+                          "이전 Windows 실기에서 확인한 잠금 지문 불일치",
+                      )
+                  origin = "고정 버전 제약 및 PyPI 공식 wheel 지문을 확인한 외부 wheelhouse"
+              receipt = inventory(house, target, origin)
+              return house, receipt
+
+
+          def build(repo, root, base):
+              # 제품에 고정한 빌드 백엔드 wheel의 PyPI 발행 지문을 대조한 뒤 설치한다.
+              sys.path.insert(0, str(repo / "scripts"))
+              from prepare_wheelhouse import published_digest
+
+              (backend,) = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))[
+                  "build-system"
+              ]["requires"]
+              name, version = backend.split("==")
+              lockfile = root / "build.lock"
+              wheel = f"{name}-{version}-py3-none-any.whl"
+              checksum = published_digest(name, version, wheel)
+              lockfile.write_text(f"{backend} --hash=sha256:{checksum}\n", encoding="utf-8")
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-Im",
+                      "pip",
+                      "--isolated",
+                      "install",
+                      "--index-url",
+                      "https://pypi.org/simple",
+                      "--no-cache-dir",
+                      "--only-binary=:all:",
+                      "--no-deps",
+                      "--require-hashes",
+                      "-r",
+                      lockfile,
+                  ],
+                  check=True,
+              )
+              out = root / "built"
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-IB",
+                      repo / "verification/distribution-041rc2/build.py",
+                      "--commit",
+                      os.environ["PRODUCT"],
+                      "--baseline",
+                      base,
+                      "--output",
+                      out,
+                  ],
+                  check=True,
+              )
+              bundle = out / os.environ["PRODUCT"] / "public" / CANDIDATE
+              result = pinned_zip(
+                  repo,
+                  bundle,
+                  os.environ["PRODUCT"],
+                  os.environ["PIN_ZIP"],
+                  os.environ["PIN_WHEEL"],
+                  VERSION,
+              )
+              shutil.copyfile(bundle, root / CANDIDATE)
+              require(
+                  digest(root / CANDIDATE) == result["zip_sha256"], "전달 직전 ZIP 지문 불일치"
+              )
+              print("RC2_CANONICAL " + json.dumps(result), flush=True)
+
+
+          def run():
+              repo = Path.cwd()
+              root = Path(os.environ["RUNNER_TEMP"]) / "rc2-canonical"
+              root.mkdir()
+              product = os.environ["PRODUCT"]
+              require(
+                  subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+                  == os.environ["HARNESS"],
+                  "검증 프로그램 소스 불일치",
+              )
+              subprocess.run(
+                  ["git", "merge-base", "--is-ancestor", product, os.environ["HARNESS"]],
+                  check=True,
+              )
+              require(sys.version_info[:2] == (3, 14), "CPython 3.14 실기 필요")
+              require(
+                  (os.environ["RUNNER_OS"], platform.system())
+                  in {("Windows", "Windows"), ("Linux", "Linux"), ("macOS", "Darwin")},
+                  "러너 OS 정보 불일치",
+              )
+              require(
+                  platform.machine().lower()
+                  in (
+                      {"arm64", "aarch64"}
+                      if platform.system() == "Darwin"
+                      else {"amd64", "x86_64"}
+                  ),
+                  "러너 아키텍처 불일치",
+              )
+              base = baseline(root)
+              if os.environ["RC2_STAGE"] == "build":
+                  build(repo, root, base)
+                  return
+              artifact = Path(os.environ["RUNNER_TEMP"]) / "rc2-input"
+              bundle = artifact / CANDIDATE
+              require(list(artifact.iterdir()) == [bundle], "수신한 아티팩트 파일 목록 불일치")
+              pinned_zip(
+                  repo, bundle, product, os.environ["PIN_ZIP"], os.environ["PIN_WHEEL"], VERSION
+              )
+              house, deps = native_house(repo, bundle, root)
+              # 요구사항 원문과 실제 파일 지문을 한 줄로 남겨 외부에서도 같은 의존성을 검증할 수 있다.
+              print("RC2_WHEELHOUSE " + json.dumps(deps, separators=(",", ":")), flush=True)
+              receipt = root / "receipt.json"
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-IB",
+                      repo / "verification/distribution-041rc2/lifecycle.py",
+                      "--baseline",
+                      base,
+                      "--candidate",
+                      bundle,
+                      "--sha256",
+                      os.environ["PIN_ZIP"],
+                      "--commit",
+                      product,
+                      "--wheelhouse",
+                      house,
+                      "--lock-sha256",
+                      deps["lock_sha256"],
+                      "--output",
+                      receipt,
+                  ],
+                  check=True,
+              )
+              result = json.loads(receipt.read_bytes())
+              require(
+                  result["status"] == "passed"
+                  and result["candidate"]["zip_sha256"] == os.environ["PIN_ZIP"]
+                  and result["mcp_wheelhouse_lock_sha256"] == deps["lock_sha256"],
+                  "실기 완료 영수증 불일치",
+              )
+              print("RC2_NATIVE " + json.dumps(result, separators=(",", ":")), flush=True)
+
+
+          if __name__ == "__main__":
+              run()
+      - name: 공개 합성 설치 ZIP 한 개를 하루 보관
+        id: store
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: rc2-candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rc2-canonical/project-chiron-v0.4.1rc2.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+  native:
+    name: 동일 ZIP 설치 및 롤백 / ${{ matrix.os }}
+    needs: canonical
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: 검증 코드 및 제품 이력 읽기
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: 'bc240a4edcd4fe151867c05748bfd7929af2c1da'
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 설치에 사용할 Python 준비
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.14'
+          architecture: ${{ matrix.os == 'macos-15' && 'arm64' || 'x64' }}
+      - name: 같은 실행의 단일 아티팩트 ID에서 ZIP 받기
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.canonical.outputs.artifact-id }}
+          path: ${{ runner.temp }}/rc2-input
+          digest-mismatch: error
+      - name: 수신한 ZIP 및 외부 의존성 검증과 오프라인 설치
+        shell: python
+        env:
+          RC2_STAGE: native
+        run: |
+          """확정 ZIP을 빌드 러너에서 대조하고 각 실기에서 동일 파일과 의존성을 검증한다."""
+
+          import hashlib
+          import json
+          import os
+          import platform
+          import re
+          import shutil
+          import subprocess
+          import sys
+          import urllib.request
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          import tomllib
+
+          BASE = "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4"
+          MAC_LOCK = "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255"
+          WINDOWS_LOCK = "233ee7ca73f5e7e87698ccd8348e5a181d45312aa39185d1bbfdb42dfb280e21"
+          LABEL = "macos-arm64-cp314"
+          VERSION = "0.4.1rc2"
+          BASE_NAME = "project-chiron-v0.4.0.zip"
+          CANDIDATE = f"project-chiron-v{VERSION}.zip"
+
+
+          def require(condition, message):
+              if not condition:
+                  raise ValueError(message)
+
+
+          def digest(path):
+              with path.open("rb") as src:
+                  return hashlib.file_digest(src, "sha256").hexdigest()
+
+
+          def baseline(root):
+              path = root / BASE_NAME
+              url = (
+                  "https://github.com/jhchoi0309/Project-CHIRON/releases/download/v0.4.0/"
+                  + BASE_NAME
+              )
+              with urllib.request.urlopen(url, timeout=90) as src, path.open("xb") as dst:
+                  shutil.copyfileobj(src, dst)
+              require(digest(path) == BASE, "기존 배포 ZIP 지문 불일치")
+              return path
+
+
+          def pinned_zip(repo, path, product, expected_zip, expected_wheel, version):
+              result = json.loads(
+                  subprocess.check_output(
+                      [
+                          sys.executable,
+                          "-E",
+                          "-s",
+                          "-B",
+                          repo / "scripts/verify_release.py",
+                          path,
+                          "--sha256",
+                          expected_zip,
+                      ]
+                  )
+              )
+              require(
+                  result["git_commit"] == product
+                  and result["distribution"] == "public-synthetic",
+                  "후보 ZIP 제품 커밋 또는 배포 범위 불일치",
+              )
+              dist = f"project-chiron/dist/project_chiron-{version}-py3-none-any.whl"
+              with ZipFile(path) as z, z.open(dist) as stream:
+                  wheel = hashlib.file_digest(stream, "sha256").hexdigest()
+              require(wheel == expected_wheel, "내장 제품 wheel 지문 불일치")
+              return result
+
+
+          def read_macos_house(archive, house):
+              prefix = f"project-chiron/wheelhouses/{LABEL}/"
+              house.mkdir()
+              with ZipFile(archive) as z:
+                  for info in z.infolist():
+                      if info.filename.startswith(prefix) and not info.is_dir():
+                          name = info.filename.removeprefix(prefix)
+                          require(name == Path(name).name, "내장 의존성 이름 오류")
+                          with z.open(info) as src, (house / name).open("xb") as dst:
+                              shutil.copyfileobj(src, dst)
+              require(
+                  digest(house / "requirements.lock") == MAC_LOCK, "내장 의존성 잠금 지문 불일치"
+              )
+
+
+          def inventory(house, target, origin):
+              lock = house / "requirements.lock"
+              rows = lock.read_bytes().decode("utf-8").splitlines()
+              hashes = sorted(digest(p) for p in house.glob("*.whl"))
+              expected = [
+                  re.fullmatch(r"[A-Za-z0-9_.-]+==[^ ]+ --hash=sha256:([a-f0-9]{64})", r)
+                  for r in rows
+              ]
+              require(
+                  all(expected) and rows and sorted(m[1] for m in expected) == hashes,
+                  "실제 wheel과 잠금 파일의 항목 또는 지문 불일치",
+              )
+              require(
+                  digest(lock) == target["lock_sha256"] and len(rows) == target["wheels"],
+                  "wheelhouse 대상 영수증 불일치",
+              )
+              return {
+                  "source": origin,
+                  "requirements_lock_lines": rows,
+                  "lock_sha256": digest(lock),
+                  "target": target,
+                  "wheel_sha256_by_filename": {
+                      p.name: digest(p) for p in sorted(house.glob("*.whl"))
+                  },
+              }
+
+
+          def native_house(repo, bundle, root):
+              house = root / "native-wheels"
+              if platform.system() == "Darwin":
+                  read_macos_house(bundle, house)
+                  target = {
+                      "target": LABEL,
+                      "os": platform.system(),
+                      "architecture": platform.machine(),
+                      "python": platform.python_version(),
+                      "profile": "mcp",
+                      "wheels": len(list(house.glob("*.whl"))),
+                      "lock_sha256": MAC_LOCK,
+                  }
+                  origin = "후보 ZIP의 내장 macos-arm64-cp314 wheelhouse"
+              else:
+                  subprocess.run(
+                      [
+                          sys.executable,
+                          "-IB",
+                          repo / "scripts/prepare_wheelhouse.py",
+                          "--profile",
+                          "mcp",
+                          "--output",
+                          house,
+                      ],
+                      check=True,
+                  )
+                  target = json.loads((house / "target.json").read_bytes())
+                  require(
+                      target["profile"] == "mcp"
+                      and target["os"] == platform.system()
+                      and target["python"] == platform.python_version()
+                      and target["architecture"] == platform.machine(),
+                      "외부 wheelhouse의 운영체제·ABI 정보 불일치",
+                  )
+                  if os.name == "nt":
+                      require(
+                          target["lock_sha256"] == WINDOWS_LOCK,
+                          "이전 Windows 실기에서 확인한 잠금 지문 불일치",
+                      )
+                  origin = "고정 버전 제약 및 PyPI 공식 wheel 지문을 확인한 외부 wheelhouse"
+              receipt = inventory(house, target, origin)
+              return house, receipt
+
+
+          def build(repo, root, base):
+              # 제품에 고정한 빌드 백엔드 wheel의 PyPI 발행 지문을 대조한 뒤 설치한다.
+              sys.path.insert(0, str(repo / "scripts"))
+              from prepare_wheelhouse import published_digest
+
+              (backend,) = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))[
+                  "build-system"
+              ]["requires"]
+              name, version = backend.split("==")
+              lockfile = root / "build.lock"
+              wheel = f"{name}-{version}-py3-none-any.whl"
+              checksum = published_digest(name, version, wheel)
+              lockfile.write_text(f"{backend} --hash=sha256:{checksum}\n", encoding="utf-8")
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-Im",
+                      "pip",
+                      "--isolated",
+                      "install",
+                      "--index-url",
+                      "https://pypi.org/simple",
+                      "--no-cache-dir",
+                      "--only-binary=:all:",
+                      "--no-deps",
+                      "--require-hashes",
+                      "-r",
+                      lockfile,
+                  ],
+                  check=True,
+              )
+              out = root / "built"
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-IB",
+                      repo / "verification/distribution-041rc2/build.py",
+                      "--commit",
+                      os.environ["PRODUCT"],
+                      "--baseline",
+                      base,
+                      "--output",
+                      out,
+                  ],
+                  check=True,
+              )
+              bundle = out / os.environ["PRODUCT"] / "public" / CANDIDATE
+              result = pinned_zip(
+                  repo,
+                  bundle,
+                  os.environ["PRODUCT"],
+                  os.environ["PIN_ZIP"],
+                  os.environ["PIN_WHEEL"],
+                  VERSION,
+              )
+              shutil.copyfile(bundle, root / CANDIDATE)
+              require(
+                  digest(root / CANDIDATE) == result["zip_sha256"], "전달 직전 ZIP 지문 불일치"
+              )
+              print("RC2_CANONICAL " + json.dumps(result), flush=True)
+
+
+          def run():
+              repo = Path.cwd()
+              root = Path(os.environ["RUNNER_TEMP"]) / "rc2-canonical"
+              root.mkdir()
+              product = os.environ["PRODUCT"]
+              require(
+                  subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+                  == os.environ["HARNESS"],
+                  "검증 프로그램 소스 불일치",
+              )
+              subprocess.run(
+                  ["git", "merge-base", "--is-ancestor", product, os.environ["HARNESS"]],
+                  check=True,
+              )
+              require(sys.version_info[:2] == (3, 14), "CPython 3.14 실기 필요")
+              require(
+                  (os.environ["RUNNER_OS"], platform.system())
+                  in {("Windows", "Windows"), ("Linux", "Linux"), ("macOS", "Darwin")},
+                  "러너 OS 정보 불일치",
+              )
+              require(
+                  platform.machine().lower()
+                  in (
+                      {"arm64", "aarch64"}
+                      if platform.system() == "Darwin"
+                      else {"amd64", "x86_64"}
+                  ),
+                  "러너 아키텍처 불일치",
+              )
+              base = baseline(root)
+              if os.environ["RC2_STAGE"] == "build":
+                  build(repo, root, base)
+                  return
+              artifact = Path(os.environ["RUNNER_TEMP"]) / "rc2-input"
+              bundle = artifact / CANDIDATE
+              require(list(artifact.iterdir()) == [bundle], "수신한 아티팩트 파일 목록 불일치")
+              pinned_zip(
+                  repo, bundle, product, os.environ["PIN_ZIP"], os.environ["PIN_WHEEL"], VERSION
+              )
+              house, deps = native_house(repo, bundle, root)
+              # 요구사항 원문과 실제 파일 지문을 한 줄로 남겨 외부에서도 같은 의존성을 검증할 수 있다.
+              print("RC2_WHEELHOUSE " + json.dumps(deps, separators=(",", ":")), flush=True)
+              receipt = root / "receipt.json"
+              subprocess.run(
+                  [
+                      sys.executable,
+                      "-IB",
+                      repo / "verification/distribution-041rc2/lifecycle.py",
+                      "--baseline",
+                      base,
+                      "--candidate",
+                      bundle,
+                      "--sha256",
+                      os.environ["PIN_ZIP"],
+                      "--commit",
+                      product,
+                      "--wheelhouse",
+                      house,
+                      "--lock-sha256",
+                      deps["lock_sha256"],
+                      "--output",
+                      receipt,
+                  ],
+                  check=True,
+              )
+              result = json.loads(receipt.read_bytes())
+              require(
+                  result["status"] == "passed"
+                  and result["candidate"]["zip_sha256"] == os.environ["PIN_ZIP"]
+                  and result["mcp_wheelhouse_lock_sha256"] == deps["lock_sha256"],
+                  "실기 완료 영수증 불일치",
+              )
+              print("RC2_NATIVE " + json.dumps(result, separators=(",", ":")), flush=True)
+
+
+          if __name__ == "__main__":
+              run()
