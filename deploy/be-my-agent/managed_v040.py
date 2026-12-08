@@ -86,6 +86,19 @@ _PUBLIC_INPUTS = {
 }
 
 
+def _input_contract(schema):
+    """Keep validation constraints, excluding display text from nested schemas."""
+    if isinstance(schema, list):
+        return [_input_contract(v) for v in schema]
+    if isinstance(schema, dict):
+        return {
+            k: _input_contract(v)
+            for k, v in schema.items()
+            if k not in {"title", "description", "examples", "$comment"}
+        }
+    return schema
+
+
 def _tool(name, description, properties):
     return {
         "name": name,
@@ -98,12 +111,12 @@ def _tool(name, description, properties):
 COPILOT_TOOLS = (
     _tool(
         "prepare_application_demo",
-        "QA와 고객지원의 고정 합성 사례에서 검증한 문항, 경험 ID, 문서 메타데이터를 확인합니다.",
+        "QA와 고객지원 합성 사례의 문항, 경험 ID 및 문서 검증 결과 조회",
         {"scenario": _SCENARIO},
     ),
     _tool(
         "review_demo_writing",
-        "고정 합성 초안의 문체 변경과 수치 변경 중 하나를 실제 검증하여 상태를 반환합니다.",
+        "합성 초안의 문체 또는 수치 변경에 대한 검증 결과 조회",
         {
             "scenario": _SCENARIO,
             "draft_sha256": {"type": "string", "pattern": "^" + _DIGEST + "$"},
@@ -112,7 +125,9 @@ COPILOT_TOOLS = (
     ),
 )
 _EXTENDED = {tool["name"]: tool for tool in (*ENGINE_TOOLS, *COPILOT_TOOLS)}
-_INPUTS = _PUBLIC_INPUTS | {name: tool["inputSchema"] for name, tool in _EXTENDED.items()}
+_INPUTS = _PUBLIC_INPUTS | {
+    name: _input_contract(tool["inputSchema"]) for name, tool in _EXTENDED.items()
+}
 _VALIDATORS = {name: Draft202012Validator(schema) for name, schema in _INPUTS.items()}
 
 
@@ -300,12 +315,67 @@ async def _project(request, response, data_dir):
             "result": {
                 "protocolVersion": result["protocolVersion"],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "CHIRON Builder", "version": "0.4.0-build.3"},
+                "serverInfo": {"name": "CHIRON Builder", "version": "0.4.0-build.4"},
             },
         }
     if method == "ping" and "result" in response:
         return {"jsonrpc": "2.0", "id": request["id"], "result": {}}
     return _rpc_error(request.get("id"), -32600, "Request unavailable.")
+
+
+def _checked_runtime(app, request):
+    """Allow only a matching RPC reply or an empty notification acknowledgement."""
+
+    async def checked(scope, receive, send):
+        status = None
+        body = None
+
+        async def capture(event):
+            nonlocal status, body
+            if event["type"] == "http.response.start" and status is None:
+                status = event["status"]
+            elif (
+                event["type"] == "http.response.body"
+                and status is not None
+                and body is None
+                and not event.get("more_body")
+            ):
+                body = event.get("body", b"")
+            else:
+                raise ValueError("Unexpected response frame")
+
+        # The pinned transport already coalesces and bounds the body. Rebuild
+        # headers here so even its error path cannot publish arbitrary metadata.
+        await app(scope, receive, capture)
+        if isinstance(status, int) and 400 <= status < 600:
+            await reply(send, int(status), {"error": "PUBLIC_RESULT_UNAVAILABLE"})
+            return
+        if request["method"] == "notifications/initialized":
+            if status != 202 or body != b"":
+                raise ValueError("Invalid notification acknowledgement")
+            await send({"type": "http.response.start", "status": 202, "headers": []})
+            await send({"type": "http.response.body", "body": b""})
+            return
+        if status != 200 or not body:
+            raise ValueError("Invalid RPC response status")
+        frame = json.loads(
+            body.decode("utf-8"),
+            object_pairs_hook=_unique_pairs,
+            parse_constant=_non_json_number,
+        )
+        if (
+            not isinstance(frame, dict)
+            or frame.keys() not in ({"jsonrpc", "id", "result"}, {"jsonrpc", "id", "error"})
+            or frame["jsonrpc"] != "2.0"
+            or not _request_id(frame["id"])
+            or frame["id"] != request["id"]
+            or not isinstance(frame.get("result", frame.get("error")), dict)
+        ):
+            raise ValueError("Invalid RPC response envelope")
+        # The shared ingress now applies the tool-specific projection.
+        await reply(send, 200, frame)
+
+    return checked
 
 
 class ManagedIngress(BaseIngress):
@@ -369,7 +439,10 @@ class ManagedIngress(BaseIngress):
             await send(event)
 
         try:
-            await super().__call__(scope, replay, dispatch)
+            ingress = BaseIngress(
+                _checked_runtime(self.public_app, request), self.data_dir, project=_project
+            )
+            await ingress(scope, replay, dispatch)
         except Exception:
             if started:
                 raise
