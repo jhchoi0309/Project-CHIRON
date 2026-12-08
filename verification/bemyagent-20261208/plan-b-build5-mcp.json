@@ -1,0 +1,25 @@
+{
+  "source_commit": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+  "wheel_sha256": "804cd3e1753a9ee4bf355b457621bccced678f14a5b8268b63dc582d168d02b6",
+  "transport": "Streamable HTTP JSON-RPC via local ASGI",
+  "protocol": "2025-11-25",
+  "observed_at": "2026-12-08T19:48:15.720707+09:00",
+  "successful_tool_calls": 10,
+  "tools": [
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "search_opportunities"
+  ],
+  "matching_official_notices": 2,
+  "synthetic_fixtures": 5,
+  "student_deadline_at": "2027-01-07T18:00:00+09:00",
+  "supporting_material_deadline_at": "2027-01-14T18:00:00+09:00",
+  "zero_result_search": true,
+  "public_db_unchanged": true,
+  "private_db_created": false,
+  "vendor_host_called": false
+}

@@ -1,0 +1,17 @@
+{
+  "core_version": "0.4.0",
+  "transport": "Streamable HTTP via in-process ASGI",
+  "vendor_ingress": "NOT_TESTED",
+  "published_output_schemas_validated": 13,
+  "successful_calls": 27,
+  "rejected_calls": 7,
+  "simulated_provenance_boundary": "PASS",
+  "simulated_upstream_error_boundary": "PASS",
+  "frozen_database_unchanged": true,
+  "private_database_created": false,
+  "invalid_request_id_rejected": true,
+  "safe_request_id_round_trips": 3,
+  "invalid_origin_status": 403,
+  "personal_endpoint_status": 404,
+  "unavailable_tools_rejected": true
+}

@@ -18,6 +18,8 @@
 
 ## 배포 후보와 공모전 동결본
 
+12월 8일에는 Plan B의 장학금 조회 MCP `0.3.3-build.5`가 운영 중이었고, Plan A는 `0.4.0-build.3` 반려 후 수정한 `0.4.0-build.4`가 [PR #38](https://github.com/jhchoi0309/Project-CHIRON/pull/38)의 Linux 검사를 통과했다. 빌더는 21:08에 접수한 수정판도 자동 검수에서 반려했다. 21:03 KST에 확인한 제출 페이지에는 필수 항목 3개 중 기획서만 등록돼 있었다. 선택 증빙 PDF도 저장됐으며 시연 영상 링크와 운영 URL은 미등록 상태였다. [후보별 검수와 운영 기록](handoffs/2026-12-08-bemyagent.md)
+
 v0.4.1rc2 제품 커밋은 `f0e4316`이다. 두 번 빌드한 배포 파일 15개가 각각 일치했다. 로컬 Mac과 GitHub의 macOS 15, Windows Server 2025, Ubuntu 24.04에서 같은 설치 ZIP으로 새 설치, v0.4.0에서의 업데이트, 개인 DB 이전과 백업 복원을 확인했다. rc2는 미게시 후보이며 일반 설치에는 공개판 v0.4.0을 사용한다. [배포 파일과 설치 시험](../verification/distribution-041rc2/README.md), [후보 설치와 복원](RELEASE-0.4.1rc2.md)
 
 rc1 개발 평가에서 새 공식 공고 9건 중 전체 본문의 접수 상태가 일치한 공고는 6건이었다. 앞서 제품 `6955a42`를 고정한 뒤 평가한 공고 2건은 두 건 모두 일치했다. 개인별 조건부 자격의 독립 성능은 미측정이다. [9건의 접수 상태](../verification/final-041/generalization/README.md), [동결 후 2건](../verification/final-041/prospective/README.md)
