@@ -49,9 +49,15 @@ def check_surface(value):
             check_surface(item)
 
 
-def closed_results(schema):
+def closed_results(schema, definitions):
+    if "$ref" in schema:
+        prefix = "#/$defs/"
+        reference = schema["$ref"]
+        if not reference.startswith(prefix):
+            return False
+        return closed_results(definitions.get(reference.removeprefix(prefix), {}), definitions)
     if "anyOf" in schema:
-        return all(closed_results(option) for option in schema["anyOf"])
+        return all(closed_results(option, definitions) for option in schema["anyOf"])
     return schema.get("type") == "object" and schema.get("additionalProperties") is False
 
 
@@ -73,7 +79,9 @@ class WireProbe(McpProbe):
             assert tool["annotations"]["destructiveHint"] is False
             assert tool["annotations"]["openWorldHint"] is False
             schema = tool["outputSchema"]
-            assert closed_results(schema), tool["name"]
+            assert schema.get("type") == "object" and closed_results(
+                schema, schema.get("$defs", {})
+            ), tool["name"]
             Draft202012Validator.check_schema(schema)
             check_surface(tool)
             self.schemas[tool["name"]] = Draft202012Validator(
