@@ -1,0 +1,35 @@
+{
+  "notice_count": 10,
+  "decision_accuracy": {
+    "numerator": 39,
+    "denominator": 70,
+    "ratio": 0.5571
+  },
+  "condition_omission_rate": {
+    "numerator": 67,
+    "denominator": 67,
+    "ratio": 1.0
+  },
+  "rule_not_returned_rate": {
+    "numerator": 3,
+    "denominator": 10,
+    "ratio": 0.3
+  },
+  "false_eligible_rate": {
+    "numerator": 0,
+    "denominator": 70,
+    "ratio": 0.0
+  },
+  "false_eligible_strict": {
+    "numerator": 0,
+    "denominator": 31,
+    "ratio": 0.0
+  },
+  "eligible_missed_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "ratio": null
+  },
+  "scope": "captured_body_replay",
+  "partition": "development"
+}

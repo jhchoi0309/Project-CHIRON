@@ -1,0 +1,181 @@
+{
+  "notice_count": 10,
+  "supported_condition_omission_rate": {
+    "numerator": 37,
+    "denominator": 37,
+    "ratio": 1.0
+  },
+  "unsupported_condition_ratio": {
+    "numerator": 30,
+    "denominator": 67,
+    "ratio": 0.4478
+  },
+  "predicted_unparsed_ratio": {
+    "numerator": 8,
+    "denominator": 8,
+    "ratio": 1.0
+  },
+  "condition_value_match_rate": {
+    "numerator": 0,
+    "denominator": 0,
+    "ratio": null
+  },
+  "condition_value_by_kind": {
+    "aid_bracket": {
+      "expected": 9,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    },
+    "credits": {
+      "expected": 7,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    },
+    "education_level": {
+      "expected": 1,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    },
+    "enrollment": {
+      "expected": 9,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    },
+    "gpa": {
+      "expected": 9,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    },
+    "year_in": {
+      "expected": 2,
+      "found": 0,
+      "value_match": {
+        "numerator": 0,
+        "denominator": 0,
+        "ratio": null
+      }
+    }
+  },
+  "structure_match_rate": {
+    "numerator": 0,
+    "denominator": 10,
+    "ratio": 0.0
+  },
+  "operator_match_rate": {
+    "numerator": 1,
+    "denominator": 25,
+    "ratio": 0.04
+  },
+  "per_notice": {
+    "dev-chosun-national-work-2026-2-3rd": {
+      "rule_returned": false,
+      "supported_matched": "0/4",
+      "unsupported_in_gold": 2,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,not(*))",
+      "predicted_structure": null
+    },
+    "dev-ssu-hana-recommend-2026-2": {
+      "rule_returned": true,
+      "supported_matched": "0/4",
+      "unsupported_in_gold": 4,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,any(*,*),any(*,*))",
+      "predicted_structure": "*"
+    },
+    "dev-seoultech-woogang-2026": {
+      "rule_returned": true,
+      "supported_matched": "0/4",
+      "unsupported_in_gold": 3,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,not(*),not(*))",
+      "predicted_structure": "*"
+    },
+    "dev-hallym-national-excellence-stem-2026": {
+      "rule_returned": true,
+      "supported_matched": "0/4",
+      "unsupported_in_gold": 3,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,not(*),not(*))",
+      "predicted_structure": "all(*,*)"
+    },
+    "dev-yonsei-gyeongwon-7th-2026": {
+      "rule_returned": true,
+      "supported_matched": "0/2",
+      "unsupported_in_gold": 2,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*)",
+      "predicted_structure": "*"
+    },
+    "dev-hanyang-kc-future-9th-2026": {
+      "rule_returned": false,
+      "supported_matched": "0/4",
+      "unsupported_in_gold": 2,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,*)",
+      "predicted_structure": null
+    },
+    "dev-msu-national-work-2026-2-3rd": {
+      "rule_returned": false,
+      "supported_matched": "0/2",
+      "unsupported_in_gold": 5,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,not(*),not(*))",
+      "predicted_structure": null
+    },
+    "dev-inha-hana-2026-corrected": {
+      "rule_returned": true,
+      "supported_matched": "0/5",
+      "unsupported_in_gold": 3,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,any(*,*),any(*,all(*,*)))",
+      "predicted_structure": "*"
+    },
+    "dev-inu-insong-2026": {
+      "rule_returned": true,
+      "supported_matched": "0/5",
+      "unsupported_in_gold": 3,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,any(*,*),not(*))",
+      "predicted_structure": "*"
+    },
+    "dev-cnu-geo-insong-2026": {
+      "rule_returned": true,
+      "supported_matched": "0/3",
+      "unsupported_in_gold": 3,
+      "value_same": "0/0",
+      "structure_same": false,
+      "gold_structure": "all(*,*,*,*,*,not(*))",
+      "predicted_structure": "*"
+    }
+  }
+}
