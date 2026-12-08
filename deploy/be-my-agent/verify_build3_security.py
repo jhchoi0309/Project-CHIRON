@@ -5,13 +5,15 @@ import json
 import os
 import sysconfig
 import tempfile
+from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 import httpx
 from jsonschema import Draft202012Validator, FormatChecker
 from managed_v040 import ManagedIngress
-from official_seed import DEADLINE_AT, DOCUMENTS_DEADLINE_AT
+from official_seed import DEADLINE_AT, DOCUMENTS_DEADLINE_AT, SOURCE_ID
 from v040_seed import seed
 from verify_v040_core import (
     COPILOT_TOOLS,
@@ -21,6 +23,7 @@ from verify_v040_core import (
 )
 
 import chiron
+from chiron.core import canonical_url, digest
 from chiron.integrations.remote_mcp import create_app
 from chiron.scholarship_demo import SOURCE
 from chiron.service import Chiron
@@ -377,8 +380,86 @@ async def simulated_response_frames(data):
     return len(cases) + 2
 
 
+async def compromised_results(data, key):
+    """Exercise a vendor-independent in-memory substitute for a faulty upstream."""
+    store = Chiron(data, public_read_only=True).public
+    original = store.get(key)
+    other = store.get(digest(canonical_url(SOURCE_NOTICE.replace("21508", "21507")))[:32])
+    cases = []
+
+    def public(name, args, structured, error=False):
+        cases.append((name, args, {"isError": error, "structuredContent": structured}))
+
+    target = {"opportunity_id": key}
+    for method in ("get_opportunity", "get_opportunity_evidence"):
+        public(method, target, other)
+    for field, key_name, bad in (
+        ("deadline_at", "value", "2035-06-07T10:00:00+09:00"),
+        ("documents_deadline_at", "value", DEADLINE_AT),
+        ("eligibility", "status", "VERIFIED"),
+        ("deadline_at", "url", "https://invalid.example"),
+        ("deadline_at", "observed_at", "2035-06-07T10:00:00+09:00"),
+        ("deadline_at", "content_sha256", "b" * 64),
+    ):
+        changed = deepcopy(original)
+        changed["evidence"][field][key_name] = bad
+        public("get_opportunity", target, changed)
+    removed = deepcopy(original)
+    del removed["evidence"]["eligibility"]
+    public("get_opportunity", target, removed)
+    public("get_opportunity", target, original, 0)
+    public(
+        "get_source_status",
+        {"source_id": SOURCE_ID},
+        {"source": {"id": SOURCE.id}, "recent_scans": []},
+    )
+    for wrong_id, wrong_source in ((other["id"], SOURCE_ID), (key, SOURCE.id)):
+        public(
+            "get_opportunity_history",
+            target,
+            {"id": wrong_id, "versions": [{"version": 1, "source_id": wrong_source}]},
+        )
+    for filters, records in (
+        ({"source_id": SOURCE.id}, [original]),
+        ({"category": "student_work"}, [original]),
+        ({}, [original, original]),
+    ):
+        public("search_opportunities", filters, {"items": records, "coverage": {}})
+    for name, args in (
+        ("prepare_application_demo", {"scenario": "quality_engineer"}),
+        ("recommend_opportunities", {"profile_id": "third_year"}),
+    ):
+        cases.append(
+            (name, args, {"isError": True, "content": [{"type": "text", "text": FIXTURE}]})
+        )
+
+    async def fixture(scope, receive, send):
+        frame = json.loads((await receive())["body"])
+        assert frame["params"]["name"] == name
+        body = json.dumps({"jsonrpc": "2.0", "id": frame["id"], "result": _response}).encode()
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": body})
+
+    transport = httpx.ASGITransport(app=ManagedIngress(fixture, data))
+    async with httpx.AsyncClient(
+        transport=transport, base_url="https://chiron-offline.example"
+    ) as http:
+        probe = McpProbe(http)
+        for name, args, _response in cases[:-2]:
+            await probe.tool(name, reject=True, **args)
+        with (
+            patch("managed_v040.prepare_application_demo") as render,
+            patch("managed_v040.engine_result") as engine,
+        ):
+            for name, args, _response in cases[-2:]:
+                await probe.tool(name, reject=True, **args)
+            render.assert_not_called()
+            engine.assert_not_called()
+        return probe.failures_verified
+
+
 async def verify():
-    with tempfile.TemporaryDirectory(prefix="chiron-build4-boundary-") as temp:
+    with tempfile.TemporaryDirectory(prefix="chiron-build5-boundary-") as temp:
         data = Path(temp) / "seed"
         seed(data)
         db = data / "public.sqlite3"
@@ -401,10 +482,28 @@ async def verify():
                     await probe.load_contract()
                     boundaries = await error_boundaries(http, probe)
                     key, fixtures = await catalog(probe)
+                    publishers = [
+                        row
+                        for row in (await probe.tool("search_opportunities", keyword=""))["items"]
+                        if row["data_origin"] == "publisher_snapshot"
+                    ]
+                    assert len(publishers) == 7
+                    for row in publishers:
+                        for method in ("get_opportunity", "get_opportunity_evidence"):
+                            assert (await probe.tool(method, opportunity_id=row["id"])) == row
+                        verdict = await probe.tool(
+                            "evaluate_eligibility",
+                            opportunity_id=row["id"],
+                            profile_id="third_year",
+                        )
+                        assert (
+                            verdict["notice"] == row and verdict["decision"] == "NEEDS_VERIFICATION"
+                        )
                     await synthetic_legacy(probe, fixtures)
                     await copilot(probe)
             await simulated_upstream_boundaries(data, key)
             checked_frames = await simulated_response_frames(data)
+            denied_results = await compromised_results(data, key)
         finally:
             data.chmod(0o755)
             db.chmod(0o644)
@@ -425,6 +524,8 @@ async def verify():
             "simulated_provenance_boundary": "PASS",
             "simulated_upstream_error_boundary": "PASS",
             "simulated_response_frames": checked_frames,
+            "simulated_invalid_results_rejected": denied_results,
+            "publisher_records_checked": len(publishers),
             "frozen_database_unchanged": True,
             "private_database_created": False,
             **boundaries,

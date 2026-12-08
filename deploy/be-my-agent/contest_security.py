@@ -6,9 +6,12 @@ from itertools import product
 from contest_intelligence import AVAILABILITY, DECISIONS, RANK_COMPONENTS, SYNTHETIC_SCENARIOS
 from contest_output import CATALOG, DATE_FIELDS, FIELD_STATUS, SOURCE_NAMES, SOURCE_STATUS
 from jsonschema import Draft202012Validator, FormatChecker
-from v040_seed import SNAPSHOT_FACTS, SNAPSHOT_SOURCE_NAMES
+from official_seed import DEADLINE_AT, OFFICIAL_FACTS, STARTS_AT
+from official_seed import SOURCE_ID as KOSAF_ID
+from v040_seed import SNAPSHOT_FACTS, SNAPSHOT_SOURCE_IDS, SNAPSHOT_SOURCE_NAMES
 
 from chiron.core import canonical_url, digest
+from chiron.scholarship_demo import SOURCE as DEMO_SOURCE
 
 
 def enum(values):
@@ -67,6 +70,14 @@ def token(pattern, maximum, minimum):
 ALL_NOTICES = CATALOG | SNAPSHOT_FACTS
 ALL_SOURCES = SOURCE_NAMES | SNAPSHOT_SOURCE_NAMES
 SYNTHETIC_URLS = [url for url, row in CATALOG.items() if row["data_origin"] == "synthetic_example"]
+NOTICE_SOURCES = {
+    digest(canonical_url(url))[:32]: source_id
+    for url, source_id in {
+        **dict.fromkeys(SYNTHETIC_URLS, DEMO_SOURCE.id),
+        **dict.fromkeys(OFFICIAL_FACTS, KOSAF_ID),
+        **SNAPSHOT_SOURCE_IDS,
+    }.items()
+}
 URL = enum(ALL_NOTICES)
 SYNTHETIC_URL = enum(SYNTHETIC_URLS)
 NOTICE_ID = enum(digest(canonical_url(url))[:32] for url in ALL_NOTICES)
@@ -542,6 +553,38 @@ _VALIDATORS = {
 }
 
 
+def _verify_publisher_fields(url, fields):
+    """Bind present and absent facts to the exact manually reviewed observation."""
+    facts = ALL_NOTICES[url]
+    dates = {
+        name: facts[name] for name in ("starts_at", "deadline_at", "published_at") if name in facts
+    }
+    if url in OFFICIAL_FACTS:
+        dates.update(
+            starts_at=STARTS_AT,
+            deadline_at=DEADLINE_AT,
+            documents_deadline_at=facts["documents_deadline_at"],
+        )
+    if fields.keys() != dates.keys() | {"eligibility"}:
+        raise ValueError("Unexpected official evidence fields")
+    observed = datetime.fromisoformat(facts["observed_at"])
+    for name, field in fields.items():
+        if name == "eligibility":
+            status = facts.get("verification", {}).get("eligibility_status", "PARTIAL")
+        else:
+            if field["value"] != dates[name]:
+                raise ValueError("Official date differs from the reviewed snapshot")
+            status = "VERIFIED" if dates[name] is not None else "UNVERIFIED"
+        # None of these hand-reviewed summaries asserts a full document hash.
+        if field["status"] != status or field["content_sha256"] is not None:
+            raise ValueError("Unexpected evidence assurance")
+        if name != "eligibility" and dates[name] is None:
+            if field["url"] is not None or field["observed_at"] is not None:
+                raise ValueError("Unobserved date has a provenance claim")
+        elif field["url"] != url or datetime.fromisoformat(field["observed_at"]) != observed:
+            raise ValueError("Wrong official evidence provenance")
+
+
 def _notice(notice):
     projected = {**notice}
     url = notice["official_url"]
@@ -562,6 +605,8 @@ def _notice(notice):
         }
         for name, field in notice["evidence"].items()
     }
+    if known["data_origin"] == "publisher_snapshot":
+        _verify_publisher_fields(url, projected["evidence"])
     if (url in SNAPSHOT_FACTS) != ("snapshot" in notice):
         raise ValueError("Public snapshot metadata does not match its catalog")
     if "snapshot" in notice:
@@ -595,7 +640,49 @@ def _check_synthetic_notice(url, key, title):
         raise ValueError("The synthetic result is not bound to a known notice")
 
 
-def secure_result(name, result):
+def _matches_request(name, result, args):
+    """Schema validity alone cannot bind a response to its intended subject."""
+    if name in {"get_opportunity", "get_opportunity_evidence", "get_opportunity_history"}:
+        if result["id"] != args["opportunity_id"]:
+            return False
+        if name == "get_opportunity_history":
+            return all(
+                row["source_id"] == NOTICE_SOURCES[result["id"]] for row in result["versions"]
+            )
+    if name == "get_source_status":
+        return result["source"]["id"] == args["source_id"]
+    if name == "search_opportunities":
+        rows = result["items"]
+        return len({row["id"] for row in rows}) == len(rows) and all(
+            (not args.get("source_id") or NOTICE_SOURCES[row["id"]] == args["source_id"])
+            and (not args.get("category") or row["category"] == args["category"])
+            for row in rows
+        )
+    if name == "evaluate_eligibility" and result["notice"]["id"] != args["opportunity_id"]:
+        return False
+    if name == "prepare_application" and result["opportunity_id"] != args["opportunity_id"]:
+        return False
+    if name == "compare_funding":
+        requested = set(args["opportunity_ids"])
+        members = [row["id"] for row in result["members"]]
+        if len(members) != len(requested) or set(members) != requested:
+            return False
+        if any(not set(row["ids"]) <= requested for row in result["combinations"]):
+            return False
+        if any(
+            not set(option) <= requested
+            for row in result["conditional_living_award_maxima"]
+            for option in row["options"]
+        ):
+            return False
+    if "profile_id" in result and result["profile_id"] != args.get("profile_id", "third_year"):
+        return False
+    return all(
+        result[key] == args[key] for key in ("scenario", "draft_sha256", "action") if key in args
+    )
+
+
+def secure_result(name, result, arguments):
     """Return the projected result only if the exact advertised schema accepts it."""
     validator = _VALIDATORS.get(name) if isinstance(name, str) else None
     if validator is None or not isinstance(result, dict):
@@ -623,6 +710,10 @@ def secure_result(name, result):
                 _check_synthetic_notice(member["source_url"], member["id"], member["title"])
         elif name == "prepare_application":
             _check_synthetic_notice(result["source_url"], result["opportunity_id"], result["title"])
-        return result if validator.is_valid(result) else None
+        return (
+            result
+            if validator.is_valid(result) and _matches_request(name, result, arguments)
+            else None
+        )
     except (AttributeError, KeyError, RecursionError, TypeError, ValueError):
         return None
