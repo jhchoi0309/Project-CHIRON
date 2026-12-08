@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from typing import Literal
 
-from chiron.adaptive_writing import _review_changes, writing_plan
+from chiron.adaptive_writing import _review_changes
 from chiron.application_copilot import ApplicationCopilot
 from chiron.application_documents import KINDS, _compose
 from chiron.application_polish import handoff
@@ -16,21 +16,21 @@ from chiron.core import digest, json_text
 
 Scenario = Literal["quality_engineer", "customer_support"]
 
-# Trusted source: the application section of the MIT-licensed im-poet SKILL.md
-# read in verification/copilot-040/final-client/final-2d0d301.json.
-# This adaptation provides only editing guidance, never executes skill files.
-IM_POET_VERSION = "0.8.2.3"
-IM_POET_COMMIT = "8a4059164c9750c55cdde4848d67f71640e7bec7"
+# Keep the prior draft fingerprint bound to the original fixed guidance hashes.
 IM_POET_SOURCE_SHA256 = "7f146a90eccfd1084e498a41c2b1b93e5691e5ef531cc3c7c793b95eee633fe6"
-IM_POET_GUIDANCE = (
-    "문항에 답하는 경험부터 읽으세요. 문항마다 지원자가 직접 맡은 일을 알 수 있게 쓰고 "
-    "팀 결과와 개인의 판단을 구분하세요. 수치의 기간, 단위, 비교 기준을 보존하세요. "
-    "지원동기는 확인한 행동과 직무를 연결하고 지원자의 동기나 기업 사정을 추측하지 마세요. "
-    "이미 잘 읽히는 문장은 두고 걸리는 표현을 다듬으세요."
-)
-GUIDANCE_SHA256 = digest(IM_POET_GUIDANCE)
-EDIT_LIMIT = 12
-EDIT_TEXT_LIMIT = 500
+GUIDANCE_SHA256 = "1c609173f90b58e25c66d0e82c7a2cadcf1e58317abade95f552f705df6aaf21"
+COPILOT_REVIEW_ACTIONS = ("polish_tone", "alter_number")
+_QUESTION_UNITS = {"q1": "characters", "q2": "utf8_bytes"}
+_EXPERIENCE_IDS = {
+    "결제 API 릴리스 점검": "payment_api_release",
+    "장애 재현 자동화": "incident_reproduction",
+    "지원 창구 분류": "support_triage",
+    "이용 안내문 접근성 점검": "guide_accessibility",
+}
+_NUMERIC_VARIANTS = {
+    "quality_engineer": ("12건", "13건"),
+    "customer_support": ("9개", "10개"),
+}
 
 _PORTFOLIO = """## 결제 API 릴리스 점검
 역할: 서버 품질 확인 담당
@@ -105,7 +105,7 @@ def _open(folder, scenario):
 
 def _draft(app, scenario, inventory):
     state = app.status(scenario)
-    documents, answers, _, _, _, issues = _compose(
+    documents, answers, _, _, _, _ = _compose(
         state["job"],
         inventory["experiences"],
         state["assignments"],
@@ -130,7 +130,7 @@ def _draft(app, scenario, inventory):
             ]
         )
     )
-    return state, documents, answers, issues, writing, draft_sha256
+    return state, sorted(documents), writing, draft_sha256
 
 
 def _scenario(scenario):
@@ -138,137 +138,125 @@ def _scenario(scenario):
         raise ValueError("Select a known synthetic scenario")
 
 
-def _writing(writing, draft_sha256):
-    plan = writing_plan(list(KINDS), ("im-poet",))
-    return {
-        "mode": "adapted_guidance",
-        "native_skill_executed": False,
-        "model_used_guidance": "unverified",
-        "source_skill_version": IM_POET_VERSION,
-        "source_skill_commit": IM_POET_COMMIT,
-        "source_skill_sha256": IM_POET_SOURCE_SHA256,
-        "guidance_sha256": GUIDANCE_SHA256,
-        "guidance": IM_POET_GUIDANCE,
-        "draft_sha256": draft_sha256,
-        "routes": [
-            {
-                "kind": row["kind"],
-                "skill": row["skill"] if row["intensity"] == "targeted" else None,
-                "intensity": row["intensity"],
-                "instruction": row["instruction"],
-            }
-            for row in plan["routes"]
-        ],
-        "editable_phrases": [
-            {field: row[field] for field in ("id", "kind", "field", "text", "question_id")}
-            for row in writing["phrases"]
-        ],
+def _questions(state, inventory, writing):
+    approved = {
+        experience["id"]: _EXPERIENCE_IDS[experience["title"]]
+        for experience in inventory["experiences"]
+        if experience["status"] == "user_confirmed" and experience["title"] in _EXPERIENCE_IDS
     }
+    assignments = {row["question_id"]: row["experience_id"] for row in state["assignments"]}
+    if [row["id"] for row in state["job"]["questions"]] != list(_QUESTION_UNITS):
+        raise ValueError("Unexpected synthetic question IDs")
+    questions = []
+    for question_id, unit in _QUESTION_UNITS.items():
+        budget = writing["question_budgets"][question_id]
+        current = budget["current"][unit]
+        maximum = budget["maximum"][unit]
+        if (
+            budget["review"]
+            or type(current) is not int
+            or type(maximum) is not int
+            or not 0 < current <= maximum
+        ):
+            raise ValueError("Unexpected synthetic question length")
+        questions.append(
+            {
+                "id": question_id,
+                "experience_id": approved[assignments[question_id]],
+                "length": {"unit": unit, "current": current, "maximum": maximum},
+            }
+        )
+    return questions
 
 
 def _files(prepared, folder):
     records = []
+    identities = set()
     for file in prepared["documents"]:
+        kind, format_ = file["kind"], file["format"]
+        identity = (kind, format_)
+        if kind not in KINDS or format_ not in {"docx", "pdf"} or identity in identities:
+            raise ValueError("Unexpected synthetic document kind or format")
+        identities.add(identity)
         path = Path(file["path"])
         if not path.resolve().is_relative_to(folder.resolve()):
             raise ValueError("The document is outside its temporary workspace")
         data = path.read_bytes()
-        if sha256(data).hexdigest() != file["sha256"]:
-            raise ValueError("Generated document checksum changed")
-        records.append({k: file[k] for k in ("kind", "format", "sha256", "size_bytes")})
+        fingerprint = sha256(data).hexdigest()
+        if not data or fingerprint != file["sha256"] or len(data) != file["size_bytes"]:
+            raise ValueError("Generated document checksum or size changed")
+        records.append(
+            {"kind": kind, "format": format_, "sha256": fingerprint, "size_bytes": len(data)}
+        )
     return records
 
 
 def prepare_application_demo(scenario: Scenario) -> dict:
-    """Prepare and independently verify four drafts from the fixed synthetic portfolio."""
+    """Generate and verify synthetic documents, returning metadata only."""
     _scenario(scenario)
     with TemporaryDirectory(prefix="chiron-contest-application-") as temporary:
         folder = Path(temporary).resolve()
         app, inventory = _open(folder, scenario)
-        state, drafts, answers, issues, writing, draft_sha256 = _draft(app, scenario, inventory)
+        state, kinds, writing, draft_sha256 = _draft(app, scenario, inventory)
+        if kinds != sorted(KINDS):
+            raise ValueError("Unexpected synthetic document kinds")
         prepared = prepare_application(app, scenario)
         files = _files(prepared, folder)
-        titles = {exp["id"]: exp["title"] for exp in inventory["experiences"]}
-        job = state["job"]
-        assignments = {a["question_id"]: a["experience_id"] for a in state["assignments"]}
         return {
             "scenario": scenario,
             "synthetic": True,
-            "portfolio_sha256": digest(_PORTFOLIO),
-            "notice_sha256": digest(_NOTICES[scenario]),
-            "company": job["company"],
-            "role": job["role"],
-            "duties": job["duties"],
-            "required": job["required"],
-            "preferred": job["preferred"],
-            "eligibility": prepared["eligibility"],
-            "review_status": "user_review_required",
-            "state": prepared["state"],
-            "issues": sorted({*prepared["issues"], *(row["code"] for row in issues)}),
-            "questions": [
-                {
-                    "id": question["id"],
-                    "prompt": question["prompt"],
-                    "experience": titles.get(assignments.get(question["id"])),
-                    "answer": answers[question["id"]],
-                    "length": writing["question_budgets"].get(question["id"], {}),
-                }
-                for question in job["questions"]
-            ],
-            "drafts": [
-                {"kind": kind, "blocks": [{"style": style, "text": text} for style, text in rows]}
-                for kind, rows in drafts.items()
-            ],
+            "draft_sha256": draft_sha256,
+            "user_review_required": True,
+            "document_kinds": kinds,
+            "questions": _questions(state, inventory, writing),
             "files": {
-                "status": "generated_ephemerally" if len(files) == 8 else "structured_drafts_only",
+                "status": "generated_ephemerally" if files else "unavailable",
                 "download_supported": False,
                 "records": files,
             },
-            "writing": _writing(writing, draft_sha256),
         }
 
 
-def _check_edits(edits):
-    if (
-        not isinstance(edits, list)
-        or len(edits) > EDIT_LIMIT
-        or any(
-            not isinstance(edit, dict)
-            or set(edit) != {"id", "text"}
-            or not isinstance(edit["id"], str)
-            or len(edit["id"]) > 100
-            or not isinstance(edit["text"], str)
-            or not 1 <= len(edit["text"]) <= EDIT_TEXT_LIMIT
-            for edit in edits
-        )
-    ):
-        raise ValueError("Supply a bounded list of scoped edits")
-
-
-def review_demo_writing(scenario: Scenario, draft_sha256: str, edits: list[dict]) -> dict:
-    """Verify changes against the fixed draft. The user can review the proposal in chat."""
+def review_demo_writing(scenario: Scenario, draft_sha256: str, action: str) -> dict:
+    """Check one fixed synthetic writing variant with the pinned Core."""
     _scenario(scenario)
-    _check_edits(edits)
+    if not isinstance(action, str) or action not in COPILOT_REVIEW_ACTIONS:
+        raise ValueError("Select a known synthetic writing action")
     with TemporaryDirectory(prefix="chiron-contest-writing-") as temporary:
         app, inventory = _open(Path(temporary).resolve(), scenario)
-        _, _, _, _, writing, expected = _draft(app, scenario, inventory)
+        _, _, writing, expected = _draft(app, scenario, inventory)
         if draft_sha256 != expected:
             raise ValueError("The writing proposal belongs to a different draft")
-        proposal = writing["proposal_template"] | {"edits": edits}
-        reviewed = _review_changes(writing, proposal)
-        outcomes = [
-            {k: row[k] for k in ("id", "question_id", "disposition", "reason")}
-            | ({"accepted_text": row["proposed"]} if row["disposition"] == "verified" else {})
-            for row in reviewed
-        ]
+        if action == "polish_tone":
+            field, original, replacement = "action", "하였습니다", "했습니다"
+            disposition = "verified"
+        else:
+            field = "individual_result"
+            original, replacement = _NUMERIC_VARIANTS[scenario]
+            disposition = "rejected"
+        (phrase,) = (
+            row
+            for row in writing["phrases"]
+            if row["kind"] == "cover_letter"
+            and row["question_id"] == "q1"
+            and row["field"] == field
+        )
+        if phrase["text"].count(original) != 1:
+            raise ValueError("Unexpected synthetic writing phrase")
+        change = {"id": phrase["id"], "text": phrase["text"].replace(original, replacement, 1)}
+        proposal = writing["proposal_template"] | {"edits": [change]}
+        (reviewed,) = _review_changes(writing, proposal)
+        if reviewed["disposition"] != disposition or (
+            action == "alter_number" and reviewed["reason"] != "numeric_literal_changed"
+        ):
+            raise ValueError("Unexpected synthetic writing disposition")
     return {
         "scenario": scenario,
         "synthetic": True,
-        "draft_sha256": draft_sha256,
-        "guidance_sha256": GUIDANCE_SHA256,
-        "native_skill_executed": False,
-        "model_used_guidance": "unverified",
+        "draft_sha256": expected,
+        "action": action,
+        "question_id": "q1",
+        "disposition": reviewed["disposition"],
         "applied": False,
         "user_review_required": True,
-        "edits": outcomes,
     }

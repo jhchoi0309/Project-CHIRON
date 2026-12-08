@@ -1,6 +1,7 @@
 """Add the contest-only v0.4.0 public snapshots to the frozen build.6 seed."""
 
 import json
+from hashlib import sha256
 from pathlib import Path
 
 from seed import seed as seed_build6
@@ -8,7 +9,11 @@ from seed import seed as seed_build6
 from chiron.core import Evidence, EvidenceStatus, Health, Record, Scan, Source
 from chiron.service import Chiron
 
-_CATALOG = json.loads(Path(__file__).with_name("v040-notices.json").read_text(encoding="utf-8"))
+_SNAPSHOT_SHA256 = "2c3002f3788a66ea7eb6a4446ed5968000df298e7b9c76315f220ba2c3fc5bd2"
+_snapshot_bytes = Path(__file__).with_name("v040-notices.json").read_bytes()
+if sha256(_snapshot_bytes).hexdigest() != _SNAPSHOT_SHA256:
+    raise ValueError("Contest snapshot has not been reviewed")
+_CATALOG = json.loads(_snapshot_bytes)
 if _CATALOG["schema_version"] != 1:
     raise ValueError("Unexpected public snapshot schema")
 

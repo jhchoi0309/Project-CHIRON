@@ -1,18 +1,24 @@
-"""Be My Agent candidate backed by the published CHIRON 0.4.0 wheel."""
+"""Closed input and output boundary for the Builder's pinned CHIRON runtime."""
 
+import json
 import re
+import unicodedata
+from datetime import date
 from pathlib import Path
 
-from anyio import CapacityLimiter, to_thread
+from anyio import CapacityLimiter, fail_after, to_thread
 from contest_engines import ENGINE_TOOLS, engine_result
 from contest_intelligence import synthetic_profile
-from contest_output import CATALOG, SOURCE_NAMES, opportunity, result_envelope, safe_envelope, shape
+from contest_output import CATALOG, SOURCE_NAMES, result_envelope, safe_envelope
 from contest_output import safe_result as project_public
-from copilot_v040 import EDIT_LIMIT, EDIT_TEXT_LIMIT, prepare_application_demo, review_demo_writing
+from contest_security import OUTPUT_SCHEMAS, secure_result
+from copilot_v040 import COPILOT_REVIEW_ACTIONS, prepare_application_demo, review_demo_writing
+from jsonschema import Draft202012Validator
 from managed import ManagedIngress as BaseIngress
+from mcp.shared.version import SUPPORTED_PROTOCOL_VERSIONS
 from v040_seed import SNAPSHOT_FACTS, SNAPSHOT_SOURCE_NAMES
 
-from chiron.core import ChironError
+from chiron.integrations.remote_guard import reply
 from chiron.integrations.remote_mcp import create_app
 from chiron.service import Chiron
 
@@ -20,6 +26,8 @@ _PUBLIC_CATALOG = CATALOG | SNAPSHOT_FACTS
 _PUBLIC_SOURCES = SOURCE_NAMES | SNAPSHOT_SOURCE_NAMES
 _SCENARIO = {"type": "string", "enum": ["quality_engineer", "customer_support"]}
 _DIGEST = "[a-f0-9]{64}"
+_ID = {"type": "string", "pattern": "^[a-f0-9]{32}$"}
+_REQUEST_ID = re.compile(r"(?:[0-9]{1,16}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})")
 _ANNOTATIONS = {
     "readOnlyHint": True,
     "destructiveHint": False,
@@ -27,18 +35,62 @@ _ANNOTATIONS = {
     "openWorldHint": False,
 }
 _MAX_PARALLEL_PACKETS = CapacityLimiter(2)
+_MAX_REQUEST_BYTES = 65_536
+
+
+def _object(properties, required=()):
+    return {
+        "type": "object",
+        "properties": properties,
+        "additionalProperties": False,
+        "required": list(required),
+    }
+
+
+def _limit(maximum):
+    return {"type": "integer", "minimum": 1, "maximum": maximum}
+
+
+def _choice(*values):
+    return {"type": "string", "enum": list(values)}
+
+
+_OFFSET = {"type": "integer", "minimum": 0, "maximum": 100_000}
+_PUBLIC_INPUTS = {
+    "search_opportunities": _object(
+        {
+            "keyword": {"type": "string", "maxLength": 200},
+            "category": _choice("", *sorted({row["category"] for row in _PUBLIC_CATALOG.values()})),
+            "source_id": _choice("", *sorted(_PUBLIC_SOURCES)),
+            "limit": _limit(100),
+            "offset": _OFFSET,
+            "mode": _choice("all", "scholarship"),
+            "title_match": _choice("literal", "hangul_spacing"),
+            "closing_by": {
+                "anyOf": [
+                    {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+                    {"type": "null"},
+                ]
+            },
+        }
+    ),
+    **{
+        name: _object({"opportunity_id": _ID}, ("opportunity_id",))
+        for name in ("get_opportunity", "get_opportunity_evidence", "get_opportunity_history")
+    },
+    "get_coverage": _object({}),
+    "list_sources": _object({"limit": _limit(100), "offset": _OFFSET}),
+    "get_source_status": _object(
+        {"source_id": _choice(*sorted(_PUBLIC_SOURCES)), "limit": _limit(50)}, ("source_id",)
+    ),
+}
 
 
 def _tool(name, description, properties):
     return {
         "name": name,
         "description": description,
-        "inputSchema": {
-            "type": "object",
-            "properties": properties,
-            "additionalProperties": False,
-            "required": list(properties),
-        },
+        "inputSchema": _object(properties, properties),
         "annotations": _ANNOTATIONS,
     }
 
@@ -46,73 +98,138 @@ def _tool(name, description, properties):
 COPILOT_TOOLS = (
     _tool(
         "prepare_application_demo",
-        "같은 합성 포트폴리오의 QA 엔지니어 또는 고객지원 예시를 골라 "
-        "공고 분석, 네 가지 서류 초안과 검토 결과를 확인합니다.",
+        "QA와 고객지원의 고정 합성 사례에서 검증한 문항, 경험 ID, 문서 메타데이터를 확인합니다.",
         {"scenario": _SCENARIO},
     ),
     _tool(
         "review_demo_writing",
-        "합성 문서의 수정 제안을 원래 초안의 지문과 대조합니다. 검증 결과는 사용자 검토용입니다.",
+        "고정 합성 초안의 문체 변경과 수치 변경 중 하나를 실제 검증하여 상태를 반환합니다.",
         {
             "scenario": _SCENARIO,
             "draft_sha256": {"type": "string", "pattern": "^" + _DIGEST + "$"},
-            "edits": {
-                "type": "array",
-                "minItems": 1,
-                "maxItems": EDIT_LIMIT,
-                "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "properties": {
-                        "id": {"type": "string", "maxLength": 100, "minLength": 1},
-                        "text": {"type": "string", "maxLength": EDIT_TEXT_LIMIT, "minLength": 1},
-                    },
-                    "required": ["id", "text"],
-                },
-            },
+            "action": _choice(*COPILOT_REVIEW_ACTIONS),
         },
     ),
 )
-_COPILOT_ARGUMENTS = {tool["name"]: set(tool["inputSchema"]["required"]) for tool in COPILOT_TOOLS}
+_EXTENDED = {tool["name"]: tool for tool in (*ENGINE_TOOLS, *COPILOT_TOOLS)}
+_INPUTS = _PUBLIC_INPUTS | {name: tool["inputSchema"] for name, tool in _EXTENDED.items()}
+_VALIDATORS = {name: Draft202012Validator(schema) for name, schema in _INPUTS.items()}
 
 
-def _snapshot_notice(row):
-    if row is None or row.get("official_url") not in SNAPSHOT_FACTS:
-        return row
-    known = SNAPSHOT_FACTS[row["official_url"]]
+def _request_id(value):
+    return (
+        type(value) is int
+        and 0 <= value <= 2**53 - 1
+        or isinstance(value, str)
+        and _REQUEST_ID.fullmatch(value) is not None
+    )
+
+
+def _unique_pairs(items):
+    values = dict(items)
+    if len(items) != len(values):
+        raise ValueError("Duplicate keys")
+    return values
+
+
+def _non_json_number(_):
+    raise ValueError("Invalid number")
+
+
+def _arguments_valid(name, arguments):
+    validator = _VALIDATORS.get(name) if isinstance(name, str) else None
+    if validator is None or not isinstance(arguments, dict) or not validator.is_valid(arguments):
+        return False
+    for field, pattern in (("opportunity_id", r"[a-f0-9]{32}"), ("draft_sha256", _DIGEST)):
+        if field in arguments and re.fullmatch(pattern, arguments[field]) is None:
+            return False
+    if name == "search_opportunities":
+        query = arguments.get("keyword", "")
+        if any(unicodedata.category(char).startswith("C") for char in query):
+            return False
+        if day := arguments.get("closing_by"):
+            try:
+                if date.fromisoformat(day).isoformat() != day:
+                    return False
+            except ValueError:
+                return False
+    return True
+
+
+def _rpc_error(request_id, code, message):
     return {
-        **row,
-        "snapshot": {
-            "starts_at": known["starts_at"],
-            "deadline_at": known["deadline_at"],
-            "deadline_precision": "datetime" if "T" in known["deadline_at"] else "date",
-            "scope": known["scope"],
-            "verification": known["verification"],
-        },
+        "jsonrpc": "2.0",
+        "id": request_id if _request_id(request_id) else None,
+        "error": {"code": code, "message": message},
     }
+
+
+def _mcp_frame_error(message):
+    if (
+        not isinstance(message, dict)
+        or message.get("jsonrpc") != "2.0"
+        or message.keys() - {"jsonrpc", "id", "method", "params"}
+    ):
+        return _rpc_error(None, -32600, "Request unavailable.")
+    method, request_id, params = message.get("method"), message.get("id"), message.get("params", {})
+    if method == "notifications/initialized" and "id" not in message and params == {}:
+        return None
+    if not _request_id(request_id):
+        return _rpc_error(None, -32600, "Request unavailable.")
+    if method == "tools/call":
+        if (
+            not isinstance(params, dict)
+            or params.keys() - {"name", "arguments"}
+            or not _arguments_valid(params.get("name"), params.get("arguments", {}))
+        ):
+            return result_envelope(message, None)
+        return None
+    if (
+        method in ("tools/list", "ping")
+        and params == {}
+        or (
+            method == "initialize"
+            and isinstance(params, dict)
+            and (
+                params.keys() <= {"protocolVersion", "capabilities", "clientInfo"}
+                and params.get("protocolVersion") in SUPPORTED_PROTOCOL_VERSIONS
+                and isinstance(params.get("capabilities"), dict)
+                and isinstance(params.get("clientInfo"), dict)
+            )
+        )
+    ):
+        return None
+    return _rpc_error(request_id, -32601, "Method unavailable.")
 
 
 def safe_result(name, data):
     result = project_public(name, data, catalog=_PUBLIC_CATALOG, source_names=_PUBLIC_SOURCES)
     if result is None:
         return None
-    if name in ("get_opportunity", "get_opportunity_evidence"):
-        return _snapshot_notice(result)
-    if name == "search_opportunities":
-        result["items"] = [_snapshot_notice(row) for row in result["items"]]
+    notices = (
+        result["items"]
+        if name == "search_opportunities"
+        else ((result,) if name in ("get_opportunity", "get_opportunity_evidence") else ())
+    )
+    for row in notices:
+        if (known := SNAPSHOT_FACTS.get(row["official_url"])) is not None:
+            deadline = known["deadline_at"]
+            row["snapshot"] = {
+                "starts_at": known["starts_at"],
+                "deadline_at": deadline,
+                "deadline_precision": "datetime" if "T" in deadline else "date",
+                "scope": "PUBLIC_PUBLISHER_SNAPSHOT",
+                "verification": known["verification"],
+            }
     return result
 
 
 def _extra_official_eligibility(data_dir, arguments):
-    if (
-        set(arguments) != {"opportunity_id", "profile_id"}
-        or synthetic_profile(arguments["profile_id"]) is None
-        or shape(arguments["opportunity_id"], r"[0-9a-f]{32}") is None
-    ):
+    if synthetic_profile(arguments["profile_id"]) is None:
         return None
     item = Chiron(data_dir, public_read_only=True).public.get(arguments["opportunity_id"])
-    notice = _snapshot_notice(opportunity(item, SNAPSHOT_FACTS))
-    if notice is None:
+    notice = safe_result("get_opportunity", item)
+    if notice is None or notice["official_url"] not in SNAPSHOT_FACTS:
         return None
     return {
         "scope": "official_snapshot_only",
@@ -122,58 +239,141 @@ def _extra_official_eligibility(data_dir, arguments):
     }
 
 
-def _copilot(name, arguments):
-    if set(arguments) != _COPILOT_ARGUMENTS[name]:
+async def _tool_call(request, response, data_dir):
+    args = request["params"].get("arguments", {})
+    name = request["params"]["name"]
+    if not _arguments_valid(name, args) or response.get("id") != request["id"]:
         return None
-    if name == "prepare_application_demo":
-        return prepare_application_demo(arguments["scenario"])
-    digest = arguments["draft_sha256"]
-    edits = arguments["edits"]
-    if not isinstance(digest, str) or re.fullmatch(_DIGEST, digest) is None or not edits:
-        return None
-    return review_demo_writing(arguments["scenario"], digest, edits)
+    extended, value = await engine_result(request, response, data_dir)
+    if response.get("result", {}).get("isError") is True:
+        if name == "prepare_application_demo":
+            value = await to_thread.run_sync(
+                prepare_application_demo, args["scenario"], limiter=_MAX_PARALLEL_PACKETS
+            )
+        elif name == "review_demo_writing":
+            value = await to_thread.run_sync(
+                review_demo_writing,
+                args["scenario"],
+                args["draft_sha256"],
+                args["action"],
+                limiter=_MAX_PARALLEL_PACKETS,
+            )
+        elif name == "evaluate_eligibility" and value is None:
+            value = await to_thread.run_sync(_extra_official_eligibility, data_dir, args)
+    if not extended and name not in _EXTENDED:
+        result = response.get("result", {})
+        data = result.get("structuredContent")
+        if isinstance(data, dict) and not result.get("isError"):
+            value = safe_result(name, data)
+    return secure_result(name, value)
 
 
 async def _project(request, response, data_dir):
-    if request.get("method") != "tools/call":
-        return safe_envelope(request, response, (*ENGINE_TOOLS, *COPILOT_TOOLS), safe_result)
-
-    extended, value = await engine_result(request, response, data_dir)
-    params = request.get("params")
-    if not isinstance(params, dict):
-        return result_envelope(response, None)
-    name = params.get("name")
-    if not isinstance(name, str):
-        return result_envelope(response, None)
-    arguments = params.get("arguments", {})
-    result = response.get("result")
-    accepted_frame = (
-        isinstance(result, dict)
-        and result.get("isError") is True
-        and response.get("id") == request.get("id")
-        and isinstance(arguments, dict)
-    )
-    if accepted_frame and value is None:
+    method = request["method"]
+    if method == "tools/call":
         try:
-            if name in _COPILOT_ARGUMENTS:
-                return result_envelope(
-                    response,
-                    await to_thread.run_sync(
-                        _copilot, name, arguments, limiter=_MAX_PARALLEL_PACKETS
-                    ),
-                )
-            if name == "evaluate_eligibility":
-                value = await to_thread.run_sync(_extra_official_eligibility, data_dir, arguments)
-        except (ChironError, OSError, ValueError, TypeError, KeyError):
-            return result_envelope(response, None)
-    if extended or name in _COPILOT_ARGUMENTS:
-        return result_envelope(response, value)
-    return safe_envelope(request, response, project=safe_result)
+            return result_envelope(request, await _tool_call(request, response, data_dir))
+        except Exception:
+            # No exception from a parser, filesystem or pinned runtime is a public field.
+            return result_envelope(request, None)
+    if method == "tools/list" and "result" in response:
+        listing = safe_envelope(request, response, tuple(_EXTENDED.values()))
+        tools = [
+            {
+                "name": item["name"],
+                "description": item["description"],
+                "annotations": item["annotations"],
+                "inputSchema": _INPUTS[item["name"]],
+                "outputSchema": OUTPUT_SCHEMAS[item["name"]],
+            }
+            for item in listing["result"]["tools"]
+            if item["name"] in OUTPUT_SCHEMAS
+        ]
+        return {"jsonrpc": "2.0", "id": request["id"], "result": {"tools": tools}}
+    if method == "initialize" and "result" in response:
+        result = response["result"]
+        if result.get("protocolVersion") not in SUPPORTED_PROTOCOL_VERSIONS:
+            return _rpc_error(request["id"], -32600, "Request unavailable.")
+        return {
+            "jsonrpc": "2.0",
+            "id": request["id"],
+            "result": {
+                "protocolVersion": result["protocolVersion"],
+                "capabilities": {"tools": {"listChanged": False}},
+                "serverInfo": {"name": "CHIRON Builder", "version": "0.4.0-build.3"},
+            },
+        }
+    if method == "ping" and "result" in response:
+        return {"jsonrpc": "2.0", "id": request["id"], "result": {}}
+    return _rpc_error(request.get("id"), -32600, "Request unavailable.")
 
 
 class ManagedIngress(BaseIngress):
     def __init__(self, public_app, data_dir):
         super().__init__(public_app, data_dir, project=_project)
+
+    async def __call__(self, scope, receive, send):
+        if (
+            scope["type"] != "http"
+            or scope["method"] != "POST"
+            or scope["path"] not in ("/", "/mcp")
+        ):
+            await super().__call__(scope, receive, send)
+            return
+        data = bytearray()
+        try:
+            with fail_after(5):
+                while True:
+                    entry = await receive()
+                    if entry["type"] != "http.request":
+                        return
+                    chunk = entry.get("body", b"")
+                    if len(data) + len(chunk) > _MAX_REQUEST_BYTES:
+                        await reply(send, 413, {"error": "REQUEST_TOO_LARGE"})
+                        return
+                    data.extend(chunk)
+                    if not entry.get("more_body"):
+                        break
+        except TimeoutError:
+            await reply(send, 408, {"error": "REQUEST_TIMEOUT"})
+            return
+        try:
+            request = json.loads(
+                data.decode("utf-8"),
+                object_pairs_hook=_unique_pairs,
+                parse_constant=_non_json_number,
+            )
+            error = _mcp_frame_error(request)
+        except (ValueError, TypeError, RecursionError):
+            await reply(send, 400, _rpc_error(None, -32700, "Request unavailable."))
+            return
+        if error is not None:
+            await reply(send, 200, error)
+            return
+
+        sent = False
+
+        async def replay():
+            nonlocal sent
+            if sent:
+                return await receive()
+            sent = True
+            return {"type": "http.request", "body": bytes(data), "more_body": False}
+
+        started = False
+
+        async def dispatch(event):
+            nonlocal started
+            if event["type"] == "http.response.start":
+                started = True
+            await send(event)
+
+        try:
+            await super().__call__(scope, replay, dispatch)
+        except Exception:
+            if started:
+                raise
+            await reply(send, 502, {"error": "PUBLIC_RESULT_UNAVAILABLE"})
 
 
 if __name__ == "__main__":
@@ -187,4 +387,5 @@ if __name__ == "__main__":
         proxy_headers=False,
         access_log=False,
         ws="none",
+        limit_concurrency=64,
     )

@@ -20,16 +20,13 @@ jobs:
           persist-credentials: false
       - name: Build the digest-pinned Linux candidate
         run: docker build -f deploy/be-my-agent/Dockerfile.v040 -t chiron-builder-v040 .
-      - name: Verify the eleven previous contracts and the Copilot boundary
+      - name: Verify the source, transport, and Copilot boundaries without network
         run: |
           docker run --rm --network none --read-only --env CHIRON_FREEZE=0 \
             --tmpfs /tmp:rw,nosuid,nodev,size=128m \
             --volume "$PWD/deploy/be-my-agent/verify_v040_core.py:/opt/chiron/verify_v040_core.py:ro" \
-            chiron-builder-v040 python verify_v040_core.py \
-              --wheel project_chiron-0.4.0-py3-none-any.whl \
-              --gateway managed_v040:ManagedIngress --seed v040_seed:seed \
-              --projection managed_v040:safe_result --notices v040-notices.json \
-              --extra-tool prepare_application_demo --extra-tool review_demo_writing
+            --volume "$PWD/deploy/be-my-agent/verify_build3_security.py:/opt/chiron/verify_build3_security.py:ro" \
+            chiron-builder-v040 python verify_build3_security.py
       - name: Verify the candidate from a Linux loopback client
         run: |
           docker run --detach --name chiron-v040 --read-only \
@@ -51,8 +48,9 @@ jobs:
 
           init = rpc("initialize", {"protocolVersion": "2025-11-25", "capabilities": {},
                                     "clientInfo": {"name": "linux-smoke", "version": "1"}})
-          assert init["serverInfo"]["version"] == "0.4.0", init
-          assert len(rpc("tools/list", {})["tools"]) == 13
+          assert init["serverInfo"]["version"] == "0.4.0-build.3", init
+          tools = rpc("tools/list", {})["tools"]
+          assert len(tools) == 13 and all("outputSchema" in tool for tool in tools)
           for scenario in ("quality_engineer", "customer_support"):
               result = rpc("tools/call", {"name": "prepare_application_demo",
                                           "arguments": {"scenario": scenario}})
