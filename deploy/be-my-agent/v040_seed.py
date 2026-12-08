@@ -23,6 +23,9 @@ SNAPSHOT_FACTS = {
     for source in _CATALOG["sources"]
     for row in source["records"]
 }
+SNAPSHOT_SOURCE_IDS = {
+    row["official_url"]: source["id"] for source in _CATALOG["sources"] for row in source["records"]
+}
 SNAPSHOT_SOURCE_NAMES = {
     source["id"]: (source["name"], source["listing_url"]) for source in _CATALOG["sources"]
 }

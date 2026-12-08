@@ -1,6 +1,6 @@
 FROM python:3.14.10-slim-trixie
 WORKDIR /opt/chiron
-LABEL org.opencontainers.image.version="0.4.0-build.4" \
+LABEL org.opencontainers.image.version="0.4.0-build.5" \
       io.project-chiron.core.revision="2d0d301e5824c28f29a71bdca9a28aa5c5d37fca" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

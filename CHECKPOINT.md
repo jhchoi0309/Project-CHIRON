@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 2026년 12월 8일, 공모전 v0.4.0 응답 검증
+
+[공모전 전용 후보와 모의 응답 비교](deploy/be-my-agent/v040-build5-security.md)에서 잘못 연결된 근거와 일반 오류 뒤의 확장 도구 실행을 확인했다. 이전 후보에서 정상으로 처리한 18건을 새 후보가 모두 차단했다. 공개 배포 채널과 기존 빌더 버전은 유지했다. 주최 측 반려 원인은 확인되지 않았다.
+
 ## 2026년 12월 5일, v0.4.0 Public Alpha 공개
 
 검증 커밋 `77006cb`와 병합 기준 `9c7f4a7`에서 확인한 자료로 제품 `2d0d301`을 태그했다. GitHub 사전 릴리스에서 첨부 16개를 다시 받아 게시 전 파일과 바이트 단위로 비교했다. macOS에서 신규 설치와 v0.3.3 업데이트를 실행했다. RC1의 합성 포트폴리오와 PDF 및 DOCX 8개, 기존 클라이언트의 권한과 철회 상태도 유지됐다. [공개 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0), [다운로드와 설치 증빙](verification/copilot-040/public-release/README.md)

@@ -259,8 +259,22 @@ async def _tool_call(request, response, data_dir):
     name = request["params"]["name"]
     if not _arguments_valid(name, args) or response.get("id") != request["id"]:
         return None
-    extended, value = await engine_result(request, response, data_dir)
-    if response.get("result", {}).get("isError") is True:
+    result = response.get("result", {})
+    if name not in _EXTENDED:
+        data = result.get("structuredContent")
+        if result.get("isError") is not False or not isinstance(data, dict):
+            return None
+        value = safe_result(name, data)
+    else:
+        # Only the pinned SDK's exact unregistered-tool reply permits a local
+        # handler. An unrelated denial or runtime failure must not trigger it.
+        expected = [{"type": "text", "text": f"Unknown tool: {name}"}]
+        if (
+            result.keys() != {"isError", "content"}
+            or result["isError"] is not True
+            or result["content"] != expected
+        ):
+            return None
         if name == "prepare_application_demo":
             value = await to_thread.run_sync(
                 prepare_application_demo, args["scenario"], limiter=_MAX_PARALLEL_PACKETS
@@ -273,14 +287,11 @@ async def _tool_call(request, response, data_dir):
                 args["action"],
                 limiter=_MAX_PARALLEL_PACKETS,
             )
-        elif name == "evaluate_eligibility" and value is None:
-            value = await to_thread.run_sync(_extra_official_eligibility, data_dir, args)
-    if not extended and name not in _EXTENDED:
-        result = response.get("result", {})
-        data = result.get("structuredContent")
-        if isinstance(data, dict) and not result.get("isError"):
-            value = safe_result(name, data)
-    return secure_result(name, value)
+        else:
+            _, value = await engine_result(request, response, data_dir)
+            if name == "evaluate_eligibility" and value is None:
+                value = await to_thread.run_sync(_extra_official_eligibility, data_dir, args)
+    return secure_result(name, value, args)
 
 
 async def _project(request, response, data_dir):
@@ -315,7 +326,7 @@ async def _project(request, response, data_dir):
             "result": {
                 "protocolVersion": result["protocolVersion"],
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "CHIRON Builder", "version": "0.4.0-build.4"},
+                "serverInfo": {"name": "CHIRON Builder", "version": "0.4.0-build.5"},
             },
         }
     if method == "ping" and "result" in response:
