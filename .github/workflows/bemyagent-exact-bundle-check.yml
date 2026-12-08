@@ -1,0 +1,146 @@
+name: Verify exact Be My Agent source bundle on Linux
+"on":
+  push:
+    branches: [competition/bemyagent-v040-build3-transport]
+    paths:
+      - .github/workflows/bemyagent-exact-bundle-check.yml
+      - deploy/be-my-agent/transport/CHIRON_BUILD3_FB121FA.bundle
+permissions:
+  contents: read
+jobs:
+  candidate:
+    if: github.repository == 'jhchoi0309/Project-CHIRON' && github.ref == 'refs/heads/competition/bemyagent-v040-build3-transport'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify bundle and restore exact commit ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/deploy/be-my-agent/transport/CHIRON_BUILD3_FB121FA.bundle"
+          printf '%s  %s\n' 096b29fc50daa2bd702ca15e043045b598343e7f69b41a371ffe05dcaa26e6e0 "$bundle" | sha256sum -c -
+          source="$RUNNER_TEMP/chiron-candidate"
+          git init --quiet "$source"
+          git -C "$source" fetch --no-tags https://github.com/jhchoi0309/Project-CHIRON.git refs/heads/bemyagent-v040-candidate:refs/heads/frozen-source
+          test "$(git -C "$source" rev-parse refs/heads/frozen-source)" = 1b3b231a60cdc230d47aac155d296153e819891f
+          git -C "$source" bundle verify "$bundle"
+          git -C "$source" fetch --no-tags "$bundle" refs/heads/competition/bemyagent-v040-build3:refs/heads/exact-candidate
+          test "$(git -C "$source" rev-parse refs/heads/exact-candidate)" = fb121faf5df2a1585300369efe80697529b8ae76
+          test "$(git -C "$source" rev-parse 'refs/heads/exact-candidate^{tree}')" = 3469502eeeaa506a9c63e3354988046849ca69f3
+          test "$(git -C "$source" rev-parse 'refs/heads/exact-candidate~1')" = ed668b34f7203b3e1bdc1ec53ecf2e3a3a74e45c
+          test "$(git -C "$source" rev-parse 'refs/heads/exact-candidate~2')" = 19fb03c775c6373807d0c419e498b168cd105319
+          test "$(git -C "$source" rev-parse 'refs/heads/exact-candidate~3')" = 1b3b231a60cdc230d47aac155d296153e819891f
+          git -C "$source" checkout --quiet --detach refs/heads/exact-candidate
+          git -C "$source" log --format='%H %T' -1
+          echo "CHIRON_SOURCE=$source" >> "$GITHUB_ENV"
+      - name: Linux container build and read-only transport checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$CHIRON_SOURCE"
+          test "$(git rev-parse HEAD)" = fb121faf5df2a1585300369efe80697529b8ae76
+          docker build --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            -f deploy/be-my-agent/Dockerfile.v040 -t chiron-builder-v040 .
+          docker image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}' chiron-builder-v040
+          docker run --rm --network none --read-only --env CHIRON_FREEZE=0 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=128m \
+            --volume "$PWD/deploy/be-my-agent/verify_v040_core.py:/opt/chiron/verify_v040_core.py:ro" \
+            --volume "$PWD/deploy/be-my-agent/verify_build3_security.py:/opt/chiron/verify_build3_security.py:ro" \
+            chiron-builder-v040 python verify_build3_security.py
+      - name: Git candidate loopback and public boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --detach --name chiron-v040 --read-only \
+            --tmpfs /tmp:rw,nosuid,nodev,size=128m --publish 127.0.0.1:8000:8000 chiron-builder-v040
+          curl --fail --retry 12 --retry-delay 1 --retry-all-errors --max-time 3 http://127.0.0.1:8000/readyz
+          python3 - <<'PY'
+          import json
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+
+          def rpc(method, params):
+              request = Request("http://127.0.0.1:8000/mcp",
+                                data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
+                                                 "params": params}).encode(),
+                                headers={"Content-Type": "application/json",
+                                         "Accept": "application/json, text/event-stream"})
+              with urlopen(request, timeout=30) as response:
+                  return json.load(response)["result"]
+
+          init = rpc("initialize", {"protocolVersion": "2025-11-25", "capabilities": {},
+                                    "clientInfo": {"name": "linux-smoke", "version": "1.0"}})
+          assert init["serverInfo"]["version"] == "0.4.0-build.3", init
+          tools = rpc("tools/list", {})["tools"]
+          assert len(tools) == 13 and all("outputSchema" in tool for tool in tools)
+          for scenario in ("quality_engineer", "customer_support"):
+              result = rpc("tools/call", {"name": "prepare_application_demo",
+                                          "arguments": {"scenario": scenario}})
+              output = result["structuredContent"]
+              assert not result["isError"] and output["synthetic"], output
+              assert len(output["files"]["records"]) == 8
+              assert output["files"]["download_supported"] is False
+          try:
+              urlopen("http://127.0.0.1:8000/mcp/personal", timeout=5)
+          except HTTPError as error:
+              assert error.code == 404
+          else:
+              raise AssertionError("Personal endpoint is exposed")
+          PY
+      - name: Container startup results
+        if: always()
+        run: docker logs chiron-v040 2>/dev/null || true
+  publish-exact-ref:
+    needs: candidate
+    if: github.repository == 'jhchoi0309/Project-CHIRON' && github.ref == 'refs/heads/competition/bemyagent-v040-build3-transport'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Validate and transfer the original Git objects without checking out candidate code
+        shell: bash
+        env:
+          CHIRON_ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          bundle="$GITHUB_WORKSPACE/deploy/be-my-agent/transport/CHIRON_BUILD3_FB121FA.bundle"
+          candidate=fb121faf5df2a1585300369efe80697529b8ae76
+          origin=https://github.com/jhchoi0309/Project-CHIRON.git
+          ref=refs/heads/competition/bemyagent-v040-build3
+          printf '%s  %s\n' 096b29fc50daa2bd702ca15e043045b598343e7f69b41a371ffe05dcaa26e6e0 "$bundle" | sha256sum -c -
+          source="$RUNNER_TEMP/chiron-transport.git"
+          git init --quiet --bare "$source"
+          git --git-dir="$source" fetch --no-tags "$origin" refs/heads/bemyagent-v040-candidate:refs/heads/frozen-source
+          test "$(git --git-dir="$source" rev-parse refs/heads/frozen-source)" = 1b3b231a60cdc230d47aac155d296153e819891f
+          git --git-dir="$source" bundle verify "$bundle"
+          git --git-dir="$source" fetch --no-tags "$bundle" "$ref:refs/heads/exact-candidate"
+          test "$(git --git-dir="$source" rev-parse refs/heads/exact-candidate)" = "$candidate"
+          test "$(git --git-dir="$source" rev-parse 'refs/heads/exact-candidate^{tree}')" = 3469502eeeaa506a9c63e3354988046849ca69f3
+          test "$(git --git-dir="$source" rev-parse 'refs/heads/exact-candidate~1')" = ed668b34f7203b3e1bdc1ec53ecf2e3a3a74e45c
+          test "$(git --git-dir="$source" rev-parse 'refs/heads/exact-candidate~2')" = 19fb03c775c6373807d0c419e498b168cd105319
+          test "$(git --git-dir="$source" rev-parse 'refs/heads/exact-candidate~3')" = 1b3b231a60cdc230d47aac155d296153e819891f
+          lookup_status=0
+          git ls-remote --exit-code "$origin" "$ref" >/dev/null || lookup_status=$?
+          if [[ "$lookup_status" == 0 ]]; then
+            echo 'Candidate ref already exists; creation skipped.'
+            test "$(git ls-remote "$origin" "$ref" | cut -f1)" = "$candidate"
+            exit
+          fi
+          test "$lookup_status" = 2
+          test -n "$CHIRON_ACTIONS_TOKEN"
+          basic_auth=$(printf 'x-access-token:%s' "$CHIRON_ACTIONS_TOKEN" | base64 -w 0)
+          printf '::add-mask::%s\n' "$basic_auth"
+          GIT_CONFIG_COUNT=1 \
+          GIT_CONFIG_KEY_0=http.https://github.com/.extraheader \
+          GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $basic_auth" \
+          git --git-dir="$source" push --porcelain "$origin" "$candidate:$ref"
+          test "$(git ls-remote "$origin" "$ref" | cut -f1)" = "$candidate"
