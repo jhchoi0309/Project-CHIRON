@@ -18,8 +18,13 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Build the digest-pinned Linux candidate
-        run: docker build -f deploy/be-my-agent/Dockerfile.v040 -t chiron-builder-v040 .
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Build the exact Linux candidate with the pinned public wheel
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          docker build --label "org.opencontainers.image.revision=$(git rev-parse HEAD)" \
+            -f deploy/be-my-agent/Dockerfile.v040 -t chiron-builder-v040 .
+          docker image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}}' chiron-builder-v040
       - name: Verify the source, transport, and Copilot boundaries without network
         run: |
           docker run --rm --network none --read-only --env CHIRON_FREEZE=0 \
