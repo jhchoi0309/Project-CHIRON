@@ -1,0 +1,48 @@
+name: CHIRON 0.4.2 공모전 후보 검사
+"on":
+  pull_request:
+    paths:
+      - ".github/workflows/bemyagent-v042.yml"
+      - "deploy/contest042/**"
+      - "Dockerfile"
+      - "Dockerfile.dockerignore"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: 후보 커밋과 Core 트리 확인
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git rev-parse HEAD:src/chiron)" = b30c7f0eb283d766beef4c9255976077147a8ae2
+      - name: 리눅스 빌드와 네트워크 차단 실행
+        run: |
+          docker build --tag chiron-042 .
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m chiron-042 python -S deploy/contest042/verify042.py
+      - name: 실제 컨테이너에서 TCP 도구 계약과 임시 자료 정리 확인
+        run: |
+          docker run --detach --name chiron-042-run --read-only --network none --tmpfs /tmp:rw,nosuid,nodev,noexec,size=64m chiron-042
+          for attempt in $(seq 1 20); do
+            if docker exec chiron-042-run python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz',timeout=2).close()"; then break; fi
+            sleep 1
+          done
+          docker exec chiron-042-run python -S deploy/contest042/verify042.py --tcp
+          docker exec chiron-042-run python -c "from pathlib import Path; assert not list(Path('/tmp').iterdir())"
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+      - name: MCP 클라이언트와 관련 회귀 검사
+        env:
+          PYTHONPATH: src:deploy/be-my-agent:deploy/contest042
+        run: |
+          python -m pip install --only-binary=:all: -c configs/distribution-constraints.txt mcp==1.30.0 PyJWT[crypto]==2.15.1 pypdf==7.2.0
+          python -m unittest -v test_contest042 tests.test_qualification_readiness tests.test_document_review tests.test_research_extraction tests.test_readiness_application_windows tests.test_temporal_readiness
