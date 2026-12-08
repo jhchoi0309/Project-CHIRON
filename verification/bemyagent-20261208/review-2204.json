@@ -1,0 +1,181 @@
+{
+  "observed_at_kst": "2026-12-08T22:04:00+09:00",
+  "review_source": "빌더의 릴리즈 상세 화면",
+  "agent": {
+    "version": "0.3.3-planb.1",
+    "review": "검수 중",
+    "deploy_button_enabled": false,
+    "production_requests": 0,
+    "mcp": "0.3.3-build.5",
+    "mcp_running": true,
+    "model": "claude-opus-5-5"
+  },
+  "required_items_saved": 1,
+  "required_items": 3,
+  "submitted": false,
+  "review_reason_code": "AI Safe Evaluator",
+  "review_cause_confirmed": false,
+  "failed_tool": null,
+  "failing_input": null,
+  "diagnostic_log": null,
+  "candidates": [
+    {
+      "version": "0.4.2-contest.1",
+      "commit": "57425f89c680724bdf090418534be5626bdc0b44",
+      "tree": "88ce32b13657561b8d8d15cfd93dbc3183a44601",
+      "pr": 40,
+      "ci": {
+        "id": 147465393294,
+        "name": "verify",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48062930199,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "후보 커밋과 Core 트리 확인",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "리눅스 빌드와 네트워크 차단 실행",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "실제 컨테이너에서 TCP 도구 계약과 임시 자료 정리 확인",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "MCP 클라이언트와 관련 회귀 검사",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      "created_at_kst": "2026-12-08T22:00:14+09:00",
+      "review": "검수 반려",
+      "deployed": false,
+      "scan": {
+        "passed": true,
+        "critical": 0,
+        "high": 59,
+        "digest_prefix": "sha256:673f875165b0"
+      }
+    },
+    {
+      "version": "0.4.0-build.5",
+      "commit": "96dc7a19bad6c5801576849b71a7d39fcf3cb1a1",
+      "tree": "4fbed184ab9d6f7fbb59e2442a0ca46817e138c2",
+      "pr": 41,
+      "ci": {
+        "id": 147465514546,
+        "name": "candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48062966758,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Build the exact Linux candidate with the pinned public wheel",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Verify the source, transport, and Copilot boundaries without network",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify the candidate from a Linux loopback client",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Report container startup results",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      "created_at_kst": "2026-12-08T22:01:10+09:00",
+      "review": "검수 반려",
+      "deployed": false,
+      "scan": {
+        "passed": true,
+        "critical": 0,
+        "high": 54,
+        "digest_prefix": "sha256:7bdb4345a186"
+      }
+    }
+  ]
+}
