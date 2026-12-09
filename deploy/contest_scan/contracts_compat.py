@@ -134,3 +134,68 @@ PUBLIC_OUTPUTS = {
     "compare_opportunity_deadlines": TypeAdapter(Comparison),
     "get_coverage": TypeAdapter(Coverage),
 }
+
+
+READ_ONLY_ANNOTATIONS = {
+    "readOnlyHint": True,
+    "destructiveHint": False,
+    "openWorldHint": False,
+}
+
+
+def _input_contract(**fields):
+    schema = {
+        "type": "object",
+        "properties": {name: TypeAdapter(value).json_schema() for name, value in fields.items()},
+        "additionalProperties": False,
+    }
+    if fields:
+        schema["required"] = list(fields)
+    return schema
+
+
+def schema_contract(schema):
+    """Remove generated labels only at schema nodes, preserving data field names."""
+    if not isinstance(schema, dict):
+        raise ValueError("Expected a schema object")
+    contract = dict(schema)
+    contract.pop("title", None)
+    for key in ("$defs", "properties"):
+        if key in schema:
+            contract[key] = {name: schema_contract(value) for name, value in schema[key].items()}
+    if "items" in schema:
+        contract["items"] = schema_contract(schema["items"])
+    if "anyOf" in schema:
+        contract["anyOf"] = [schema_contract(value) for value in schema["anyOf"]]
+    return contract
+
+
+_TOOL_METADATA = {
+    "search_opportunities": (
+        "분야별로 저장된 공식 공고와 신청 마감을 조회합니다.",
+        _input_contract(category=CategoryFilter),
+    ),
+    "get_opportunity_evidence": (
+        "공고별 원문, 관측 시각, 일정, 확인이 필요한 지원 조건을 조회합니다.",
+        _input_contract(notice_id=NoticeID),
+    ),
+    "compare_opportunity_deadlines": (
+        "서로 다른 두 공고의 신청 마감을 비교하고 별도 서류 마감도 확인합니다.",
+        _input_contract(notice_ids=NoticePair),
+    ),
+    "get_coverage": (
+        "저장된 공고 수, 분야별 건수와 출처별 관측 범위를 조회합니다.",
+        _input_contract(),
+    ),
+}
+
+PUBLIC_TOOL_CONTRACTS = {
+    name: {
+        "name": name,
+        "description": description,
+        "inputSchema": schema_contract(inputs),
+        "outputSchema": schema_contract(PUBLIC_OUTPUTS[name].json_schema()),
+        "annotations": READ_ONLY_ANNOTATIONS,
+    }
+    for name, (description, inputs) in _TOOL_METADATA.items()
+}

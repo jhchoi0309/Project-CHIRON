@@ -9,6 +9,7 @@ from pathlib import Path
 
 import httpx
 from compat import PUBLIC_DATA, VERSION, create_app
+from contracts_compat import PUBLIC_TOOL_CONTRACTS
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from verify_scanner import BASE_URL, TOOLS, require, verify_frozen_snapshot, verify_session
@@ -41,7 +42,10 @@ async def verify(data_dir, *, tcp):
             tools = (await session.list_tools()).tools
             require({tool.name for tool in tools} == TOOLS, "Registered public tools only")
             for tool in tools:
-                require(tool.outputSchema["additionalProperties"] is False, "Closed output schema")
+                require(
+                    tool.model_dump(by_alias=True, exclude_none=True) == PUBLIC_TOOL_CONTRACTS[tool.name],
+                    "Exact published tool contract",
+                )
             error_cases = (
                 ("search_opportunities", {"category": "unlisted"}),
                 ("compare_opportunity_deadlines", {"notice_ids": ["21507", "21507"]}),
