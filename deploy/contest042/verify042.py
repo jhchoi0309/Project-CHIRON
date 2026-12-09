@@ -3,11 +3,13 @@
 import json
 import sys
 from hashlib import sha256
+from itertools import permutations
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
-from gateway042 import APPROVED, OPERATIONS, VERSION, call
+from catalog042 import NOTICE_IDS
+from gateway042 import APPROVED, OPERATIONS, TOOLS, VERSION, call
 
 from chiron.core import digest, json_text
 
@@ -59,34 +61,51 @@ def verify(tcp=False):
             },
         )
         require(init["serverInfo"]["version"] == VERSION)
-        require([item["name"] for item in rpc("tools/list", {})["tools"]] == list(OPERATIONS))
+        require([item["name"] for item in rpc("tools/list", {})["tools"]] == [tool["name"] for tool in TOOLS])
         try:
             build_opener(ProxyHandler({})).open("http://127.0.0.1:8000/mcp/personal", timeout=5)
         except HTTPError as exc:
             require(exc.code == 404)
         else:
             raise RuntimeError("Private route exposed")
-    checks = 0
+    def invoke(name, args):
+        params = {"name": name, "arguments": args}
+        return rpc("tools/call", params) if tcp else call(params)
+
+    def structured(name, args):
+        result = invoke(name, args)
+        require(result["isError"] is False)
+        require(json.loads(result["content"][0]["text"]) == result["structuredContent"])
+        return result["structuredContent"]
+
+    fixed_checks = 0
     for name, (field, choices, _, _) in OPERATIONS.items():
         for choice in choices:
-            params = {"name": name, "arguments": {field: choice}}
-            result = rpc("tools/call", params) if tcp else call(params)
-            require(result["isError"] is False)
-            require(json.loads(result["content"][0]["text"]) == result["structuredContent"])
-            require(digest(json_text(result["structuredContent"])) == APPROVED[choice])
-            checks += 1
-        invalid = {"name": name, "arguments": {field: "invalid-marker"}}
-        error = rpc("tools/call", invalid) if tcp else call(invalid)
+            result = structured(name, {field: choice})
+            require(digest(json_text(result)) == APPROVED[name][choice])
+            fixed_checks += 1
+        error = invoke(name, {field: "invalid-marker"})
         require(error["isError"] is True and "invalid-marker" not in json_text(error))
-    require(checks == 10)
+    comparison_checks = 0
+    for pair in permutations(NOTICE_IDS, 2):
+        result = structured("compare_official_deadlines", {"notice_ids": list(pair)})
+        require([row["notice_id"] for row in result["items"]] == list(pair))
+        comparison_checks += 1
+    invalid = invoke("compare_official_deadlines", {"notice_ids": [NOTICE_IDS[0], NOTICE_IDS[0]]})
+    require(invalid["isError"] is True)
+    require(len(NOTICE_IDS) == 15)
+    require(fixed_checks == 29 and comparison_checks == 210)
     print(
         json_text(
             {
                 "version": VERSION,
                 "tcp": tcp,
                 "core_sha256": fingerprint,
-                "valid": checks,
-                "rejected": len(OPERATIONS),
+                "catalog_count": len(NOTICE_IDS),
+                "fixed_projections": fixed_checks,
+                "deadline_comparisons": comparison_checks,
+                "valid": fixed_checks + comparison_checks,
+                "rejected": len(TOOLS),
             }
         )
     )

@@ -26,7 +26,7 @@ jobs:
         run: |
           git rev-parse HEAD HEAD^{tree}
           test "$(git rev-parse HEAD:src/chiron)" = b30c7f0eb283d766beef4c9255976077147a8ae2
-          test "$(git rev-parse HEAD:deploy/contest042)" = 48f4130bd68a101a99060ad7fc236fb5d9e481ae
+          test "$(git rev-parse HEAD:deploy/contest042)" = ab5f2c4707d2b4f3983cb85a38320011955f60a7
           test "$(git rev-parse HEAD:deploy/be-my-agent)" = d3be22e596a1c6871bbb3283c2c0277f58f5369c
       - name: 리눅스 빌드와 네트워크 차단 실행
         run: |

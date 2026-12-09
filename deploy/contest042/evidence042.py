@@ -1,16 +1,15 @@
 """Read-only competition projections from CHIRON's integrated 0.4.2.dev0 code."""
 
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from copilot_v040 import _draft, _open
-from official_seed import DEADLINE_AT, OFFICIAL_FACTS, STARTS_AT
+from catalog042 import GROUPS, NOTICE_IDS, lookup, preparation
 
 from chiron import __version__
 from chiron.adaptive_writing import _review_changes
 from chiron.collectors.extraction import extract_detail
-from chiron.core import Record, digest
+from chiron.core import Record
 from chiron.readiness import assess_readiness, source_revision
 from chiron.research_extraction import (
     DOCUMENT_PROPOSAL,
@@ -22,63 +21,8 @@ from chiron.scholarship_demo import CLOCK, SOURCE
 if __version__ != "0.4.2.dev0":
     raise RuntimeError("Unexpected Core version")
 
-CATALOG_PATH = Path(__file__).resolve().parent.parent / "be-my-agent" / "v040-notices.json"
-CATALOG_SHA256 = "2c3002f3788a66ea7eb6a4446ed5968000df298e7b9c76315f220ba2c3fc5bd2"
-GROUPS = {
-    "national_aid": ("21508", "21507"),
-    "university_scholarships": ("142523", "232656694"),
-    "internships": ("5843608003", "307583"),
-    "employment": ("307829",),
-}
 CASES = ("missing_letter", "verified_letter", "revised_notice", "missing_attachment")
 ROLES = ("quality_engineer", "customer_support")
-
-
-def lookup(group):
-    """Return dated publisher facts without any external document prose."""
-    raw = CATALOG_PATH.read_bytes()
-    if digest(raw) != CATALOG_SHA256:
-        raise ValueError("Catalog revision changed")
-    catalog = json.loads(raw)
-    rows = {
-        url.rsplit("=", 1)[-1]: {
-            **row,
-            "official_url": url,
-            "starts_at": STARTS_AT,
-            "deadline_at": DEADLINE_AT,
-            "eligibility_status": "PARTIAL",
-            "attachment_status": "not_checked",
-        }
-        for url, row in OFFICIAL_FACTS.items()
-    }
-    for source in catalog["sources"]:
-        for row in source["records"]:
-            rows[row["key"]] = {
-                **row,
-                **row["verification"],
-                "observed_at": catalog["observed_at"],
-            }
-    if set(rows) != {key for group_keys in GROUPS.values() for key in group_keys}:
-        raise ValueError("Unexpected official snapshot")
-    items = []
-    for key in GROUPS[group]:
-        row = rows[key]
-        items.append(
-            {
-                "notice_id": key,
-                "title": row["title"],
-                "official_url": row["official_url"],
-                "observed_at": row["observed_at"],
-                "starts_at": row["starts_at"],
-                "application_deadline": row["deadline_at"],
-                "deadline_precision": "datetime" if "T" in row["deadline_at"] else "date",
-                "documents_and_consent_deadline": row.get("documents_deadline_at"),
-                "eligibility_evidence": row["eligibility_status"],
-                "attachments": row["attachment_status"],
-                "eligibility": "NEEDS_VERIFICATION",
-            }
-        )
-    return {"origin": "publisher_snapshot", "live": False, "total_scope": 7, "items": items}
 
 
 def _capture(lines):
@@ -237,7 +181,13 @@ OPERATIONS = {
         "group",
         tuple(GROUPS),
         lookup,
-        "저장한 한국장학재단, 대학 장학, 인턴, 채용 공고의 날짜와 확인 범위를 구분합니다.",
+        "공식 저장 공고를 분야별로 찾아 신청 마감과 출처, 확인 범위를 보여 줍니다.",
+    ),
+    "prepare_official_application": (
+        "notice_id",
+        NOTICE_IDS,
+        preparation,
+        "선택한 공식 공고의 확인된 신청 기준과 준비 절차를 원문 근거와 함께 정리합니다.",
     ),
     "check_synthetic_readiness": (
         "case",

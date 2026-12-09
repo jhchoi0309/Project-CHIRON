@@ -1,30 +1,21 @@
-"""Bounded, stateless JSON responses for three read-only Streamable HTTP MCP tools."""
+"""Bounded, stateless JSON responses for the read-only Streamable HTTP MCP tools."""
 
 import asyncio
 import json
 import re
+from pathlib import Path
 
+from catalog042 import GROUPS, KIND, MAX_RECORDS, NOTICE_IDS, REQUIREMENT_LABELS, compare, pinned_json
 from evidence042 import OPERATIONS
 
 from chiron.core import digest, json_text
 from chiron.integrations.remote_guard import Refused, headers_for, read_body, reply
 
-VERSION = "0.4.2-contest.1"
+VERSION = "0.4.2-contest.2"
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26")
-# All choices are closed. Pinned hashes bind the complete projection,
-# including role, source identity, revision, typed decisions, answers and dates.
-APPROVED = {
-    "national_aid": "4b0daf56a7f63cd7c9b35bf3fefb4ad86a43d41a324d7dd5086f031a89d1bf7a",
-    "university_scholarships": "f4123cb1f2c4f65ab0ebcd6993685c863dfa8a33cb556cbaef53fc755ade53e8",
-    "internships": "8a521ffeecf0a869d4fe995d77e2fe47f8752f1802f9b19cee0ebd23203bcfdd",
-    "employment": "53d1a6748395f6c26016de8a06da9fb2befa3a7323515a48df39b2fd9fbe4b47",
-    "missing_letter": "f57bfa4afaae1f701d8330d650a64fbb3750a0c14112809de742c62988f9c772",
-    "verified_letter": "68b61beab6dea91761649a7247c732e6be4be48eac229b038c6f7b1c34e4ddd8",
-    "revised_notice": "edefa0679659fedf85b04fdacd067f66f940b125d005bc7d60332e27c3ebfd01",
-    "missing_attachment": "80ca874b0cfb4dcfd9584ce75f28fa5a7fe4a3eb5efae3c60eaf1a3900a10371",
-    "quality_engineer": "9113bd1b6e0aaacd5fcbe6a94fee23d28b7546d864e0bcba9afa069056ec9bb1",
-    "customer_support": "c86e05136958ca0b7165719ce13b58feb9487dab0a3f021a1758fa9fac4f2d35",
-}
+# Review each complete, fixed result. Comparisons compose exactly two approved
+# notice projections using typed dates and a closed set of ordering outcomes.
+APPROVED = pinned_json(Path(__file__).with_name("approved042.json"), "21adaa54bebef6edf65fa94bb399293099abee7cab97d353666eea0dab77d398")
 
 
 def _object(**fields):
@@ -36,8 +27,8 @@ def _object(**fields):
     }
 
 
-def _array(item, maximum):
-    return {"type": "array", "minItems": 1, "maxItems": maximum, "items": item}
+def _array(item, maximum, minimum=1):
+    return {"type": "array", "minItems": minimum, "maxItems": maximum, "items": item}
 
 
 _S = {"type": "string", "maxLength": 500}
@@ -46,27 +37,59 @@ _SHA = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
 _NO = {"const": False}
 _SYN = {"const": "synthetic"}
 _UNKNOWN = {"const": "NEEDS_VERIFICATION"}
+_ORIGIN = {"const": "publisher_snapshot"}
+_DEADLINE_FIELDS = {
+    "notice_id": {"enum": list(NOTICE_IDS)},
+    "title": _S,
+    "category": {"enum": list(KIND)},
+    "publisher": _S,
+    "official_url": _S,
+    "observed_at": _S,
+    "application_deadline": _S,
+    "deadline_precision": {"enum": ["date", "datetime"]},
+    "documents_and_consent_deadline": _OPT,
+    "snapshot_revision": _SHA,
+}
+_NOTICE = _object(
+    **_DEADLINE_FIELDS,
+    source_id=_S,
+    published_at=_OPT,
+    starts_at=_OPT,
+    window_at_observation=_S,
+    eligibility_evidence={"enum": ["PARTIAL", "UNVERIFIED"]},
+    attachments=_S,
+    eligibility=_UNKNOWN,
+)
+_COMPARE = "compare_official_deadlines"
+_PREPARE = "prepare_official_application"
 _OUTPUTS = {
     "find_official_notices": _object(
-        origin={"const": "publisher_snapshot"},
+        origin=_ORIGIN,
         live=_NO,
-        total_scope={"const": 7},
-        items=_array(
-            _object(
-                notice_id=_S,
-                title=_S,
-                official_url=_S,
-                observed_at=_S,
-                starts_at=_OPT,
-                application_deadline=_S,
-                deadline_precision=_S,
-                documents_and_consent_deadline=_OPT,
-                eligibility_evidence=_S,
-                attachments=_S,
-                eligibility=_UNKNOWN,
-            ),
-            2,
+        total_scope={"const": MAX_RECORDS},
+        group={"enum": list(GROUPS)},
+        ordering={"const": "APPLICATION_DATE_KST"},
+        items=_array(_NOTICE, MAX_RECORDS),
+    ),
+    _COMPARE: _object(
+        origin=_ORIGIN,
+        live=_NO,
+        comparison={
+            "enum": ["FIRST_EARLIER", "SECOND_EARLIER", "SAME_TIMESTAMP", "SAME_DAY_TIME_UNVERIFIED"],
+        },
+        items=_array(_object(**_DEADLINE_FIELDS), 2, 2),
+    ),
+    _PREPARE: _object(
+        origin=_ORIGIN,
+        live=_NO,
+        notice=_NOTICE,
+        requirements=_array(
+            _object(code={"enum": list(REQUIREMENT_LABELS)}, check=_S, evidence={"const": "PARTIAL"}),
+            len(REQUIREMENT_LABELS),
+            0,
         ),
+        next_steps=_array(_S, 3, 3),
+        eligibility=_UNKNOWN,
     ),
     "check_synthetic_readiness": {
         "type": "object",
@@ -109,40 +132,65 @@ _OUTPUTS = {
         download_available=_NO,
     ),
 }
+_READ_ONLY = {
+    "readOnlyHint": True,
+    "destructiveHint": False,
+    "openWorldHint": False,
+    "idempotentHint": True,
+}
 TOOLS = [
     {
         "name": name,
         "description": label,
         "inputSchema": _object(**{field: {"type": "string", "enum": list(choices)}}),
         "outputSchema": _OUTPUTS[name],
-        "annotations": {
-            "readOnlyHint": True,
-            "destructiveHint": False,
-            "openWorldHint": False,
-            "idempotentHint": True,
-        },
+        "annotations": _READ_ONLY,
     }
     for name, (field, choices, _, label) in OPERATIONS.items()
 ]
+TOOLS.insert(
+    1,
+    {
+        "name": _COMPARE,
+        "description": "검색 결과에서 고른 두 공식 공고의 신청 마감과 증빙 마감을 비교합니다.",
+        "inputSchema": _object(
+            notice_ids=_array({"type": "string", "enum": list(NOTICE_IDS)}, 2, 2) | {"uniqueItems": True},
+        ),
+        "outputSchema": _OUTPUTS[_COMPARE],
+        "annotations": _READ_ONLY,
+    },
+)
 _FAILED = {"isError": True, "content": [{"type": "text", "text": "RESULT_UNAVAILABLE"}]}
+
+
+def _approved_result(name, params):
+    field, choices, handler, _ = OPERATIONS[name]
+    if set(params) != {field} or not isinstance(params[field], str) or params[field] not in choices:
+        raise ValueError("Unknown selection")
+    choice = params[field]
+    result = handler(choice)
+    if digest(json_text(result)) != APPROVED[name][choice]:
+        raise ValueError("Unapproved projection")
+    return result
+
+
+def _compare_result(args):
+    keys = args.get("notice_ids")
+    if set(args) != {"notice_ids"} or not isinstance(keys, list) or len(keys) != 2 or keys[0] == keys[1]:
+        raise ValueError("Select two distinct notices")
+    first, second = [_approved_result(_PREPARE, {"notice_id": key}) for key in keys]
+    return compare(first, second)
 
 
 def call(params):
     if set(params) != {"name", "arguments"} or not isinstance(params["name"], str):
         return _FAILED
-    operation = OPERATIONS.get(params["name"])
-    args = params["arguments"]
-    if not operation or not isinstance(args, dict):
+    name, args = params["name"], params["arguments"]
+    if not isinstance(args, dict):
         return _FAILED
-    field, choices, handler, _ = operation
-    if set(args) != {field} or args[field] not in choices:
-        return _FAILED
-    choice = args[field]
     try:
-        result = handler(choice)
+        result = _compare_result(args) if name == _COMPARE else _approved_result(name, args)
         text = json_text(result)
-        if digest(text) != APPROVED[choice]:
-            return _FAILED
         return {
             "isError": False,
             "structuredContent": json.loads(text),
@@ -216,9 +264,10 @@ async def app(scope, receive, send):
         raise RuntimeError("HTTP only")
     try:
         headers = headers_for(scope)
+        if "origin" in headers:
+            raise Refused(403, "ORIGIN_NOT_ALLOWED")
         if (
             not headers.get("host")
-            or "origin" in headers
             or scope.get("query_string")
             or any(key in headers for key in ("content-encoding", "mcp-session-id"))
             or headers.get("mcp-protocol-version", PROTOCOLS[0]) not in PROTOCOLS

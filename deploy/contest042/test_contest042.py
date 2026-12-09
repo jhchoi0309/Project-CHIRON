@@ -4,9 +4,11 @@ import asyncio
 import json
 import tempfile
 import unittest
+from itertools import permutations
 from pathlib import Path
 from unittest.mock import patch
 
+import catalog042
 import evidence042
 import gateway042 as gateway
 import httpx
@@ -18,7 +20,11 @@ from chiron.core import digest, json_text
 
 URL = "http://localhost/mcp"
 MARKER = "private-test-marker-042"
-TOOLS = ["find_official_notices", "check_synthetic_readiness", "prepare_synthetic_application"]
+FIND = "find_official_notices"
+COMPARE = "compare_official_deadlines"
+PREPARE = "prepare_official_application"
+COPILOT = "prepare_synthetic_application"
+TOOLS = [FIND, COMPARE, PREPARE, "check_synthetic_readiness", COPILOT]
 
 
 def rpc(name, arguments):
@@ -41,11 +47,12 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             ClientSession(rx, tx) as session,
         ):
             info = await session.initialize()
-            self.assertEqual(info.serverInfo.version, "0.4.2-contest.1")
+            self.assertEqual(info.serverInfo.version, "0.4.2-contest.2")
             self.assertIsNone(info.capabilities.resources)
             tools = (await session.list_tools()).tools
             self.assertEqual([item.name for item in tools], TOOLS)
             visited = set()
+            comparisons = 0
             for tool in tools:
                 self.assertTrue(tool.annotations.readOnlyHint)
                 self.assertFalse(tool.annotations.openWorldHint)
@@ -53,31 +60,94 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
                     Draft202012Validator.check_schema(schema)
                 (field,) = tool.inputSchema["required"]
                 self.assertFalse(tool.inputSchema["additionalProperties"])
-                for choice in tool.inputSchema["properties"][field]["enum"]:
+                field_schema = tool.inputSchema["properties"][field]
+                choices = (
+                    (list(pair) for pair in permutations(field_schema["items"]["enum"], 2))
+                    if tool.name == COMPARE
+                    else field_schema["enum"]
+                )
+                output_schema = Draft202012Validator(tool.outputSchema)
+                for choice in choices:
                     item = await session.call_tool(tool.name, {field: choice})
                     self.assertFalse(item.isError, choice)
                     self.assertEqual(len(item.content), 1)
                     self.assertEqual(json.loads(item.content[0].text), item.structuredContent)
-                    Draft202012Validator(tool.outputSchema).validate(item.structuredContent)
-                    self.assertEqual(
-                        digest(json_text(item.structuredContent)), gateway.APPROVED[choice]
-                    )
-                    visited.add(choice)
-            self.assertEqual(visited, set(gateway.APPROVED))
-            self.assertEqual(len(visited), 10)
+                    output_schema.validate(item.structuredContent)
+                    if tool.name == COMPARE:
+                        self.assertEqual([r["notice_id"] for r in item.structuredContent["items"]], choice)
+                        comparisons += 1
+                    else:
+                        self.assertEqual(
+                            digest(json_text(item.structuredContent)),
+                            gateway.APPROVED[tool.name][choice],
+                        )
+                        visited.add((tool.name, choice))
+            expected = {(name, choice) for name, choices in gateway.APPROVED.items() for choice in choices}
+            self.assertEqual(visited, expected)
+            self.assertEqual((len(visited), comparisons), (29, 210))
 
     async def test_official_eligibility_is_never_inferred(self):
-        results = [evidence042.lookup(group) for group in evidence042.GROUPS]
-        rows = [row for result in results for row in result["items"]]
-        self.assertEqual(len({row["official_url"] for row in rows}), 7)
+        all_results = evidence042.lookup("all")
+        rows = all_results["items"]
+        self.assertEqual(len({row["official_url"] for row in rows}), 15)
+        self.assertEqual(set(catalog042.KIND), {row["category"] for row in rows})
+        self.assertEqual(len(evidence042.lookup("competitions")["items"]), 3)
+        self.assertEqual(len(evidence042.lookup("extracurricular")["items"]), 2)
         self.assertTrue(all(row["eligibility"] == "NEEDS_VERIFICATION" for row in rows))
         self.assertTrue(all(row["official_url"].startswith("https://") for row in rows))
-        self.assertTrue(all(not result["live"] for result in results))
-        for row in results[0]["items"]:
+        self.assertFalse(all_results["live"])
+        dates = [row["application_deadline"][:10] for row in rows]
+        self.assertEqual(dates, sorted(dates))
+        for row in evidence042.lookup("national_aid")["items"]:
             self.assertEqual(row["application_deadline"], "2027-01-07T18:00:00+09:00")
             self.assertEqual(row["documents_and_consent_deadline"], "2027-01-14T18:00:00+09:00")
-        self.assertEqual(rows[-1]["deadline_precision"], "date")
-        self.assertEqual(rows[-1]["application_deadline"], "2026-12-18")
+
+    async def test_deadline_comparison_preserves_precision_and_stage(self):
+        for pair, expected in (
+            (["21508", "21507"], "SAME_TIMESTAMP"),
+            (["307829", "bor-1264"], "SAME_DAY_TIME_UNVERIFIED"),
+            (["307616", "22012966"], "FIRST_EARLIER"),
+            (["22012966", "307616"], "SECOND_EARLIER"),
+            (["21530", "7914"], "FIRST_EARLIER"),
+        ):
+            response = await self.client.post(URL, json=rpc(COMPARE, {"notice_ids": pair}))
+            result = response.json()["result"]["structuredContent"]
+            self.assertEqual(result["comparison"], expected)
+            self.assertEqual([item["notice_id"] for item in result["items"]], pair)
+        for args in (
+            {"notice_ids": ["21507", "21507"]},
+            {"notice_ids": ["21507"]},
+            {"notice_ids": ["21507", "21508", "7914"]},
+            {"notice_ids": ["21507", MARKER]},
+            {"notice_ids": ["21507", None]},
+            {"notice_ids": ["21507", "21508"], "extra": MARKER},
+        ):
+            response = await self.client.post(URL, json=rpc(COMPARE, args))
+            self.assertEqual(response.json()["result"], gateway._FAILED)
+            self.assertNotIn(MARKER, response.text)
+
+    async def test_official_preparation_binds_criteria_to_source_without_a_decision(self):
+        selected = {
+            "21530": {"startup_dorm_enrollment", "startup_dorm_age", "startup_dorm_documents"},
+            "7914": {"smart_grid_topic", "application_form"},
+            "307616": {"kins_intern_history", "degree_requirement", "full_time_availability"},
+            "232656694": set(),
+        }
+        for notice_id, expected in selected.items():
+            response = await self.client.post(URL, json=rpc(PREPARE, {"notice_id": notice_id}))
+            result = response.json()["result"]["structuredContent"]
+            self.assertEqual(result["eligibility"], "NEEDS_VERIFICATION")
+            self.assertEqual(result["notice"]["notice_id"], notice_id)
+            self.assertTrue(result["notice"]["snapshot_revision"])
+            self.assertEqual({req["code"] for req in result["requirements"]}, expected)
+            self.assertTrue(all(req["evidence"] == "PARTIAL" for req in result["requirements"]))
+        field, choices, handler, label = gateway.OPERATIONS[PREPARE]
+        with patch.dict(
+            gateway.OPERATIONS, {PREPARE: (field, choices, lambda key: handler(key) | {"debug": MARKER}, label)}
+        ):
+            response = await self.client.post(URL, json=rpc(COMPARE, {"notice_ids": ["21508", "21507"]}))
+            self.assertEqual(response.json()["result"], gateway._FAILED)
+            self.assertNotIn(MARKER, response.text)
 
     async def test_scoped_proof_is_invalidated_on_revision(self):
         waiting, admitted, changed, partial = map(evidence042.readiness, evidence042.CASES)
@@ -117,7 +187,7 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             patch.object(tempfile, "tempdir", parent),
             patch.object(evidence042, "_draft", side_effect=RuntimeError(MARKER)),
         ):
-            result = await self.client.post(URL, json=rpc(TOOLS[2], {"role": "quality_engineer"}))
+            result = await self.client.post(URL, json=rpc(COPILOT, {"role": "quality_engineer"}))
             self.assertEqual(list(Path(parent).iterdir()), [])
             self.assertEqual(result.json()["result"], gateway._FAILED)
             self.assertNotIn(MARKER, result.text)
@@ -142,13 +212,13 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             {"params": {"name": MARKER, "arguments": {}}},
         ):
             response = await self.client.post(
-                URL, json=rpc(TOOLS[0], {"group": "national_aid"}) | changed
+                URL, json=rpc(FIND, {"group": "national_aid"}) | changed
             )
             self.assertNotIn(MARKER, response.text)
             self.assertNotIn("structuredContent", response.text)
 
     async def test_corrupted_output_and_wrong_binding_blocked(self):
-        name = TOOLS[0]
+        name = FIND
         field, choices, _, description = gateway.OPERATIONS[name]
         for changed in (
             evidence042.lookup("employment"),
@@ -176,8 +246,9 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
                 URL, content=payload, headers={"content-type": "application/json"}
             )
             self.assertEqual(response.status_code, code)
+        origin_response = await self.client.post(URL, headers={"origin": "https://example.org"}, json={})
+        self.assertEqual(origin_response.status_code, 403)
         for headers in (
-            {"origin": "https://example.org"},
             {"content-encoding": "gzip"},
             {"mcp-protocol-version": MARKER},
         ):
@@ -186,7 +257,7 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
         response = await self.client.post(
             URL,
             headers={"authorization": MARKER, "cookie": MARKER},
-            json=rpc(TOOLS[0], {"group": "national_aid"}),
+            json=rpc(FIND, {"group": "national_aid"}),
         )
         self.assertNotIn(MARKER, response.text + repr(response.headers))
         self.assertEqual(response.headers["cache-control"], "no-store")

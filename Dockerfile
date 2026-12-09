@@ -8,7 +8,7 @@ RUN python -m pip install --disable-pip-version-check --no-cache-dir --only-bina
 
 FROM python-base AS runtime
 WORKDIR /opt/chiron
-LABEL org.opencontainers.image.version="0.4.2-contest.1" \
+LABEL org.opencontainers.image.version="0.4.2-contest.2" \
       io.project-chiron.core.revision="bf3f45be102b5a2f987f7fc1ac99d92578d5165c" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
@@ -36,7 +36,8 @@ RUN python -m pip uninstall --disable-pip-version-check --yes setuptools wheel p
 COPY --from=dependencies /runtime/ /usr/local/
 COPY src/chiron/ ./src/chiron/
 COPY deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040-notices.json deploy/be-my-agent/copilot_v040.py deploy/be-my-agent/copilot_v040_im_poet.LICENSE ./deploy/be-my-agent/
-COPY deploy/contest042/evidence042.py deploy/contest042/gateway042.py deploy/contest042/verify042.py ./deploy/contest042/
+COPY deploy/contest042/catalog042.py deploy/contest042/evidence042.py deploy/contest042/gateway042.py deploy/contest042/verify042.py \
+    deploy/contest042/official-notices-20261209.json deploy/contest042/approved042.json ./deploy/contest042/
 USER 10001:10001
 RUN python -S deploy/contest042/verify042.py
 EXPOSE 8000
