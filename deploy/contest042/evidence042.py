@@ -3,8 +3,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from copilot_v040 import _draft, _open
 from catalog042 import GROUPS, NOTICE_IDS, lookup, preparation
+from copilot_v040 import _draft, _open
 
 from chiron import __version__
 from chiron.adaptive_writing import _review_changes
@@ -165,7 +165,7 @@ def application(role):
             "role": role,
             "draft_sha256": draft_hash,
             "draft_kinds": sorted(docs),
-            "questions": [
+            "sample_answers": [
                 {"question": q, "experience": choices[q], "answer": answers[q]}
                 for q in ("q1", "q2")
             ],
@@ -181,24 +181,24 @@ OPERATIONS = {
         "group",
         tuple(GROUPS),
         lookup,
-        "공식 저장 공고를 분야별로 찾아 신청 마감과 출처, 확인 범위를 보여 줍니다.",
+        "분야별 공식 공고 저장본과 신청 마감 목록.",
     ),
     "prepare_official_application": (
         "notice_id",
         NOTICE_IDS,
         preparation,
-        "선택한 공식 공고의 확인된 신청 기준과 준비 절차를 원문 근거와 함께 정리합니다.",
+        "선택한 공식 공고의 출처와 지원 전 확인 항목.",
     ),
     "check_synthetic_readiness": (
         "case",
         CASES,
         readiness,
-        "합성 장학 공고의 추천서 준비 상태, 판본 변경과 첨부 누락의 영향을 확인합니다.",
+        "합성 장학 사례의 추천서, 공고 판본과 첨부 상태.",
     ),
     "prepare_synthetic_application": (
         "role",
         ROLES,
         application,
-        "한 합성 포트폴리오로 두 직무 중 하나의 서류 초안 네 종류와 문항별 답변을 만들고 문체와 수치 변경을 검토합니다.",
+        "합성 포트폴리오의 직무별 서류 초안과 문항 답변 시연.",
     ),
 }

@@ -1,4 +1,4 @@
-"""Exercise the narrow adapter with a real MCP client and independent hostile fixtures."""
+"""Exercise the adapter's tool contract with a real MCP client."""
 
 import asyncio
 import json
@@ -47,7 +47,7 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             ClientSession(rx, tx) as session,
         ):
             info = await session.initialize()
-            self.assertEqual(info.serverInfo.version, "0.4.2-contest.2")
+            self.assertEqual(info.serverInfo.version, "0.4.2-contest.3")
             self.assertIsNone(info.capabilities.resources)
             tools = (await session.list_tools()).tools
             self.assertEqual([item.name for item in tools], TOOLS)
@@ -89,18 +89,54 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
     async def test_official_eligibility_is_never_inferred(self):
         all_results = evidence042.lookup("all")
         rows = all_results["items"]
-        self.assertEqual(len({row["official_url"] for row in rows}), 15)
+        refs = [row["publisher_reference"] for row in rows]
+        self.assertEqual(len({ref["official_url"] for ref in refs}), 15)
         self.assertEqual(set(catalog042.KIND), {row["category"] for row in rows})
         self.assertEqual(len(evidence042.lookup("competitions")["items"]), 3)
         self.assertEqual(len(evidence042.lookup("extracurricular")["items"]), 2)
         self.assertTrue(all(row["eligibility"] == "NEEDS_VERIFICATION" for row in rows))
-        self.assertTrue(all(row["official_url"].startswith("https://") for row in rows))
+        self.assertTrue(all(ref["official_url"].startswith("https://") for ref in refs))
         self.assertFalse(all_results["live"])
         dates = [row["application_deadline"][:10] for row in rows]
         self.assertEqual(dates, sorted(dates))
         for row in evidence042.lookup("national_aid")["items"]:
             self.assertEqual(row["application_deadline"], "2027-01-07T18:00:00+09:00")
             self.assertEqual(row["documents_and_consent_deadline"], "2027-01-14T18:00:00+09:00")
+
+    async def test_metadata_and_publisher_reference_use_distinct_fields(self):
+        request = {"jsonrpc": "2.0", "id": 7, "method": "tools/list"}
+        with patch.object(catalog042, "catalog", side_effect=OSError("snapshot unavailable")):
+            listed = await self.client.post(URL, json=request)
+        tools = listed.json()["result"]["tools"]
+        self.assertEqual([tool["name"] for tool in tools], TOOLS)
+        metadata = json_text(tools)
+        responses = (
+            (FIND, {"group": "all"}, lambda result: result["items"]),
+            (COMPARE, {"notice_ids": ["21508", "21507"]}, lambda result: result["items"]),
+            (PREPARE, {"notice_id": "21508"}, lambda result: [result["notice"]]),
+        )
+        for tool, args, records in responses:
+            response = await self.client.post(URL, json=rpc(tool, args))
+            for notice in records(response.json()["result"]["structuredContent"]):
+                ref = notice["publisher_reference"]
+                self.assertEqual(set(ref), {"title", "publisher", "source_id", "official_url"})
+                self.assertFalse(set(ref) & set(notice))
+                for key in ("title", "publisher", "official_url"):
+                    self.assertNotIn(ref[key], metadata)
+
+    def test_publisher_label_and_source_host_are_checked(self):
+        official = catalog042.pinned_json(catalog042._EXTRA, catalog042._EXTRA_SHA256)["records"][0]
+        key = official["notice_id"]
+        row, _ = catalog042._scope_row(
+            key, official, official["source_id"], official["publisher"], official["requirements"]
+        )
+        self.assertEqual(row["title"], official["title"])
+        for update in ({"title": ""}, {"official_url": "https://example.org/announcement"}):
+            with self.subTest(update=update), self.assertRaises(ValueError):
+                catalog042._scope_row(
+                    key, official | update, official["source_id"],
+                    official["publisher"], official["requirements"],
+                )
 
     async def test_deadline_comparison_preserves_precision_and_stage(self):
         for pair, expected in (
@@ -141,6 +177,7 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(result["notice"]["snapshot_revision"])
             self.assertEqual({req["code"] for req in result["requirements"]}, expected)
             self.assertTrue(all(req["evidence"] == "PARTIAL" for req in result["requirements"]))
+            self.assertTrue(all(req["label"] == catalog042.REQUIREMENT_LABELS[req["code"]] for req in result["requirements"]))
         field, choices, handler, label = gateway.OPERATIONS[PREPARE]
         with patch.dict(
             gateway.OPERATIONS, {PREPARE: (field, choices, lambda key: handler(key) | {"debug": MARKER}, label)}
@@ -172,8 +209,8 @@ class ContestTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(list(Path(parent).iterdir()), [untouched])
             self.assertEqual(untouched.read_text(), MARKER)
             self.assertNotEqual(qa["draft_sha256"], cs["draft_sha256"])
-            self.assertIn("12건", qa["questions"][0]["answer"])
-            self.assertIn("9개", cs["questions"][0]["answer"])
+            self.assertIn("12건", qa["sample_answers"][0]["answer"])
+            self.assertIn("9개", cs["sample_answers"][0]["answer"])
             for row in [qa, cs]:
                 self.assertEqual(len(row["draft_kinds"]), 4)
                 self.assertEqual((row["tone_edit"], row["numeric_edit"]), ("verified", "rejected"))

@@ -5,17 +5,30 @@ import json
 import re
 from pathlib import Path
 
-from catalog042 import GROUPS, KIND, MAX_RECORDS, NOTICE_IDS, REQUIREMENT_LABELS, compare, pinned_json
-from evidence042 import OPERATIONS
+from catalog042 import (
+    APPLICANT_REVIEW,
+    ATTACHMENT_STATES,
+    ELIGIBILITY_STATES,
+    GROUPS,
+    KIND,
+    MAX_RECORDS,
+    NOTICE_IDS,
+    REQUIREMENT_LABELS,
+    SOURCE_HOSTS,
+    WINDOW_STATES,
+    compare,
+    pinned_json,
+)
+from evidence042 import CASES, OPERATIONS, ROLES
 
 from chiron.core import digest, json_text
 from chiron.integrations.remote_guard import Refused, headers_for, read_body, reply
 
-VERSION = "0.4.2-contest.2"
+VERSION = "0.4.2-contest.3"
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26")
 # Review each complete, fixed result. Comparisons compose exactly two approved
 # notice projections using typed dates and a closed set of ordering outcomes.
-APPROVED = pinned_json(Path(__file__).with_name("approved042.json"), "21adaa54bebef6edf65fa94bb399293099abee7cab97d353666eea0dab77d398")
+APPROVED = pinned_json(Path(__file__).with_name("approved042.json"), "462287be7c8cdc216356f69a7d66627446e1880de15084f47ca4a30f3beb6407")
 
 
 def _object(**fields):
@@ -32,32 +45,40 @@ def _array(item, maximum, minimum=1):
 
 
 _S = {"type": "string", "maxLength": 500}
-_OPT = {"anyOf": [_S, {"type": "null"}]}
 _SHA = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+_ISO_DATE = "[0-9]{4}-[0-9]{2}-[0-9]{2}"
+_ISO_CLOCK = "T[0-9]{2}:[0-9]{2}:[0-9]{2}"
+_KST_TIME = {"type": "string", "pattern": f"^{_ISO_DATE}{_ISO_CLOCK}[+]09:00$"}
+_UTC_TIME = {"type": "string", "pattern": f"^{_ISO_DATE}{_ISO_CLOCK}[+]00:00$"}
+_LOCAL_DATE_OR_TIME = {"type": "string", "pattern": f"^{_ISO_DATE}({_ISO_CLOCK}[+]09:00)?$"}
+_OPTIONAL_LOCAL = {"anyOf": [_LOCAL_DATE_OR_TIME, {"type": "null"}]}
 _NO = {"const": False}
 _SYN = {"const": "synthetic"}
 _UNKNOWN = {"const": "NEEDS_VERIFICATION"}
 _ORIGIN = {"const": "publisher_snapshot"}
+_PUBLISHER_REFERENCE = _object(
+    title={"type": "string", "minLength": 1, "maxLength": 160},
+    publisher={"type": "string", "minLength": 1, "maxLength": 160},
+    source_id={"enum": list(SOURCE_HOSTS)},
+    official_url={"type": "string", "pattern": "^https://", "maxLength": 500},
+)
 _DEADLINE_FIELDS = {
     "notice_id": {"enum": list(NOTICE_IDS)},
-    "title": _S,
     "category": {"enum": list(KIND)},
-    "publisher": _S,
-    "official_url": _S,
-    "observed_at": _S,
-    "application_deadline": _S,
+    "publisher_reference": _PUBLISHER_REFERENCE,
+    "observed_at": _KST_TIME,
+    "application_deadline": _LOCAL_DATE_OR_TIME,
     "deadline_precision": {"enum": ["date", "datetime"]},
-    "documents_and_consent_deadline": _OPT,
+    "documents_and_consent_deadline": _OPTIONAL_LOCAL,
     "snapshot_revision": _SHA,
 }
 _NOTICE = _object(
     **_DEADLINE_FIELDS,
-    source_id=_S,
-    published_at=_OPT,
-    starts_at=_OPT,
-    window_at_observation=_S,
-    eligibility_evidence={"enum": ["PARTIAL", "UNVERIFIED"]},
-    attachments=_S,
+    published_at=_OPTIONAL_LOCAL,
+    starts_at=_OPTIONAL_LOCAL,
+    window_at_observation={"enum": list(WINDOW_STATES)},
+    eligibility_evidence={"enum": list(ELIGIBILITY_STATES)},
+    attachments={"enum": list(ATTACHMENT_STATES)},
     eligibility=_UNKNOWN,
 )
 _COMPARE = "compare_official_deadlines"
@@ -84,11 +105,15 @@ _OUTPUTS = {
         live=_NO,
         notice=_NOTICE,
         requirements=_array(
-            _object(code={"enum": list(REQUIREMENT_LABELS)}, check=_S, evidence={"const": "PARTIAL"}),
+            _object(
+                code={"enum": list(REQUIREMENT_LABELS)},
+                label={"type": "string", "minLength": 1, "maxLength": 160},
+                evidence={"const": "PARTIAL"},
+            ),
             len(REQUIREMENT_LABELS),
             0,
         ),
-        next_steps=_array(_S, 3, 3),
+        applicant_review={"const": list(APPLICANT_REVIEW)},
         eligibility=_UNKNOWN,
     ),
     "check_synthetic_readiness": {
@@ -96,36 +121,36 @@ _OUTPUTS = {
         "oneOf": [
             _object(
                 origin=_SYN,
-                case=_S,
-                as_of=_S,
+                case={"enum": list(CASES[:-1])},
+                as_of=_UTC_TIME,
                 source_revision=_SHA,
-                proof_revision=_OPT,
-                deadline=_S,
-                enrollment=_S,
-                department_head_letter=_S,
-                eligibility=_S,
-                readiness=_S,
-                next_step=_S,
+                proof_revision={"anyOf": [_SHA, {"type": "null"}]},
+                deadline=_UTC_TIME,
+                enrollment={"const": "met"},
+                department_head_letter={"enum": ["not_started", "evidence_verified", "requires_reverification"]},
+                eligibility={"enum": ["NEEDS_VERIFICATION", "ELIGIBLE"]},
+                readiness={"enum": ["CONDITIONAL", "ELIGIBLE"]},
+                next_step={"enum": ["GET_DEPARTMENT_HEAD_LETTER", "REVIEW_APPLICATION", "RECHECK_CURRENT_NOTICE"]},
             ),
             _object(
                 origin=_SYN,
                 case={"const": "missing_attachment"},
-                evidence=_S,
-                condition=_S,
+                evidence={"const": "LOCAL_MEANING_CORROBORATED"},
+                condition={"const": "enrollment"},
                 source_line={"const": 3},
                 document_sha256=_SHA,
                 missing_attachments={"const": 1},
                 eligibility=_UNKNOWN,
-                next_step=_S,
+                next_step={"const": "CHECK_MISSING_ATTACHMENT"},
             ),
         ],
     },
     "prepare_synthetic_application": _object(
         origin=_SYN,
-        role=_S,
+        role={"enum": list(ROLES)},
         draft_sha256=_SHA,
-        draft_kinds=_array(_S, 4),
-        questions=_array(_object(question=_S, experience=_S, answer=_S), 2),
+        draft_kinds={"const": ["cover_letter", "experience", "portfolio", "resume"]},
+        sample_answers=_array(_object(question={"enum": ["q1", "q2"]}, experience=_S, answer=_S), 2, 2),
         tone_edit={"const": "verified"},
         numeric_edit={"const": "rejected"},
         applied=_NO,
@@ -152,7 +177,7 @@ TOOLS.insert(
     1,
     {
         "name": _COMPARE,
-        "description": "검색 결과에서 고른 두 공식 공고의 신청 마감과 증빙 마감을 비교합니다.",
+        "description": "공식 공고 두 건의 신청 마감과 증빙 마감 비교.",
         "inputSchema": _object(
             notice_ids=_array({"type": "string", "enum": list(NOTICE_IDS)}, 2, 2) | {"uniqueItems": True},
         ),

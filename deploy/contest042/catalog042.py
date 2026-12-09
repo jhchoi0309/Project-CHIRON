@@ -17,6 +17,27 @@ _EXTRA_SHA256 = "9670f040bb66759e68df5a6ad5292ab8a8b5020565b6c03afd5a6bbf6a6f383
 _MAX_RECORDS = 20
 _KST = timedelta(hours=9)
 KIND = ("scholarship", "internship", "employment", "competition", "extracurricular")
+# Public routing identifiers and hosts are reviewed separately from publisher labels.
+NOTICE_IDS = (
+    "21507", "21508", "142523", "232656694", "5843608003", "307583", "307829",
+    "7914", "smartcity-ai-2026", "21530", "duru-186034", "307616", "mabik-2027-01",
+    "22012966", "bor-1264",
+)
+SOURCE_HOSTS = {
+    "snapshot:kosaf:20261204": "www.kosaf.go.kr",
+    "snapshot:skku:20261205": "www.skku.ac.kr",
+    "snapshot:yu:20261205": "www.yu.ac.kr",
+    "snapshot:daangn:20261205": "careers.daangn.com",
+    "snapshot:alio:20261205": "job.alio.go.kr",
+    "snapshot:ksga:20261209": "www.ksga.org",
+    "snapshot:smartcity-ai:20261209": "smartcity-ai.kr",
+    "snapshot:kosaf:20261209": "www.kosaf.go.kr",
+    "snapshot:duru-insurance:20261209": "www.insurancesupport.or.kr",
+    "snapshot:alio-kins:20261209": "job.alio.go.kr",
+    "snapshot:mabik:20261209": "mabik.re.kr",
+    "snapshot:lotte-canon-korea:20261209": "recruit.lotte.co.kr",
+    "snapshot:boryeong-festival:20261209": "mudfestival.or.kr",
+}
 _GROUP_CATEGORY = {
     "scholarships": "scholarship",
     "internships": "internship",
@@ -24,6 +45,13 @@ _GROUP_CATEGORY = {
     "competitions": "competition",
     "extracurricular": "extracurricular",
 }
+GROUPS = ("all", "national_aid", "university_scholarships", *_GROUP_CATEGORY)
+MAX_RECORDS = len(NOTICE_IDS)
+APPLICANT_REVIEW = (
+    "CHECK_CURRENT_NOTICE",
+    "CHECK_APPLICATION_AND_SUPPORTING_DEADLINES",
+    "CHECK_ATTACHMENTS_AND_SELECTION_REQUIREMENTS",
+)
 
 # Each hint was bound to a fact explicitly mentioned in the dated publisher source.
 # The checklist never decides applicant eligibility.
@@ -37,36 +65,37 @@ _BASE_REQUIREMENTS = {
     "307829": ("full_time_availability",),
 }
 REQUIREMENT_LABELS = {
-    "participating_university": "소속 대학의 사업 참여 여부를 확인하세요.",
-    "enrollment_category": "공고의 신청 대상에 본인 학적이 포함되는지 확인하세요.",
-    "university_recommendation": "소속 대학의 교내 추천 절차를 확인하세요.",
-    "academic_criteria": "공통 성적 기준을 대학 원문에서 확인하세요.",
-    "full_time_availability": "공고에 나온 근무일과 전일 근무 가능 여부를 확인하세요.",
-    "disability_track": "장애인 제한경쟁 전형의 인정 기준을 확인하세요.",
-    "youth_age": "공고가 적용하는 청년 연령과 예외 기준을 확인하세요.",
-    "application_form": "공식 신청서와 제출 서류를 확인하세요.",
-    "degree_requirement": "학력이나 전공 요건을 기관 원문에서 확인하세요.",
-    "smart_grid_topic": "지원할 아이디어가 스마트그리드 연구, 기술 또는 정책 주제에 해당하는지 확인하세요.",
-    "smart_city_track": "개인이 지원하는 아이디어 트랙과 기관이 지원하는 기술 서비스 트랙의 양식을 구분하세요.",
-    "startup_dorm_enrollment": "입주 시 재적 요건과 2027년 2월 졸업 예정자 제외 기준을 확인하세요.",
-    "startup_dorm_age": "대한민국 국적과 만 39세 이하 기준, 창업 관심 또는 기존 창업 요건을 확인하세요.",
-    "startup_dorm_documents": "신청서와 사업계획서, 학적증명서, 해당 시 사업자등록증을 준비하세요.",
-    "insurance_ambassador_age": "대한민국 국적과 만 19세 이상 기준을 확인하세요.",
-    "insurance_ambassador_exclusions": "고교 재학생과 근로복지공단 재직자 제외 기준, 졸업 예정자 예외를 확인하세요.",
-    "kins_intern_history": "입원 시점의 청년 연령과 해당 기관의 인턴 이력 제한을 확인하세요.",
-    "restricted_recruitment_track": "일반직, 공무직, 기간제 중 지원할 직무의 제한경쟁 기준을 확인하세요.",
-    "canon_degree": "4년제 학사 이상 취득 또는 공고가 인정하는 졸업 예정 범위를 확인하세요.",
-    "canon_intern_schedule": "2027년 2~3월 인턴십과 2027년 4월 입사가 가능한지 확인하세요.",
-    "canon_multiple_applications": "지원할 직무의 요건과 공고 내 중복지원 제한을 확인하세요.",
-    "poster_design_documents": "1차 신청의 참가신청서, 동의서, 심사용 이미지와 디자인 원본 파일을 확인하세요.",
+    "participating_university": "소속 대학의 사업 참여 여부",
+    "enrollment_category": "신청 대상에 해당하는 학적 구분",
+    "university_recommendation": "소속 대학의 교내 추천 절차",
+    "academic_criteria": "공통 성적 기준과 대학 원문의 적용 범위",
+    "full_time_availability": "공고에 명시된 근무일과 전일 근무 요건",
+    "disability_track": "장애인 제한경쟁 전형의 인정 기준",
+    "youth_age": "청년 연령과 예외 기준",
+    "application_form": "공식 신청서와 제출 서류",
+    "degree_requirement": "학력과 전공 요건",
+    "smart_grid_topic": "스마트그리드 연구, 기술 또는 정책 분야의 아이디어",
+    "smart_city_track": "개인 아이디어 트랙과 기관 기술 서비스 트랙의 제출 양식",
+    "startup_dorm_enrollment": "입주 시 재적 요건과 2027년 2월 졸업 예정자 제외 기준",
+    "startup_dorm_age": "대한민국 국적, 만 39세 이하, 창업 관심 또는 기존 창업 요건",
+    "startup_dorm_documents": "신청서, 사업계획서, 학적증명서, 해당 시 사업자등록증",
+    "insurance_ambassador_age": "대한민국 국적과 만 19세 이상 기준",
+    "insurance_ambassador_exclusions": "고교 재학생과 근로복지공단 재직자 제외 기준 및 졸업 예정자 예외",
+    "kins_intern_history": "공고의 청년 연령 기준과 해당 기관 인턴 이력 제한",
+    "restricted_recruitment_track": "일반직, 공무직, 기간제 직무별 제한경쟁 기준",
+    "canon_degree": "4년제 학사 이상 취득 또는 인정되는 졸업 예정 범위",
+    "canon_intern_schedule": "2027년 2~3월 인턴십과 2027년 4월 입사 일정",
+    "canon_multiple_applications": "지원 직무 요건과 공고 내 중복지원 제한",
+    "poster_design_documents": "1차 참가신청서, 동의서, 심사용 이미지와 디자인 원본 파일",
 }
-_ATTACHMENT_STATES = (
+ATTACHMENT_STATES = (
     "not_checked", "listed_not_checked", "not_listed", "checked",
 )
-_ELIGIBILITY_STATES = ("PARTIAL", "UNVERIFIED")
-_WINDOW_STATES = (
+ELIGIBILITY_STATES = ("PARTIAL", "UNVERIFIED")
+WINDOW_STATES = (
     "within_published_window", "scheduled", "deadline_announced", "past_published_window",
 )
+_REFERENCE_FIELDS = ("title", "publisher", "source_id", "official_url")
 
 
 def pinned_json(path, expected):
@@ -88,6 +117,13 @@ def _local_date(value):
         if instant.utcoffset() == _KST and instant.isoformat() == value:
             return instant
     raise ValueError("Unsupported local date precision")
+
+
+def _label(value):
+    return (
+        isinstance(value, str) and 0 < len(value) <= 160
+        and value.isprintable() and value.strip() == value
+    )
 
 
 def _scope_row(key, row, source_id, publisher, requirements):
@@ -115,13 +151,19 @@ def _scope_row(key, row, source_id, publisher, requirements):
             window = "within_published_window" if starts else "deadline_announced"
     if (
         category not in KIND
-        or row["eligibility_status"] not in _ELIGIBILITY_STATES
-        or row["attachment_status"] not in _ATTACHMENT_STATES
-        or window not in _WINDOW_STATES
+        or row["eligibility_status"] not in ELIGIBILITY_STATES
+        or row["attachment_status"] not in ATTACHMENT_STATES
+        or window not in WINDOW_STATES
         or url.scheme != "https"
-        or not url.hostname
-        or url.username is not None
-        or url.password is not None
+        or source_id not in SOURCE_HOSTS
+        or url.netloc != SOURCE_HOSTS[source_id]
+        or url.fragment
+        or len(row["official_url"]) > 500
+        or not row["official_url"].isascii()
+        or not row["official_url"].isprintable()
+        or any(char.isspace() for char in row["official_url"])
+        or not _label(row["title"])
+        or not _label(publisher)
         or len(requirements) != len(set(requirements))
         or any(code not in REQUIREMENT_LABELS for code in requirements)
     ):
@@ -192,7 +234,7 @@ def catalog():
         rows[key] = _scope_row(
             key, row, row["source_id"], row["publisher"], tuple(row["requirements"])
         )
-    if len(rows) > _MAX_RECORDS or len(rows) != len(
+    if set(rows) != set(NOTICE_IDS) or len(rows) > _MAX_RECORDS or len(rows) != len(
         {row["official_url"] for row, _ in rows.values()}
     ):
         raise ValueError("Unexpected catalog scope")
@@ -212,20 +254,21 @@ def _group_catalog(rows):
     return result
 
 
-_REFERENCE_CATALOG = catalog()
-GROUPS = _group_catalog(_REFERENCE_CATALOG)
-NOTICE_IDS = tuple(_REFERENCE_CATALOG)
-MAX_RECORDS = len(NOTICE_IDS)
-
-
 def _day(value):
     return value[:10]
+
+
+def _public_notice(row):
+    """Keep publisher labels and locators together as reference data."""
+    return {key: value for key, value in row.items() if key not in _REFERENCE_FIELDS} | {
+        "publisher_reference": {key: row[key] for key in _REFERENCE_FIELDS},
+    }
 
 
 def lookup(group):
     """Find selected categories without assembling a true/false current status."""
     rows = catalog()
-    selected = [rows[key][0] for key in GROUPS[group]]
+    selected = [rows[key][0] for key in _group_catalog(rows)[group]]
     # Date-only records are intentionally grouped with their calendar day.
     # On a mixed-precision day no unknown clock time affects sort order.
     selected.sort(key=lambda row: (_day(row["application_deadline"]), row["notice_id"]))
@@ -235,7 +278,7 @@ def lookup(group):
         "total_scope": len(rows),
         "group": group,
         "ordering": "APPLICATION_DATE_KST",
-        "items": selected,
+        "items": [_public_notice(row) for row in selected],
     }
 
 
@@ -245,16 +288,12 @@ def preparation(notice_id):
     return {
         "origin": "publisher_snapshot",
         "live": False,
-        "notice": row,
+        "notice": _public_notice(row),
         "requirements": [
-            {"code": code, "check": REQUIREMENT_LABELS[code], "evidence": "PARTIAL"}
+            {"code": code, "label": REQUIREMENT_LABELS[code], "evidence": "PARTIAL"}
             for code in requirements
         ],
-        "next_steps": [
-            "CHECK_CURRENT_NOTICE",
-            "CHECK_APPLICATION_AND_SUPPORTING_DEADLINES",
-            "CHECK_ATTACHMENTS_AND_SELECTION_REQUIREMENTS",
-        ],
+        "applicant_review": list(APPLICANT_REVIEW),
         "eligibility": "NEEDS_VERIFICATION",
     }
 
@@ -267,7 +306,7 @@ def compare(first, second):
             {
                 field: item[field]
                 for field in (
-                    "notice_id", "title", "category", "publisher", "official_url",
+                    "notice_id", "category", "publisher_reference",
                     "observed_at", "application_deadline", "deadline_precision",
                     "documents_and_consent_deadline", "snapshot_revision",
                 )
