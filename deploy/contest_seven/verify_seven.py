@@ -31,6 +31,10 @@ ITEM_FIELDS = {
     "category", "checked_live_for_this_request", "data_origin", "documents_deadline_at",
     "evidence", "id", "observed_at", "official_url", "published_at", "title",
 }
+DAANGN_NOTICE = "https://careers.daangn.com/jobs/role/5843608003/"
+DAANGN_SUPPORT = "https://job.hufs.ac.kr/job/ncEm/job/rcrt/nor/rcrt/view.do?dataSeq=1112325"
+SKKU_NOTICE = "https://www.skku.ac.kr/skku/campus/skk_comm/notice01.do?articleNo=142523&mode=view"
+EVIDENCE_FIELDS = {"status", "value", "url", "observed_at", "locator", "content_sha256"}
 
 
 def require(condition, location):
@@ -108,10 +112,29 @@ async def check_session(session):
         if url in frozen:
             native = frozen[url]
             deadline = row["evidence"]["deadline_at"]
+            deadline_url = DAANGN_SUPPORT if url == DAANGN_NOTICE else url
             require(
-                deadline["value"] == native["application_deadline"] and deadline["url"] == url,
-                "Official deadline with observed precision",
+                deadline["value"] == native["application_deadline"] and deadline["url"] == deadline_url,
+                "Deadline with exact reviewed source and precision",
             )
+            if url == DAANGN_NOTICE:
+                require(
+                    set(deadline) == EVIDENCE_FIELDS
+                    and deadline["status"] == "PARTIAL"
+                    and deadline["locator"] == "모집기간 연도 교차 확인과 예정 마감",
+                    "Daangn deadline corroboration",
+                )
+            if url == SKKU_NOTICE:
+                starts = row["evidence"]["starts_at"]
+                require(
+                    set(starts) == EVIDENCE_FIELDS
+                    and starts["status"] == "PARTIAL"
+                    and starts["value"] == "2026-12-02T09:00:00+09:00"
+                    and starts["url"] == url
+                    and starts["locator"] == "신청방법 시작 날짜와 요일 불일치"
+                    and deadline["status"] == "VERIFIED",
+                    "SKKU start date and weekday conflict",
+                )
             require(row["checked_live_for_this_request"] is False, "Snapshot scope")
 
     coverage = await read("get_coverage")

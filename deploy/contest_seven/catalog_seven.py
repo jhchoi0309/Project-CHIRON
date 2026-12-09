@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from pathlib import Path
+from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from catalog042 import REQUIREMENT_LABELS, catalog
@@ -17,6 +18,31 @@ DATES = {
     "starts_at": "starts_at",
     "application_deadline": "deadline_at",
     "documents_and_consent_deadline": "documents_deadline_at",
+}
+
+
+class ReviewedDate(NamedTuple):
+    value: str
+    locator: str
+    method: str
+    supporting_url: str | None = None
+
+
+REVIEWED_DATES = {
+    ("https://careers.daangn.com/jobs/role/5843608003/", "deadline_at"): ReviewedDate(
+        "2026-12-13T23:59:00+09:00",
+        "모집기간 연도 교차 확인과 예정 마감",
+        "official-contest-snapshot-cross-referenced-year",
+        "https://job.hufs.ac.kr/job/ncEm/job/rcrt/nor/rcrt/view.do?dataSeq=1112325",
+    ),
+    (
+        "https://www.skku.ac.kr/skku/campus/skk_comm/notice01.do?articleNo=142523&mode=view",
+        "starts_at",
+    ): ReviewedDate(
+        "2026-12-02T09:00:00+09:00",
+        "신청방법 시작 날짜와 요일 불일치",
+        "official-contest-snapshot-conflicting-weekday",
+    ),
 }
 
 
@@ -57,14 +83,22 @@ def eligibility_note(requirements):
 
 def core_record(row, requirements):
     url = row["official_url"]
-    dates = {
-        field: Evidence(
-            row[name], url, name, "official-contest-snapshot", EvidenceStatus.VERIFIED,
-            "date" if len(row[name]) == 10 else "datetime",
+    dates = {}
+    for name, field in DATES.items():
+        value = row[name]
+        reviewed = REVIEWED_DATES.get((url, field))
+        if reviewed is not None and reviewed.value != value:
+            raise ValueError("Reviewed date does not match the frozen publisher snapshot")
+        if value is None:
+            continue
+        dates[field] = Evidence(
+            value,
+            (reviewed.supporting_url or url) if reviewed else url,
+            reviewed.locator if reviewed else name,
+            reviewed.method if reviewed else "official-contest-snapshot",
+            EvidenceStatus.PARTIAL if reviewed else EvidenceStatus.VERIFIED,
+            "date" if len(value) == 10 else "datetime",
         )
-        for name, field in DATES.items()
-        if row[name] is not None
-    }
     fields = {
         **dates,
         "eligibility": Evidence(
