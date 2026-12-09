@@ -3,14 +3,19 @@
 import sqlite3
 import tempfile
 import unittest
+from collections import Counter
 from contextlib import closing
 from pathlib import Path
 
 import httpx
+from catalog042 import catalog
 from compat import create_app
 from seed_compat import seed
 from seed_scanner import seed as seed_scanner
 from verify_compat import verify
+
+from chiron.core import timestamp
+from chiron.opportunities import OpportunityStore
 
 
 class ContestCompatTests(unittest.IsolatedAsyncioTestCase):
@@ -26,6 +31,31 @@ class ContestCompatTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["successful_calls"], 27)
         self.assertEqual(result["frozen_deadline_pairs"], 210)
         self.assertEqual(result["validated_tool_errors"], 3)
+
+    def test_qualifications_are_recorded_without_new_primary_sources(self):
+        data = self.root / "qualified"
+        seed(data)
+        store = OpportunityStore(data, read_only=True)
+        catalog_rows = {key: row for key, (row, _) in catalog().items()}
+        rows = store.search(limit=15)["items"]
+        self.assertEqual(len(rows), 15)
+        self.assertEqual(store.coverage()["publisher_sources_with_scan"], 13)
+        self.assertEqual(Counter(row["last_observed_at"] for row in rows), {
+            timestamp("2026-12-04T18:58:00+09:00"): 2,
+            timestamp("2026-12-05T13:28:03+09:00"): 5,
+            timestamp("2026-12-09T15:30:09+09:00"): 8,
+        })
+        by_url = {row["official_url"]: row for row in rows}
+        for alias, field, method in (
+            ("5843608003", "deadline_at", "official-contest-snapshot-cross-referenced-year"),
+            ("142523", "starts_at", "official-contest-snapshot-conflicting-weekday"),
+        ):
+            with self.subTest(notice_id=alias):
+                url = catalog_rows[alias]["official_url"]
+                evidence = by_url[url]["evidence"][field]
+                self.assertEqual(evidence["status"], "PARTIAL")
+                self.assertEqual(evidence["method"], method)
+                self.assertEqual(evidence["url"], url)
 
     async def test_required_core_observations_at_readiness_and_mcp_route(self):
         legacy = self.root / "legacy"

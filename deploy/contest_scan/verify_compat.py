@@ -11,7 +11,57 @@ import httpx
 from compat import PUBLIC_DATA, VERSION, create_app
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
+from provenance_compat import HUFS_SUPPORT_URL
 from verify_scanner import BASE_URL, TOOLS, require, verify_frozen_snapshot, verify_session
+
+
+async def verify_provenance(session):
+    async def read(name, arguments):
+        result = await session.call_tool(name, arguments)
+        data = result.structuredContent
+        require(not result.isError and data["observation_scope"] == "snapshot_batch", name)
+        require(json.loads(result.content[0].text) == data, "Provenance output parity")
+        return data
+
+    daangn = await read("get_opportunity_evidence", {"notice_id": "5843608003"})
+    require(
+        daangn["field_evidence"]["application_deadline"] == {
+            "value": "2026-12-13T23:59:00+09:00", "status": "CROSS_REFERENCED",
+        },
+        "Corroborated deadline",
+    )
+    require(daangn["notice"]["evidence_notes"] == [
+        {
+            "field": "application_deadline", "code": "CROSS_REFERENCED_YEAR",
+            "supporting_url": HUFS_SUPPORT_URL,
+        },
+        {
+            "field": "application_deadline", "code": "SCHEDULE_SUBJECT_TO_CHANGE",
+            "supporting_url": None,
+        },
+    ], "Bounded corroboration notes")
+    skku = await read("get_opportunity_evidence", {"notice_id": "142523"})
+    require(
+        skku["notice"]["observed_at"] == "2026-12-05T13:28:03+09:00"
+        and skku["notice"]["publisher_revision"] == {
+            "last_updated_on": "2026-12-07", "checked_on": "2026-12-09",
+        },
+        "Separate publisher revision and observation",
+    )
+    require(skku["notice"]["evidence_notes"] == [
+        {"field": "starts_at", "code": "NUMERIC_DATE_WEEKDAY_CONFLICT", "supporting_url": None},
+    ] and skku["field_evidence"]["starts_at"] == {
+        "value": "2026-12-02T09:00:00+09:00", "status": "SOURCE_CONFLICT",
+    }, "Unresolved start weekday")
+    comparison = await read(
+        "compare_opportunity_deadlines", {"notice_ids": ["5843608003", "142523"]},
+    )
+    require(
+        comparison["comparison"] == "FIRST_EARLIER"
+        and comparison["items"][0]["evidence_notes"] == daangn["notice"]["evidence_notes"]
+        and comparison["items"][1]["evidence_notes"] == [],
+        "Deadline order and relevant notes",
+    )
 
 
 async def verify(data_dir, *, tcp):
@@ -38,6 +88,7 @@ async def verify(data_dir, *, tcp):
             ClientSession(reader, writer) as session,
         ):
             summary = await verify_session(session, version=VERSION, fastmcp=True)
+            await verify_provenance(session)
             tools = (await session.list_tools()).tools
             require({tool.name for tool in tools} == TOOLS, "Registered public tools only")
             for tool in tools:

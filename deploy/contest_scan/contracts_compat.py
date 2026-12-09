@@ -2,6 +2,7 @@
 
 from typing import Annotated, Literal, TypedDict
 
+from provenance_compat import HUFS_SUPPORT_URL, OBSERVATION_SCOPE
 from pydantic import AfterValidator, ConfigDict, Field, TypeAdapter
 from snapshot import CATEGORIES, NOTICE_IDS
 
@@ -30,6 +31,7 @@ class Closed(TypedDict):
 class Snapshot(Closed):
     source_mode: Literal["saved_snapshot"]
     checked_live_for_this_request: Literal[False]
+    observation_scope: Literal[OBSERVATION_SCOPE]
 
 
 class Publisher(Closed):
@@ -37,6 +39,17 @@ class Publisher(Closed):
     publisher: str
     source_id: str
     official_url: str
+
+
+class EvidenceNote(Closed):
+    field: Literal["application_deadline", "starts_at"]
+    code: Literal["CROSS_REFERENCED_YEAR", "SCHEDULE_SUBJECT_TO_CHANGE", "NUMERIC_DATE_WEEKDAY_CONFLICT"]
+    supporting_url: Literal[HUFS_SUPPORT_URL] | None
+
+
+class PublisherRevision(Closed):
+    last_updated_on: Literal["2026-12-07"]
+    checked_on: Literal["2026-12-09"]
 
 
 class Summary(Snapshot):
@@ -48,6 +61,8 @@ class Summary(Snapshot):
     observed_at: str
     snapshot_revision: str
     publisher_reference: Publisher
+    publisher_revision: PublisherRevision | None
+    evidence_notes: Annotated[list[EvidenceNote], Field(max_length=2)]
 
 
 class Search(Snapshot):
@@ -67,7 +82,7 @@ class Notice(Summary):
 
 class DateFact(Closed):
     value: str | None
-    status: Literal["RECORDED", "UNVERIFIED"]
+    status: Literal["RECORDED", "UNVERIFIED", "CROSS_REFERENCED", "SOURCE_CONFLICT"]
 
 
 class EligibilityFact(Closed):
