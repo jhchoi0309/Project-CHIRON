@@ -1,0 +1,14 @@
+**
+!configs/distribution-constraints.txt
+!src/chiron/**/*.py
+!src/chiron/**/*.sql
+!deploy/be-my-agent/official_seed.py
+!deploy/be-my-agent/v040-notices.json
+!deploy/be-my-agent/copilot_v040.py
+!deploy/be-my-agent/copilot_v040_im_poet.LICENSE
+!deploy/contest042/catalog042.py
+!deploy/contest042/evidence042.py
+!deploy/contest042/gateway042.py
+!deploy/contest042/verify042.py
+!deploy/contest042/official-notices-20261209.json
+!deploy/contest042/approved042.json
