@@ -6,6 +6,8 @@ from pathlib import Path
 
 from contracts_compat import (
     PUBLIC_OUTPUTS,
+    PUBLIC_TOOL_CONTRACTS,
+    READ_ONLY_ANNOTATIONS,
     CategoryFilter,
     Comparison,
     Coverage,
@@ -13,17 +15,18 @@ from contracts_compat import (
     NoticeID,
     NoticePair,
     Search,
+    schema_contract,
 )
 from managed_compat import ManagedIngress
 from pydantic import ValidationError
 from snapshot import NOTICE_IDS, PublicSnapshot
 
-from chiron.core import EvidenceStatus, canonical_url, digest, timestamp
+from chiron.core import EvidenceStatus, canonical_url, digest, json_text, timestamp
 from chiron.integrations.remote_mcp import create_app as create_core_app
 from chiron.integrations.remote_settings import RemoteSettings
 from chiron.opportunities import OpportunityStore
 
-VERSION = "0.4.2-compat.1"
+VERSION = "0.4.2-compat.2"
 PUBLIC_DATA = Path("/opt/chiron/public-data")
 _PUBLIC_ERROR = {"code": "PUBLIC_RESULT_UNAVAILABLE"}
 _FIELDS = {
@@ -51,7 +54,6 @@ class CoreCatalog:
 
     def profile(self, chiron):
         def search_opportunities(category: CategoryFilter) -> Search:
-            """분야별로 저장된 공식 공고와 신청 마감을 조회합니다."""
             snapshot = self.snapshot()
             result = snapshot.search(category)
             rows = chiron.public.search(
@@ -62,19 +64,16 @@ class CoreCatalog:
             return result | {"notice_count": len(items), "items": items}
 
         def get_opportunity_evidence(notice_id: NoticeID) -> Evidence:
-            """공고별 원문, 관측 시각, 일정, 확인이 필요한 지원 조건을 조회합니다."""
             output = self.snapshot().evidence(notice_id)
             item = output["notice"]
             return output | {"notice": _check_core(chiron.public.get(_key(item)), item)}
 
         def compare_opportunity_deadlines(notice_ids: NoticePair) -> Comparison:
-            """서로 다른 두 공고의 신청 마감을 비교하고 별도 서류 마감도 확인합니다."""
             result = self.snapshot().compare(notice_ids)
             items = [_check_core(chiron.public.get(_key(item)), item) for item in result["items"]]
             return result | {"items": items}
 
         def get_coverage() -> Coverage:
-            """저장된 공고 수, 분야별 건수와 출처별 관측 범위를 조회합니다."""
             result = self.snapshot().coverage()
             stored = chiron.public.coverage()
             observed = {
@@ -158,14 +157,49 @@ def _envelope(response, data, *, failed=False):
     }
 
 
+def _protocol_error(response, code):
+    return {
+        "jsonrpc": "2.0", "id": response.get("id"),
+        "error": {"code": code, "message": "Request unavailable."},
+    }
+
+
+def _project_tools(response):
+    try:
+        result = response["result"]
+        tools = result["tools"]
+        if not isinstance(tools, list) or result.get("nextCursor") is not None:
+            raise ValueError("Incomplete public tool inventory")
+        registered = {tool["name"]: tool for tool in tools}
+        if len(registered) != len(tools) or registered.keys() != PUBLIC_TOOL_CONTRACTS.keys():
+            raise ValueError("Unexpected public tool inventory")
+        for name, contract in PUBLIC_TOOL_CONTRACTS.items():
+            tool = registered[name]
+            if tool.get("execution") not in (None, {"taskSupport": "forbidden"}):
+                raise ValueError("Unexpected tool execution capability")
+            hints = tool["annotations"]
+            if any(hints.get(key) is not value for key, value in READ_ONLY_ANNOTATIONS.items()):
+                raise ValueError("Unexpected tool permissions")
+            for key in ("inputSchema", "outputSchema"):
+                if json_text(schema_contract(tool[key])) != json_text(contract[key]):
+                    raise ValueError("Unexpected tool schema")
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return _protocol_error(response, -32603)
+    return {
+        "jsonrpc": "2.0", "id": response.get("id"),
+        "result": {"tools": list(PUBLIC_TOOL_CONTRACTS.values())},
+    }
+
+
 def project(request, response):
     """Keep standard MCP results and strip internal validation and tool error text."""
     if "error" in response:
-        return {
-            "jsonrpc": "2.0", "id": response.get("id"),
-            "error": {"code": response["error"]["code"], "message": "Request unavailable."},
-        }
-    if not isinstance(request, dict) or request.get("method") != "tools/call":
+        return _protocol_error(response, response["error"]["code"])
+    if not isinstance(request, dict):
+        return response
+    if request.get("method") == "tools/list":
+        return _project_tools(response)
+    if request.get("method") != "tools/call":
         return response
     params = request.get("params")
     result = response.get("result", {})
