@@ -1,0 +1,16 @@
+**
+!configs/distribution-constraints.txt
+!src/chiron/__init__.py
+!src/chiron/core.py
+!src/chiron/infrastructure.py
+!src/chiron/credentials.py
+!src/chiron/integrations/__init__.py
+!src/chiron/integrations/remote_guard.py
+!src/chiron/integrations/remote_settings.py
+!deploy/be-my-agent/official_seed.py
+!deploy/be-my-agent/v040-notices.json
+!deploy/contest042/catalog042.py
+!deploy/contest042/official-notices-20261209.json
+!deploy/contest_scan/scanner.py
+!deploy/contest_scan/seed_scanner.py
+!deploy/contest_scan/verify_scanner.py

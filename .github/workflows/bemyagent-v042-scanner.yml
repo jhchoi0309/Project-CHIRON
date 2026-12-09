@@ -1,0 +1,50 @@
+name: CHIRON 0.4.2 공개 공고 스캐너 검사
+"on":
+  pull_request:
+    paths:
+      - ".github/workflows/bemyagent-v042-scanner.yml"
+      - "deploy/contest_scan/**"
+      - "tests/test_contest_scanner.py"
+
+permissions:
+  contents: read
+
+jobs:
+  scanner:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'competition/bemyagent-v042-scanner')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: 후보와 기존 코드 및 공고 자료 식별
+        run: |
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git rev-parse HEAD:src/chiron)" = b30c7f0eb283d766beef4c9255976077147a8ae2
+          test "$(git rev-parse HEAD:deploy/contest042)" = dd64f282e815b1babc653fc697645cdbfde51d2a
+          test "$(git rev-parse HEAD:deploy/be-my-agent)" = d3be22e596a1c6871bbb3283c2c0277f58f5369c
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: "3.14"
+      - name: MCP SDK와 기존 후보 회귀 검사
+        env:
+          PYTHONPATH: src:deploy/be-my-agent:deploy/contest042:deploy/contest_scan
+        run: |
+          python -m pip install --only-binary=:all: -c configs/distribution-constraints.txt mcp==1.30.0 PyJWT[crypto]==2.15.1 pypdf==7.2.0
+          python -m unittest -v tests.test_contest_scanner test_contest042 tests.test_contest042_image
+      - name: 네트워크와 루트 쓰기를 제한한 리눅스 컨테이너
+        run: |
+          docker build --pull --no-cache -f deploy/contest_scan/Dockerfile --tag chiron-042-scanner .
+          docker image inspect --format '{{.Id}}' chiron-042-scanner
+          docker run --detach --name chiron-042-scanner --network none --read-only chiron-042-scanner
+          for attempt in $(seq 1 20); do
+            if docker exec chiron-042-scanner python -c "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz',timeout=2).close()"; then break; fi
+            sleep 1
+          done
+          docker exec chiron-042-scanner python -c "import os; assert os.geteuid() == 10001; assert os.statvfs('/').f_flag & os.ST_RDONLY"
+          docker exec chiron-042-scanner python deploy/contest_scan/verify_scanner.py --tcp
+          docker exec chiron-042-scanner python -c "from pathlib import Path; assert {p.name for p in Path('/opt/chiron/public-data').iterdir()} == {'public.sqlite3'}; assert not list(Path('/tmp').iterdir())"
