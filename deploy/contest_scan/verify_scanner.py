@@ -60,11 +60,16 @@ def deadline_order(first, second):
     return "FIRST_EARLIER" if left < right else "SECOND_EARLIER"
 
 
-async def verify_session(session):
+async def verify_session(session, *, version=VERSION, fastmcp=False):
     initialized = await session.initialize()
-    require(initialized.serverInfo.version == VERSION, "Server identity")
-    require(initialized.capabilities.resources is None, "Read-only tools surface")
-    require(initialized.capabilities.prompts is None, "Read-only tools surface")
+    require(initialized.serverInfo.version == version, "Server identity")
+    if fastmcp:
+        require(not (await session.list_resources()).resources, "No public resources")
+        require(not (await session.list_resource_templates()).resourceTemplates, "No resource templates")
+        require(not (await session.list_prompts()).prompts, "No public prompts")
+    else:
+        require(initialized.capabilities.resources is None, "Read-only tools surface")
+        require(initialized.capabilities.prompts is None, "Read-only tools surface")
     tools = (await session.list_tools()).tools
     require(len(tools) == len(TOOLS) and {tool.name for tool in tools} == TOOLS, "Tool inventory")
     validators = {}
@@ -142,7 +147,7 @@ async def verify_session(session):
         require(row["application_deadline"] == "2027-01-07T18:00:00+09:00", "Application deadline")
         require(row["documents_and_consent_deadline"] == "2027-01-14T18:00:00+09:00", "Documents deadline")
     return {
-        "version": VERSION,
+        "version": version,
         "categories": len(COUNTS),
         "official_notices": len(ids),
         "evidence_checks": len(ids),
@@ -152,7 +157,7 @@ async def verify_session(session):
 
 
 def verify_frozen_snapshot(data_dir):
-    from scanner import PublicSnapshot
+    from snapshot import PublicSnapshot
 
     snapshot = PublicSnapshot(data_dir)
     rows = snapshot.search("all")["items"]

@@ -16,12 +16,13 @@ def create_mcp(
     collection: bool = False,
     remote_auth=None,
     http_settings: dict | None = None,
+    public_profile=None,
 ):
     require_sdk()
     from mcp.server.fastmcp import FastMCP
     from mcp.server.fastmcp.exceptions import ToolError
     from mcp.types import ToolAnnotations
-    from pydantic import Field
+    from pydantic import Field, TypeAdapter
 
     if personal_token is not None and (remote_auth is not None or http_settings is not None):
         raise ChironError("AUTH_CONFIGURATION", "Local session credentials are reserved for stdio")
@@ -37,13 +38,33 @@ def create_mcp(
                 "AUTH_CONFIGURATION", "Remote personal requests require stateless HTTP"
             )
 
+    if public_profile is not None and (
+        personal_token is not None
+        or remote_auth is not None
+        or http_settings is None
+        or not http_settings.get("stateless_http")
+    ):
+        raise ChironError("AUTH_CONFIGURATION", "A custom public profile requires public HTTP")
+
     allowed_arguments = {}
     local_arguments = {}
     local_personal = {}
-    public_handlers = (
-        public_operations(chiron, collection=collection) if remote_auth is None else {}
-    )
+    public_handlers = {}
+    version = __version__
+    if public_profile is not None:
+        version, handlers = public_profile(chiron)
+        public_handlers = {handler.__name__: handler for handler in handlers}
+    elif remote_auth is None:
+        public_handlers = public_operations(chiron, collection=collection)
     public_inputs = {name: public_input_model(fn) for name, fn in public_handlers.items()}
+    profile_outputs = (
+        {
+            name: TypeAdapter(signature(fn).return_annotation).json_schema()
+            for name, fn in public_handlers.items()
+        }
+        if public_profile is not None
+        else {}
+    )
 
     class PublicServer(FastMCP):
         async def list_tools(self):
@@ -51,6 +72,8 @@ def create_mcp(
             for entry in tools:
                 if entry.name in public_inputs:
                     entry.inputSchema = public_inputs[entry.name].model_json_schema()
+                if entry.name in profile_outputs:
+                    entry.outputSchema = profile_outputs[entry.name]
             return tools
 
         async def call_tool(self, name, arguments):
@@ -165,7 +188,7 @@ def create_mcp(
         ),
     )
     # The pinned SDK's FastMCP constructor does not expose its protocol server version.
-    server._mcp_server.version = __version__
+    server._mcp_server.version = version
     read_only = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
     local_write = ToolAnnotations(readOnlyHint=False, destructiveHint=False, openWorldHint=False)
 
