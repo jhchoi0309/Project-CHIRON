@@ -8,7 +8,7 @@ RUN python -m pip install --disable-pip-version-check --no-cache-dir --only-bina
 
 FROM python-base AS runtime
 WORKDIR /opt/chiron
-LABEL org.opencontainers.image.version="0.4.2-contest.2" \
+LABEL org.opencontainers.image.version="0.4.2-contest.3" \
       io.project-chiron.core.revision="bf3f45be102b5a2f987f7fc1ac99d92578d5165c" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \

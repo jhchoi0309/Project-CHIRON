@@ -1,4 +1,4 @@
-# CHIRON 공모전 후보 0.4.2-contest.2
+# CHIRON 공모전 후보 0.4.2-contest.3
 
 장학, 인턴, 채용, 공모전, 대외활동을 함께 찾고 지원 순서를 정하는 후보입니다. 대학생과 구직자는 목록에서 공고를 고른 뒤 두 마감을 비교하고, 지원에 필요한 확인 사항을 공식 원문에서 이어서 살펴볼 수 있습니다. [출처와 인수인계](../../docs/handoffs/2026-12-09-contest-multicategory.md)
 
@@ -25,6 +25,8 @@
 
 ## 데이터와 검증 범위
 
+도구 이름, 설명, 분류 ID와 공고 ID는 코드에서 정합니다. 공고 제목, 게시 기관, 원문 주소는 응답의 `publisher_reference`에 담습니다. 게시 기관별로 원문 주소의 호스트를 대조하고, 제목과 기관명은 한 줄의 공개 표시값으로 검사합니다. 지원 준비 항목은 코드, 이름, 부분 근거 상태로 보여 줍니다. 합성 서류의 문항과 예시 답변은 `sample_answers`에 담습니다.
+
 도구는 등록한 분류나 공고 ID, 고정된 시연 사례만 입력받습니다. 공고 전문, 사용자 프로필과 파일은 실행에 사용하지 않습니다. 공식 자료는 저장 파일의 SHA-256으로 고정합니다. 각 고정 결과는 검토한 응답의 SHA-256과 대조하고, 마감 비교는 승인된 공고 결과 두 개에서 날짜와 공식 출처를 뽑아 형식이 정해진 응답을 만듭니다. 차이가 생기면 도구는 오류 코드만 반환합니다. 합성 작업 폴더는 요청마다 만들고 종료 시 정리합니다.
 
 저장소 루트에서 다음으로 확인합니다.
@@ -35,4 +37,4 @@ python -S deploy/contest042/verify042.py
 python -m unittest -v test_contest042 tests.test_contest042_image tests.test_qualification_readiness tests.test_document_review tests.test_research_extraction tests.test_readiness_application_windows tests.test_temporal_readiness
 ```
 
-12월 9일 macOS arm64의 Python 3.14.7에서 도구 고정 결과 29건, 서로 다른 공고의 순서쌍 비교 210건, 거절 5건을 확인했습니다. MCP SDK 세션에서 239개 정상 입력의 응답 형식과 결과 일치를 대조했고 관련 단위 시험 48건을 통과했습니다. 이 수치는 로컬 실행 기록입니다. [리눅스 이미지와 TCP 검사](../../.github/workflows/bemyagent-v042.yml), 빌더 검수와 제공 주소에서의 운영 실행은 해당 환경의 기록으로 확인해야 합니다.
+12월 9일 macOS arm64의 Python 3.14.7에서 도구 고정 결과 29건, 서로 다른 공고의 순서쌍 비교 210건, 거절 5건을 확인했습니다. MCP SDK 세션은 정상 입력 239건의 구조화 결과, 텍스트와 선언한 스키마를 대조했습니다. 이 수치는 로컬 실행 기록입니다. [리눅스 이미지와 TCP 검사](../../.github/workflows/bemyagent-v042.yml), 빌더 검수와 제공 주소에서의 운영 실행은 해당 환경의 기록으로 확인해야 합니다.
