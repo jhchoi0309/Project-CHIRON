@@ -2,13 +2,13 @@
 
 import json
 import logging
-from functools import partial
 from hashlib import sha256
 
-from catalog_seven import PUBLIC_DATA, references
+from catalog_seven import PUBLIC_DATA, REVIEWED_DATES, references
 from contest_output import DESCRIPTIONS, result_envelope, safe_envelope, safe_result
 from managed_compat import ManagedIngress
 
+from chiron.core import EvidenceStatus
 from chiron.integrations.remote_guard import read_body, reply
 from chiron.integrations.remote_mcp import create_app as create_core_app
 from chiron.integrations.remote_settings import RemoteSettings
@@ -78,9 +78,35 @@ class PublicToolBoundary:
         await self.app(scope, replay, send)
 
 
+def with_reviewed_dates(item):
+    fields = item["evidence"]
+    updates = {}
+    for name, evidence in fields.items():
+        review = REVIEWED_DATES.get((item["official_url"], name))
+        if (
+            review is not None
+            and evidence["status"] == EvidenceStatus.PARTIAL
+            and evidence["value"] == review.value
+        ):
+            updates[name] = evidence | {
+                "locator": review.locator,
+                "url": review.supporting_url or item["official_url"],
+            }
+    return item | {"evidence": fields | updates} if updates else item
+
+
 def create_app(data_dir):
     known_records, known_sources = references()
-    project = partial(safe_result, catalog=known_records, source_names=known_sources)
+
+    def project(tool, data):
+        result = safe_result(tool, data, catalog=known_records, source_names=known_sources)
+        if result is None:
+            return None
+        if tool == "search_opportunities":
+            return result | {"items": [with_reviewed_dates(item) for item in result["items"]]}
+        if tool in ("get_opportunity", "get_opportunity_evidence"):
+            return with_reviewed_dates(result)
+        return result
 
     def envelope(request, response):
         result = safe_envelope(request, response, project=project)

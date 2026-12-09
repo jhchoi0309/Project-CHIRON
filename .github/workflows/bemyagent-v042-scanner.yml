@@ -17,7 +17,8 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository &&
       startsWith(github.event.pull_request.head.ref, 'competition/bemyagent-v042-scanner') &&
       !startsWith(github.event.pull_request.head.ref, 'competition/bemyagent-v042-scanner-compat') &&
-      github.event.pull_request.head.ref != 'competition/bemyagent-v042-scanner-seven'
+      github.event.pull_request.head.ref != 'competition/bemyagent-v042-scanner-seven' &&
+      github.event.pull_request.head.ref != 'competition/bemyagent-v042-scanner-seven-provenance'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
