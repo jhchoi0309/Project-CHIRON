@@ -20,7 +20,7 @@ from starlette.routing import Route
 from chiron.integrations.remote_guard import TransportGuard, reply
 from chiron.integrations.remote_settings import RemoteSettings
 
-VERSION = "0.4.2-scanner.1"
+VERSION = "0.4.2-scanner.2"
 CATEGORIES = ("scholarship", "internship", "employment", "competition", "extracurricular")
 NOTICE_IDS = (
     "21507", "21508", "142523", "232656694", "5843608003", "307583", "307829",

@@ -19,7 +19,7 @@ TOOLS = {
     "compare_opportunity_deadlines",
     "get_coverage",
 }
-VERSION = "0.4.2-scanner.1"
+VERSION = "0.4.2-scanner.2"
 COUNTS = {
     "scholarship": 4,
     "internship": 4,
