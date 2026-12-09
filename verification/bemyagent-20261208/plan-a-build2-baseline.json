@@ -1,0 +1,112 @@
+{
+  "core_version": "0.4.0",
+  "transport": "Streamable HTTP via in-process ASGI",
+  "vendor_ingress": "NOT_TESTED",
+  "protocol": "2025-11-25",
+  "legacy_tools_tested": [
+    "compare_funding",
+    "evaluate_eligibility",
+    "get_coverage",
+    "get_opportunity",
+    "get_opportunity_evidence",
+    "get_opportunity_history",
+    "get_source_status",
+    "list_sources",
+    "prepare_application",
+    "recommend_opportunities",
+    "search_opportunities"
+  ],
+  "legacy_input_schema_and_annotations_sha256": "99ce3e675afddbbf2f983775f23352ad4ea0aca1c0ecf522ab1cc40b74f79cb0",
+  "application_copilot": {
+    "scenarios": 2,
+    "shared_synthetic_portfolio": true,
+    "documents_rendered": 16,
+    "questions_checked": 4,
+    "cross_scenario_proposal_rejected": true,
+    "fact_preserving_changes_accepted": 1,
+    "unverified_changes_kept_out": 4,
+    "native_skill_or_model_guidance_execution": "NOT_TESTED",
+    "builder_file_download": "NOT_TESTED"
+  },
+  "additional_tools_discovered": [
+    "prepare_application_demo",
+    "review_demo_writing"
+  ],
+  "successful_calls": 61,
+  "rejected_calls": 8,
+  "synthetic_notices": 5,
+  "official_notices": 7,
+  "frozen_database_unchanged": true,
+  "private_database_created": false,
+  "unreviewed_content_markers_removed": true,
+  "untrusted_origin_status": 403,
+  "personal_path_status": 404,
+  "mcp_latency_ms": {
+    "compare_funding": {
+      "calls": 1,
+      "median": 16.09,
+      "max": 16.09
+    },
+    "evaluate_eligibility": {
+      "calls": 11,
+      "median": 9.85,
+      "max": 11.8
+    },
+    "get_coverage": {
+      "calls": 1,
+      "median": 7.06,
+      "max": 7.06
+    },
+    "get_opportunity": {
+      "calls": 8,
+      "median": 6.39,
+      "max": 8.9
+    },
+    "get_opportunity_evidence": {
+      "calls": 8,
+      "median": 5.57,
+      "max": 7.71
+    },
+    "get_opportunity_history": {
+      "calls": 1,
+      "median": 7.68,
+      "max": 7.68
+    },
+    "get_source_status": {
+      "calls": 6,
+      "median": 6.57,
+      "max": 8.61
+    },
+    "list_sources": {
+      "calls": 1,
+      "median": 5.35,
+      "max": 5.35
+    },
+    "prepare_application": {
+      "calls": 2,
+      "median": 8.86,
+      "max": 10.14
+    },
+    "prepare_application_demo": {
+      "calls": 2,
+      "median": 1480.79,
+      "max": 1481.55
+    },
+    "recommend_opportunities": {
+      "calls": 5,
+      "median": 13.9,
+      "max": 14.66
+    },
+    "review_demo_writing": {
+      "calls": 3,
+      "median": 86.61,
+      "max": 89.11
+    },
+    "search_opportunities": {
+      "calls": 12,
+      "median": 8.12,
+      "max": 14.43
+    }
+  },
+  "published_wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05"
+}

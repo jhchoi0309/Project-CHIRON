@@ -1,0 +1,35 @@
+name: 공모전 후보별 한국어 낭독 연습
+"on":
+  pull_request:
+    paths:
+      - "verification/bemyagent-20261208/narration/**"
+
+permissions:
+  contents: read
+
+jobs:
+  rehearsal:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/bemyagent-20261208/narration
+      - name: 우분투 한국어 음성 합성과 음성 처리 도구 준비
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends -y espeak-ng ffmpeg
+          dpkg-query -W espeak-ng espeak-ng-data ffmpeg
+      - name: 후보 세 개의 원고와 구간 검사
+        run: python3 -I verification/bemyagent-20261208/narration/render.py --check
+      - name: 한국어 낭독 연습본 생성 및 무음 검사
+        run: python3 -I verification/bemyagent-20261208/narration/render.py "$RUNNER_TEMP/chiron-voice-rehearsal"
+      - name: 낭독 연습용 WAV와 검사 기록 보관
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: chiron-voice-rehearsal-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/chiron-voice-rehearsal/
+          if-no-files-found: error
+          retention-days: 14

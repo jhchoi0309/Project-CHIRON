@@ -1,0 +1,172 @@
+{
+  "remote_commit": "7a41536b11807fcc624494bdf403e2bdd814ad30",
+  "remote_tree": "c786db92aa488f640d1d49aa5e99c58413ac55f3",
+  "base": "57425f89c680724bdf090418534be5626bdc0b44",
+  "pr": 42,
+  "linux": {
+    "id": 147486264079,
+    "name": "verify",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 48068929283,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "후보 커밋과 Core 트리 확인",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "리눅스 빌드와 네트워크 차단 실행",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "실제 컨테이너에서 TCP 도구 계약과 임시 자료 정리 확인",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "MCP 클라이언트와 관련 회귀 검사",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Post Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      },
+      {
+        "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 14
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      }
+    ]
+  },
+  "image_id": "sha256:73e148fc794dd47b98b5c20f0c006c958ae348e2ddc654888091bf148fc4bac6",
+  "inventory": {
+    "debian": {
+      "libncursesw6": {
+        "before": "6.5+20250216-2",
+        "candidate": "6.5+20250216-2",
+        "installed": "6.5+20250216-2"
+      },
+      "libsqlite3-0": {
+        "before": "3.46.1-7+deb13u2",
+        "candidate": "3.46.1-7+deb13u2",
+        "installed": "3.46.1-7+deb13u2"
+      },
+      "libssl3t64": {
+        "before": "3.5.9-1~deb13u1",
+        "candidate": "3.5.10-1~deb13u1",
+        "installed": "3.5.10-1~deb13u1"
+      },
+      "libtinfo6": {
+        "before": "6.5+20250216-2",
+        "candidate": "6.5+20250216-2",
+        "installed": "6.5+20250216-2"
+      },
+      "openssl": {
+        "before": "3.5.9-1~deb13u1",
+        "candidate": "3.5.10-1~deb13u1",
+        "installed": "3.5.10-1~deb13u1"
+      },
+      "zlib1g": {
+        "before": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "candidate": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+        "installed": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+      }
+    },
+    "distributions": {
+      "click": "8.5.0",
+      "h11": "0.16.0",
+      "uvicorn": "0.54.0"
+    },
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+    "python": "3.14.10",
+    "read_only_root": true,
+    "sqlite": "3.46.1",
+    "uid": 10001
+  },
+  "probes": [
+    {
+      "core_sha256": "97d17b160c0836bab10b7d08d908d9466b7c8909ccf70ee21bd6414ac0c3ab86",
+      "rejected": 3,
+      "tcp": false,
+      "valid": 10,
+      "version": "0.4.2-contest.1"
+    },
+    {
+      "core_sha256": "97d17b160c0836bab10b7d08d908d9466b7c8909ccf70ee21bd6414ac0c3ab86",
+      "rejected": 3,
+      "tcp": true,
+      "valid": 10,
+      "version": "0.4.2-contest.1"
+    }
+  ],
+  "first_readiness_probe": "시동 직후 연결 거부, 준비 상태 재확인 후 TCP 검증 성공",
+  "tests": 46,
+  "builder_review_requested": false,
+  "local_gate": {
+    "base": "403e6256f892f8ab906d6b533f1f0dcedd075729",
+    "head": "3ea2c65e555a2be3009eb5498227d744f39a81f3",
+    "tree": "c786db92aa488f640d1d49aa5e99c58413ac55f3",
+    "suite": {
+      "ok": true,
+      "ran": 929,
+      "passed": 926,
+      "skipped": [
+        {
+          "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+          "reason": "Linux extended attribute test"
+        },
+        {
+          "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+          "reason": "Windows DACL test"
+        },
+        {
+          "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+          "reason": "Windows DACL test"
+        }
+      ],
+      "unexpected_skips": [],
+      "failures": [],
+      "expected_failures": [],
+      "unexpected_successes": []
+    },
+    "documents": 270,
+    "local_links": 2815,
+    "scanned_new_blobs": 6,
+    "ruff": "ruff 0.16.10"
+  }
+}
