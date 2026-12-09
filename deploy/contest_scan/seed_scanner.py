@@ -39,6 +39,11 @@ def seed(data_dir: Path) -> None:
     target = data_dir / "public.sqlite3"
     if target.exists():
         raise FileExistsError(target)
+    write_projection(target)
+
+
+def write_projection(target: Path) -> None:
+    """Add the fixed projection to a new snapshot or the public Core database."""
     notices, comparisons = rows_for_snapshot()
     with closing(sqlite3.connect(target)) as db, db:
         db.execute("CREATE TABLE notices (id TEXT PRIMARY KEY, projection TEXT NOT NULL)")

@@ -27,8 +27,13 @@ def create_app(
     authorization=None,
     metrics=None,
     readiness=None,
+    public_profile=None,
 ):
-    """Create an ASGI app. Run its lifespan before using the MCP endpoint."""
+    """Create an ASGI app. Run its lifespan before using the MCP endpoint.
+
+    An optional public profile supplies (version, handlers) for the public route only.
+    The handlers share the same transport, readiness and read-only Core service.
+    """
     require_sdk()
     from anyio import to_thread
     from mcp.server.transport_security import TransportSecuritySettings
@@ -74,7 +79,13 @@ def create_app(
                     allowed_origins=list((*settings.origins, *settings.allowed_origins)),
                 ),
             )
-            server = create_mcp(service, collection=True, http_settings=opts, remote_auth=auth)
+            server = create_mcp(
+                service,
+                collection=True,
+                http_settings=opts,
+                remote_auth=auth,
+                public_profile=public_profile if auth is None else None,
+            )
             self.application = server.streamable_http_app()
             servers.append(server)
 
