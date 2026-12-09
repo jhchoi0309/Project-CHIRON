@@ -13,7 +13,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 COPY src/chiron ./src/chiron/
 COPY deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040-notices.json ./deploy/be-my-agent/
 COPY deploy/contest042/catalog042.py deploy/contest042/official-notices-20261209.json ./deploy/contest042/
-COPY deploy/contest_scan/seed_scanner.py deploy/contest_scan/seed_compat.py ./deploy/contest_scan/
+COPY deploy/contest_scan/provenance_compat.py deploy/contest_scan/seed_scanner.py \
+     deploy/contest_scan/seed_compat.py ./deploy/contest_scan/
 RUN python deploy/contest_scan/seed_compat.py \
     && chmod 0444 /opt/chiron/public-data/public.sqlite3 \
     && chmod 0555 /opt/chiron/public-data
@@ -47,7 +48,8 @@ COPY --from=dependencies /runtime/ /usr/local/
 COPY --from=public-data /opt/chiron/public-data/ /opt/chiron/public-data/
 COPY src/chiron ./src/chiron/
 COPY deploy/contest_scan/compat.py deploy/contest_scan/contracts_compat.py \
-     deploy/contest_scan/managed_compat.py deploy/contest_scan/snapshot.py \
+     deploy/contest_scan/managed_compat.py deploy/contest_scan/provenance_compat.py \
+     deploy/contest_scan/snapshot.py \
      deploy/contest_scan/verify_scanner.py deploy/contest_scan/verify_compat.py ./deploy/contest_scan/
 USER 10001:10001
 RUN python deploy/contest_scan/verify_compat.py

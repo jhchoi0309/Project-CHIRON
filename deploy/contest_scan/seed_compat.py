@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from catalog042 import catalog
+from provenance_compat import DATE_QUALIFICATIONS, DIRECT_DATE_METHOD
 from seed_scanner import write_projection
 
 from chiron.core import Evidence, EvidenceStatus, Health, Record, Scan, Source
@@ -21,14 +22,18 @@ DATES = {
 
 def core_record(row):
     url = row["official_url"]
-    dates = {
-        field: Evidence(
-            row[name], url, name, "official-contest-snapshot", EvidenceStatus.VERIFIED,
-            "date" if len(row[name]) == 10 else "datetime",
+    dates = {}
+    for name, field in DATES.items():
+        value = row[name]
+        if value is None:
+            continue
+        qualification = DATE_QUALIFICATIONS.get((row["notice_id"], name))
+        dates[field] = Evidence(
+            value, url, name,
+            qualification.method if qualification else DIRECT_DATE_METHOD,
+            EvidenceStatus.PARTIAL if qualification else EvidenceStatus.VERIFIED,
+            "date" if len(value) == 10 else "datetime",
         )
-        for name, field in DATES.items()
-        if row[name] is not None
-    }
     return Record(row["notice_id"], url, row["title"], (row["category"],), url, evidence=dates)
 
 

@@ -15,6 +15,12 @@ from contracts_compat import (
     Search,
 )
 from managed_compat import ManagedIngress
+from provenance_compat import (
+    DATE_QUALIFICATIONS,
+    DIRECT_DATE_METHOD,
+    OBSERVATION_SCOPE,
+    PUBLISHER_REVISIONS,
+)
 from pydantic import ValidationError
 from snapshot import NOTICE_IDS, PublicSnapshot
 
@@ -26,6 +32,7 @@ from chiron.opportunities import OpportunityStore
 VERSION = "0.4.2-compat.1"
 PUBLIC_DATA = Path("/opt/chiron/public-data")
 _PUBLIC_ERROR = {"code": "PUBLIC_RESULT_UNAVAILABLE"}
+_OBSERVATION = {"observation_scope": OBSERVATION_SCOPE}
 _FIELDS = {
     "published_at": "published_at",
     "starts_at": "starts_at",
@@ -59,19 +66,27 @@ class CoreCatalog:
                 limit=len(NOTICE_IDS), include_coverage=False,
             )
             items = _check_search(rows, result["items"])
-            return result | {"notice_count": len(items), "items": items}
+            return result | _OBSERVATION | {"notice_count": len(items), "items": items}
 
         def get_opportunity_evidence(notice_id: NoticeID) -> Evidence:
             """공고별 원문, 관측 시각, 일정, 확인이 필요한 지원 조건을 조회합니다."""
             output = self.snapshot().evidence(notice_id)
             item = output["notice"]
-            return output | {"notice": _check_core(chiron.public.get(_key(item)), item)}
+            field_evidence = output["field_evidence"].copy()
+            for field in _FIELDS:
+                qualification = DATE_QUALIFICATIONS.get((notice_id, field))
+                if qualification:
+                    field_evidence[field] = field_evidence[field] | {"status": qualification.status}
+            return output | _OBSERVATION | {
+                "notice": _check_core(chiron.public.get(_key(item)), item),
+                "field_evidence": field_evidence,
+            }
 
         def compare_opportunity_deadlines(notice_ids: NoticePair) -> Comparison:
             """서로 다른 두 공고의 신청 마감을 비교하고 별도 서류 마감도 확인합니다."""
             result = self.snapshot().compare(notice_ids)
             items = [_check_core(chiron.public.get(_key(item)), item) for item in result["items"]]
-            return result | {"items": items}
+            return result | _OBSERVATION | {"items": items}
 
         def get_coverage() -> Coverage:
             """저장된 공고 수, 분야별 건수와 출처별 관측 범위를 조회합니다."""
@@ -88,7 +103,7 @@ class CoreCatalog:
             }
             if stored["publisher_observations"] != result["notice_count"] or observed != expected:
                 raise ValueError("Unexpected public coverage")
-            return result | {"notice_count": stored["publisher_observations"]}
+            return result | _OBSERVATION | {"notice_count": stored["publisher_observations"]}
 
         return VERSION, (
             search_opportunities, get_opportunity_evidence, compare_opportunity_deadlines,
@@ -120,23 +135,36 @@ def _check_core(row, item):
     ):
         raise ValueError("Unexpected public observation")
     fields = row["evidence"]
+    notes = []
+    notice_id = item["notice_id"]
     for public_name, core_name in _FIELDS.items():
         if public_name not in item:
             continue
         value = item[public_name]
         field = fields.get(core_name, {})
+        qualification = DATE_QUALIFICATIONS.get((notice_id, public_name))
+        status = EvidenceStatus.PARTIAL if qualification else EvidenceStatus.VERIFIED
+        method = qualification.method if qualification else DIRECT_DATE_METHOD
         if field.get("value") != value or (
             value is not None and (
-                field.get("status") != EvidenceStatus.VERIFIED
+                field.get("status") != status
+                or field.get("method") != method
                 or field.get("url") != reference["official_url"]
                 or field.get("precision") != ("date" if len(value) == 10 else "datetime")
             )
         ):
             raise ValueError("Unexpected public field evidence")
-    return item | {
+        if qualification:
+            notes.extend(
+                {"field": public_name, "code": code, "supporting_url": link}
+                for code, link in qualification.notes
+            )
+    return item | _OBSERVATION | {
         "category": row["categories"][0],
         "application_deadline": fields["deadline_at"]["value"],
         "documents_and_consent_deadline": fields.get("documents_deadline_at", {}).get("value"),
+        "publisher_revision": PUBLISHER_REVISIONS.get(notice_id),
+        "evidence_notes": notes,
         "publisher_reference": reference | {
             "title": row["title"], "official_url": row["official_url"],
             "source_id": row["source_ids"][0],

@@ -12,6 +12,7 @@ src/chiron/skill_samples
 !deploy/contest_scan/compat.py
 !deploy/contest_scan/contracts_compat.py
 !deploy/contest_scan/managed_compat.py
+!deploy/contest_scan/provenance_compat.py
 !deploy/contest_scan/seed_compat.py
 !deploy/contest_scan/seed_scanner.py
 !deploy/contest_scan/snapshot.py
