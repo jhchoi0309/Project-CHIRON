@@ -10,21 +10,22 @@ FROM python-base AS public-data
 WORKDIR /build
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONPATH=/build/src:/build/deploy/be-my-agent:/build/deploy/contest042
-COPY src/chiron/__init__.py src/chiron/core.py ./src/chiron/
-COPY deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040-notices.json ./deploy/be-my-agent/
+COPY src/chiron ./src/chiron/
+COPY deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040-notices.json \
+     deploy/be-my-agent/contest_output.py deploy/be-my-agent/seed.py ./deploy/be-my-agent/
 COPY deploy/contest042/catalog042.py deploy/contest042/official-notices-20261209.json ./deploy/contest042/
-COPY deploy/contest_scan/seed_scanner.py ./deploy/contest_scan/
-RUN python deploy/contest_scan/seed_scanner.py \
+COPY deploy/contest_seven/catalog_seven.py ./deploy/contest_seven/
+RUN python deploy/contest_seven/catalog_seven.py \
     && chmod 0444 /opt/chiron/public-data/public.sqlite3 \
     && chmod 0555 /opt/chiron/public-data
 
 FROM python-base AS runtime
 WORKDIR /opt/chiron
-LABEL org.opencontainers.image.version="0.4.2-scanner.2" \
+LABEL org.opencontainers.image.version="0.4.2-seven.1" \
       io.project-chiron.core.revision="bf3f45be102b5a2f987f7fc1ac99d92578d5165c" \
       org.opencontainers.image.source="https://github.com/jhchoi0309/Project-CHIRON"
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/opt/chiron/src:/opt/chiron/deploy/contest_scan
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 CHIRON_FREEZE=1 \
+    PYTHONPATH=/opt/chiron/src:/opt/chiron/deploy/contest_seven:/opt/chiron/deploy/contest_scan:/opt/chiron/deploy/be-my-agent:/opt/chiron/deploy/contest042
 RUN set -eu; \
     export LC_ALL=C; \
     packages="zlib1g libsqlite3-0 libncursesw6 libtinfo6 libssl3t64 openssl"; \
@@ -45,12 +46,16 @@ RUN python -m pip uninstall --disable-pip-version-check --yes setuptools wheel p
         /usr/local/lib/pkgconfig/python* /usr/local/bin/python*-config
 COPY --from=dependencies /runtime/ /usr/local/
 COPY --from=public-data /opt/chiron/public-data/ /opt/chiron/public-data/
-COPY src/chiron/__init__.py src/chiron/core.py src/chiron/infrastructure.py src/chiron/credentials.py ./src/chiron/
-COPY src/chiron/integrations/__init__.py src/chiron/integrations/remote_guard.py src/chiron/integrations/remote_settings.py ./src/chiron/integrations/
-COPY deploy/contest_scan/scanner.py deploy/contest_scan/verify_scanner.py ./deploy/contest_scan/
+COPY src/chiron ./src/chiron/
+COPY deploy/be-my-agent/official_seed.py deploy/be-my-agent/v040-notices.json \
+     deploy/be-my-agent/contest_output.py deploy/be-my-agent/seed.py ./deploy/be-my-agent/
+COPY deploy/contest042/catalog042.py deploy/contest042/official-notices-20261209.json ./deploy/contest042/
+COPY deploy/contest_scan/managed_compat.py ./deploy/contest_scan/
+COPY deploy/contest_seven/catalog_seven.py deploy/contest_seven/seven.py \
+     deploy/contest_seven/verify_seven.py ./deploy/contest_seven/
 USER 10001:10001
-RUN python deploy/contest_scan/verify_scanner.py
+RUN python deploy/contest_seven/verify_seven.py
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
     CMD ["python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz', timeout=2).close()"]
-CMD ["python", "deploy/contest_scan/scanner.py"]
+CMD ["python", "deploy/contest_seven/seven.py"]
