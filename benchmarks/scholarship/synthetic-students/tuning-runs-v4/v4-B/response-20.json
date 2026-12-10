@@ -1,0 +1,107 @@
+{
+ "notice_id": "tune-yonsei-bkeng-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "연세대학교",
+    "quote": "대학 게시판: 연세대학교"
+   },
+   {
+    "kind": "education_level",
+    "value": "graduate",
+    "quote": "가. 지원자격: 2026-2학기 기준 석사 1-4학기, 박사 1-8학기 내/외국인 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "가. 지원자격: 2026-2학기 기준 석사 1-4학기, 박사 1-8학기 내/외국인 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "within_regular_terms",
+    "quote": "* 초과학기생의 경우, 내외국민 관계없이 신청이 불가함을 유의 부탁드립니다."
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 2026-2학기 기준 석사 1-4학기 또는 박사 1-8학기",
+    "quote": "가. 지원자격: 2026-2학기 기준 석사 1-4학기, 박사 1-8학기 내/외국인 재학생"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "not",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "employed",
+        "quote": "* 4대보험 직장가입자 제외 (4대보험 지역가입자 혹은 피부양자는 지원 가능)"
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 6학점 이하의 시간강의를 하는 경우",
+      "quote": "단, 6학점 이하의 시간강의를 하는 경우에는 지원 가능"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "not",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "other_scholarship",
+        "quote": "타 장학금 수혜자는 원칙적으로 제외하나 장학금이 등록금보다 적을 겨우 지원 가능합니다"
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 타 장학금이 등록금보다 적은 경우(석사조교장 개별 문의)",
+      "quote": "타 장학금 수혜자는 원칙적으로 제외하나 장학금이 등록금보다 적을 겨우 지원 가능합니다"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "gpa",
+        "value": "3.3",
+        "period": "previous_term",
+        "op": "gte",
+        "scale": "4.3",
+        "quote": "c. They must have a minimum GPA of 3.3/4.3 during the previous semester"
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 직전 학기까지 F 없음, C+ 이하 성적 2개 미만",
+        "quote": "직전 학기까지 한 과목이라도 F가 있을 경우, 혹은 C + 이하의 성적이 2개 이상일 경우 BK 지원 및 참여 자격을 영구적으로 상실"
+       },
+       {
+        "kind": "check",
+        "value": "full_time",
+        "quote": "a. Full-time MA students within semesters 1-4 or PhD students within semesters 1-8."
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] BK 참여 대학원생 또는 Non-BK 학과일반조교 지원(별도 추가 요건 없음)",
+      "quote": "지원 분야는 학과일반조교 (Non-BK 장학생), BK 장학생 및 BK 참여 대학원생 입니다."
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "BK 장학생 트랙에서 Korean은 타 장학금 수혜자 '지원 불가', 일반 안내는 등록금보다 적으면 가능이라 일반 안내 기준으로 공통에 둠. 영문의 '고용 불가·주 40시간'은 국문(시간강의 6학점 이하 허용)과 달라 넣지 않음. F/C+ 규칙의 2개 미만 해석은 원문 '2개 이상이면 상실' 기준."
+}

@@ -1,0 +1,173 @@
+{
+ "pairs": 600,
+ "accuracy": 445,
+ "confusion": {
+  "CONDITIONAL->CONDITIONAL": 73,
+  "CONDITIONAL->INELIGIBLE": 2,
+  "CONDITIONAL->NEEDS_VERIFICATION": 79,
+  "ELIGIBLE->ELIGIBLE": 3,
+  "ELIGIBLE->NEEDS_VERIFICATION": 6,
+  "INELIGIBLE->CONDITIONAL": 2,
+  "INELIGIBLE->INELIGIBLE": 364,
+  "INELIGIBLE->NEEDS_VERIFICATION": 45,
+  "NEEDS_VERIFICATION->CONDITIONAL": 21,
+  "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 5
+ },
+ "false_eligible": 0,
+ "false_ineligible": 2,
+ "false_conditional": 23,
+ "eligible_hit": [
+  3,
+  9
+ ],
+ "conditional_hit": [
+  73,
+  154
+ ],
+ "targets": {
+  "tel-itle-hopedream-2025": {
+   "target": [
+    "ELIGIBLE",
+    "NEEDS_VERIFICATION"
+   ],
+   "boundary": [
+    "NEEDS_VERIFICATION",
+    "NEEDS_VERIFICATION"
+   ]
+  },
+  "tel-inu-chinaacad-campuswork-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "CONDITIONAL"
+   ]
+  },
+  "tel-inha-loanwaiver-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "CONDITIONAL"
+   ]
+  },
+  "tel-inha-sibling-2026": {
+   "target": [
+    "CONDITIONAL",
+    "NEEDS_VERIFICATION"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "NEEDS_VERIFICATION"
+   ]
+  },
+  "tel-incheon-loaninterest-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "INELIGIBLE"
+   ]
+  },
+  "tel-bucheon-sf-2025": {
+   "target": [
+    "CONDITIONAL",
+    "NEEDS_VERIFICATION"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "NEEDS_VERIFICATION"
+   ]
+  },
+  "tel-sejong-talent-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": null
+  },
+  "tel-swu-campus1-2027": {
+   "target": [
+    "ELIGIBLE",
+    "ELIGIBLE"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "NEEDS_VERIFICATION"
+   ]
+  },
+  "tel-chuncheon-bomnae-2026": {
+   "target": [
+    "CONDITIONAL",
+    "NEEDS_VERIFICATION"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "NEEDS_VERIFICATION"
+   ]
+  },
+  "tel-seoul-loaninterest-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "INELIGIBLE"
+   ]
+  },
+  "tel-hongik-campus-2027": {
+   "target": [
+    "CONDITIONAL",
+    "NEEDS_VERIFICATION"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "INELIGIBLE"
+   ]
+  },
+  "tel-hongik-cyberta-2026": {
+   "target": [
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "boundary": [
+    "INELIGIBLE",
+    "INELIGIBLE"
+   ]
+  }
+ },
+ "freeze": "718529d5917541aede93b618958f7821bfc6d6872498d85016f4152598652674  catalog.py\nf06cc58a604e94c95a90bbcd2177ff112c2655a92448bb336e143aaa9839f930  judge.py\n7f54a589267666193825e0f711e5aa384c1d7cef75186bfde6767e37270101d0  predict.py\n9de3ae98ae204f0f96d86670799ef5cc99a34d10d3321f99fc5fa72c5536c18d  prompt-full-v4.md\n90374803b35927b9a052bbe0b2a905d80b45e3e74366b2b16d3c70a69cc76f26  /home/user/chiron-00b/src/chiron/full_document_review.py\n1562a40d1e9c38f3d828e4a144c3d7dd40e9e1fe147034947751ba346e2f69df  eval_gold.py\nb008bc177923e20b097e49d8120ca3d235373d7387fb6c1769698ddb1058843c  eval_students.py\n4d25d888a99e76b892b82ebb9390e6b1a26e4b227dbe182876ba1e38d2d66d19  gold_map.py\na38e9cc2c08c6f8baf7f8b68e6ffe5456016b77b5e9a1cef5b5b8d8b408ab126  students.py\n",
+ "response_sha256": {
+  "tel-itle-hopedream-2025.A": "6b360203c4b9d52aeea5b75137d5771f48fa79fea85bbcb96e384e02479ab361",
+  "tel-itle-hopedream-2025.B": "dd04a6897cca6cf2209c8b965803011ac519ee91b0e927f7bd3f17b9bc214531",
+  "tel-inu-chinaacad-campuswork-2026.A": "77b8c8c778a890fbfc0700a02ec1675da11c103df1b70c7ff19cf1f7c7c34170",
+  "tel-inu-chinaacad-campuswork-2026.B": "cf59f6b3918f733f1b4c18fa36ddd9d3c4e905557f9da99e774efa08a56c42bd",
+  "tel-inha-loanwaiver-2026.A": "fc5fc57045c1bbc7f7105447b40363ec1ff5faa21e485b24319ac77b34c09bf2",
+  "tel-inha-loanwaiver-2026.B": "f85526ecf62a298e2d2530275f7374b0003cba76ffc988a4bfb0fea5b73ab52d",
+  "tel-inha-sibling-2026.A": "01c1980c7ab49a8c899262402bdeeba24bee82ca10724e6bdfd72230ef062f0e",
+  "tel-inha-sibling-2026.B": "7b2e4fe597ababa1a88dbc90310f9f1126ea4ac8a6a63bf231fd03157cf4c5c8",
+  "tel-incheon-loaninterest-2026.A": "4c0ab796ce20d680102ed38b161a51ea45bb780d8d7bde1e37400b0d43a4a101",
+  "tel-incheon-loaninterest-2026.B": "3f7c2e8c53880c85839d15dc8bf2952bf84db1317ce2b88b6fb9b2e5d569ca42",
+  "tel-bucheon-sf-2025.A": "87366a34c05f737c8dfb8f3d8de1b10a0909e906faf4f15d1be9ec06968650da",
+  "tel-bucheon-sf-2025.B": "e7bb0ce91f64e6f7b0976aa4f75ef7626d2fc9f6916188349aa9cc9899d6835b",
+  "tel-sejong-talent-2026.A": "990bec685d2c62616cda726fab78b92b1a50c9537144f13aaad51013299e1cc0",
+  "tel-sejong-talent-2026.B": "cc1382a91e5e5b6ee8516acad4f17ca5513f4966a1ddbc60f5910e7fd60ca9fb",
+  "tel-swu-campus1-2027.A": "e7dbba657f71952c2c3ef720f2892716f96b8d1371bf271eb865a55220c0a4aa",
+  "tel-swu-campus1-2027.B": "f347c963edd4318980e1400dea042eeb871397df93e3734ab7db4a433376c058",
+  "tel-chuncheon-bomnae-2026.A": "4348ea3b66743eb8b563904fe63bfc8ccccdc56a87792f253c55d910ac2f6165",
+  "tel-chuncheon-bomnae-2026.B": "c1b97ebd9fe033e9810730d23f403c1fd589968f440d3b23d12776836c4132c4",
+  "tel-seoul-loaninterest-2026.A": "cbe345e2ccb800df99ca7907285471c6815f5ed10a5c674870e95c61c2710f6e",
+  "tel-seoul-loaninterest-2026.B": "cfe6284224af0f4e0d524397addd1aeed2307dca1c5f0f87617811aa0339e4c1",
+  "tel-hongik-campus-2027.A": "bceac21de860166d69ba3feb2f72097c5506bc235bf11fdeddc5368f0fd7455a",
+  "tel-hongik-campus-2027.B": "cdec58682925c7990239630c3ceaf20668e252ca3babfb1c1cd87affac9b3f56",
+  "tel-hongik-cyberta-2026.A": "8e4f6b8d6c5c75ac8a5e4b24d6f64ac781589fdb6d7b0afc32d00194d55826e4",
+  "tel-hongik-cyberta-2026.B": "08bb9b6d623ca62466b439a3279256af5f08ffbb17e8d265971410cb987005ff"
+ }
+}

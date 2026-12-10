@@ -1,0 +1,15 @@
+import json, os
+from load_ev5 import load
+from stage3 import questions
+S='/tmp/claude-0/-home-user/aa77a415-88f4-5447-9944-72ee2ba1170f/scratchpad/'
+d=f'{S}rev-v45-fin5/'; os.makedirs(d+'tasks',exist_ok=True); os.makedirs(d+'out',exist_ok=True)
+os.system(f'cp {S}rev-ev3/prompt.md {d}prompt.md')
+idx=json.load(open(f'{S}syn/ev5-fin5/index.json')); nq=0
+for c,_ in load():
+    num=idx[c['id']]['num']; posted=idx[c['id']]['posted']
+    rs=[json.load(open(f'{S}v45work-fin5-{x}/out/response-{num}.json')) for x in 'AB']
+    q=questions(rs,c['body'],c['title'],posted); nq+=len(q)
+    t=(f"NOTICE_ID: {c['id']}\nPOSTED_ON: {posted}\nTITLE: {c['title']}\nTREE_A:\n{json.dumps(rs[0].get('rule'),ensure_ascii=False)}\n"
+       f"TREE_B:\n{json.dumps(rs[1].get('rule'),ensure_ascii=False)}\nQUESTIONS:\n{json.dumps(q,ensure_ascii=False)}\nBODY:\n{c['body']}\n")
+    open(f'{d}tasks/review-{num}.txt','w').write(t)
+print('fin5 questions',nq)

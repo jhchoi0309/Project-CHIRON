@@ -1,0 +1,86 @@
+{
+ "fin5": {
+  "v45": {
+   "accuracy": 704,
+   "pairs": 736,
+   "false_eligible": 0,
+   "false_ineligible": 1,
+   "false_conditional": 1,
+   "eligible_hit": [
+    7,
+    14
+   ],
+   "conditional_hit": [
+    19,
+    26
+   ],
+   "confusion": {
+    "CONDITIONAL->CONDITIONAL": 19,
+    "CONDITIONAL->INELIGIBLE": 1,
+    "CONDITIONAL->NEEDS_VERIFICATION": 6,
+    "ELIGIBLE->CONDITIONAL": 5,
+    "ELIGIBLE->ELIGIBLE": 7,
+    "ELIGIBLE->NEEDS_VERIFICATION": 2,
+    "INELIGIBLE->INELIGIBLE": 678,
+    "INELIGIBLE->NEEDS_VERIFICATION": 17,
+    "NEEDS_VERIFICATION->CONDITIONAL": 1
+   }
+  },
+  "v44_rvote": {
+   "accuracy": 704,
+   "pairs": 736,
+   "false_eligible": 0,
+   "false_ineligible": 1,
+   "false_conditional": 1,
+   "eligible_hit": [
+    7,
+    14
+   ],
+   "conditional_hit": [
+    19,
+    26
+   ],
+   "confusion": {
+    "CONDITIONAL->CONDITIONAL": 19,
+    "CONDITIONAL->INELIGIBLE": 1,
+    "CONDITIONAL->NEEDS_VERIFICATION": 6,
+    "ELIGIBLE->CONDITIONAL": 5,
+    "ELIGIBLE->ELIGIBLE": 7,
+    "ELIGIBLE->NEEDS_VERIFICATION": 2,
+    "INELIGIBLE->INELIGIBLE": 678,
+    "INELIGIBLE->NEEDS_VERIFICATION": 17,
+    "NEEDS_VERIFICATION->CONDITIONAL": 1
+   }
+  },
+  "two_runs": {
+   "accuracy": 694,
+   "pairs": 736,
+   "false_eligible": 0,
+   "false_ineligible": 0,
+   "false_conditional": 1,
+   "eligible_hit": [
+    7,
+    14
+   ],
+   "conditional_hit": [
+    17,
+    26
+   ],
+   "confusion": {
+    "CONDITIONAL->CONDITIONAL": 17,
+    "CONDITIONAL->NEEDS_VERIFICATION": 9,
+    "ELIGIBLE->CONDITIONAL": 4,
+    "ELIGIBLE->ELIGIBLE": 7,
+    "ELIGIBLE->NEEDS_VERIFICATION": 3,
+    "INELIGIBLE->INELIGIBLE": 670,
+    "INELIGIBLE->NEEDS_VERIFICATION": 25,
+    "NEEDS_VERIFICATION->CONDITIONAL": 1
+   }
+  }
+ },
+ "tuning_sets": {
+  "dev": "280/306 FE0 FI0 eligible 4/10 conditional 17/20",
+  "val": "265/279 FE0 FI0 eligible 11/12 conditional 7/8 (val gold fix: jnu 3명 이상 재적)",
+  "tuning_v2": "880/1000 FE0 FI0"
+ }
+}

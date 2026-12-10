@@ -1,0 +1,62 @@
+{
+ "id": "example-1",
+ "background": "예시: 가나대 2학년, 차상위",
+ "institution": "가나대학교",
+ "institution_type": "university",
+ "education_level": "undergraduate",
+ "enrollment": "enrolled",
+ "year": 2,
+ "major": "경영학과",
+ "citizenship": "KR",
+ "age": 21,
+ "gpa": {
+  "previous_term": "3.5",
+  "cumulative": "3.4"
+ },
+ "gpa_scale": "4.5",
+ "credits": {
+  "previous_term": 15
+ },
+ "percentile": {
+  "previous_term": 80
+ },
+ "aid_bracket": 6,
+ "multichild": false,
+ "regular_semester_exceeded": false,
+ "registered_semesters": 3,
+ "residence": [
+  "경기도 수원시",
+  60
+ ],
+ "checks": {
+  "basic_livelihood": false,
+  "near_poor": true,
+  "disability": false,
+  "national_merit": false,
+  "multicultural": false,
+  "single_parent": false,
+  "north_korean": false,
+  "welfare_facility": false,
+  "national_scholarship": true,
+  "discipline": false,
+  "f_grade": false,
+  "other_scholarship": false,
+  "employed": false,
+  "full_time": true,
+  "freshman": false,
+  "sibling_same_school": false,
+  "graduating": false,
+  "leave_planned": false,
+  "remote_university": false,
+  "domestic_degree": true,
+  "school_recommended": false,
+  "within_regular_terms": true,
+  "adopted": false,
+  "guardian_residence": [
+   "수원시",
+   10
+  ],
+  "hometown_school": "수원시",
+  "volunteer_hours": 0
+ }
+}

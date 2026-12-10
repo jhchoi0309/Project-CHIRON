@@ -1,0 +1,98 @@
+{
+ "notice_id": "tune-snu-sungryun-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "서울대학교",
+    "quote": "대학 게시판: 서울대학교"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 이공 계열 학부 소속",
+    "quote": "추천대상 및 인원: 이공 계열 학부 재학생, 학부(과)별 최대 1명"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "추천대상 및 인원: 이공 계열 학부 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "추천대상 및 인원: 이공 계열 학부 재학생"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 2026학년도 2학기 정규학기 등록 예정",
+    "quote": "2026학년도 2학기 정규학기 등록 예정인 2~3학년 학부 재학생"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "year_in",
+      "value": [
+       2,
+       3
+      ],
+      "quote": "2026학년도 2학기 정규학기 등록 예정인 2~3학년 학부 재학생"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "year_in",
+        "value": [
+         4
+        ],
+        "quote": "(재추천의 경우 4학년 가능)"
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 재추천 대상자",
+        "quote": "(재추천의 경우 4학년 가능)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 매학기 12학점 이상 이수",
+    "quote": "매학기 12학점 이상 이수하였으며"
+   },
+   {
+    "kind": "gpa",
+    "value": "3.3",
+    "period": "cumulative",
+    "op": "gte",
+    "scale": "4.3",
+    "quote": "전체학기 평점평균 3.3/4.3 이상인 자"
+   },
+   {
+    "kind": "aid_bracket",
+    "value": 6,
+    "op": "lte",
+    "quote": "학자금 지원구간 6구간 이내"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 재추천은 1회에 한하며, 성련장학금 수혜 학기 성적이 직전 학기보다 하락한 경우 불가(3.8/4.3 이상은 예외)",
+    "quote": "※ 재추천은 1회에 한해 가능하나, 성련장학금을 수혜한 학기의 성적이 직전 학기보다 하락한 경우 추천 불가(3.8/4.3 이상은 예외)"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "leave_planned",
+      "quote": "1년 이내에 휴학·교환학생 예정자 지원 불가"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "'1년 이내' 휴학·교환 예정을 leave_planned로 적었으나 기간 범위가 표준 항목보다 넓을 수 있음. 재추천 성적 하락 조건은 재추천자에게만 해당해 unparsed."
+}

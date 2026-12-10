@@ -1,0 +1,96 @@
+{
+ "notice_id": "tune-dongjin-chem-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "citizenship",
+    "value": "KR",
+    "quote": "대한민국 국적의 국내 대학원 화학 관련 전공 재학생"
+   },
+   {
+    "kind": "education_level",
+    "value": "graduate",
+    "quote": "대한민국 국적의 국내 대학원 화학 관련 전공 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "대한민국 국적의 국내 대학원 화학 관련 전공 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "domestic_degree",
+    "quote": "대한민국 국적의 국내 대학원 화학 관련 전공 재학생"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 화학·화학공학·신소재공학·고분자공학·반도체공학 등 화학 소재 관련학과 전공",
+    "quote": "화학, 화학공학, 화학생명(생물)공학, 신소재공학, 고분자공학, 재료화학공학, 반도체공학, 유기나노공학 등 화학 소재 관련학과"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "gpa",
+      "value": "3.2",
+      "period": "unspecified",
+      "op": "gte",
+      "scale": "4.5",
+      "quote": "성적 요건: 평점 평균 3.2/4.5 (3.0/4.3) 이상"
+     },
+     {
+      "kind": "gpa",
+      "value": "3.0",
+      "period": "unspecified",
+      "op": "gte",
+      "scale": "4.3",
+      "quote": "성적 요건: 평점 평균 3.2/4.5 (3.0/4.3) 이상"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 석사·석박사통합과정: 현재 과정에서 1개 학기 이상 성적 보유",
+      "quote": "석사·석박사통합과정: 현재 재학 중인 과정에서 1개 학기 이상 성적 보유자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 박사과정: 직전 과정(석사) 성적도 평점 평균 3.2/4.5 (3.0/4.3) 이상",
+      "quote": "박사과정: 현재 과정 및 직전 과정(석사) 성적이 각각 평점 평균 3.2/4.5 (3.0/4.3) 이상인 자"
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 타 재단·기업·지방자치단체 생활비성 장학금과 중복 수혜하지 않음(국가장학금·교내 장학금 예외)",
+    "quote": "타 재단·기업·지방자치단체 장학금(생활비성)과 중복 수혜 불가"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "aid_bracket",
+      "value": 9,
+      "op": "lte",
+      "quote": "한국장학재단 학자금 지원구간(소득분위 9구간이내) 통지서 1부"
+     },
+     {
+      "kind": "check",
+      "value": "basic_livelihood",
+      "quote": "기초생활수급자·차상위계층에 해당하는 경우"
+     },
+     {
+      "kind": "check",
+      "value": "near_poor",
+      "quote": "기초생활수급자·차상위계층에 해당하는 경우"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "학자금 지원구간(9구간 이내) 요건은 제출서류 '해당자' 항목과 유의사항 3에서만 나와 자격 여부가 애매함. 재단 직접 신청이라 소속 대학 조건 제외."
+}

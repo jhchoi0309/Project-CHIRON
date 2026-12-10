@@ -151,7 +151,7 @@ IGNORE_CLASS = {
 ATTACH_FILE = re.compile(
     r"\.(?:pdf|hwpx?|docx|xlsx|txt|jpe?g|png|gif|webp|tiff?)(?:$|[\s?#)\]])", re.I
 )
-TRIM = r"[\s※■◆◇□○●◎▷▶★♣☞\-*•ㆍ:：|]"
+TRIM = r"[\s※■◆◇□○●◎▷▶★♣☞\-*•ㆍ:：|#❏◦∙]"
 LABEL_PREFIX = re.compile(r"^(?:(?:\d{1,2}|[가-하])\s*[.)]\s*|[①-⑳]\s*)")
 DATE_TOKEN = re.compile(
     r"(?<![\d./])(?:(?P<year>(?:19|20)\d{2})\s*(?:년|[./-])\s*)?"

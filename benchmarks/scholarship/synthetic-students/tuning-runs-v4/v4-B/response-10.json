@@ -1,0 +1,189 @@
+{
+ "notice_id": "tune-inje-lowincome-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 공고일 및 신청일 기준 인제군 관내에 주소를 두고 본인 또는 부양의무자 중 한 명 이상 실제 거주",
+    "quote": "공고일 및 신청일 기준 현재 관내에 주소를 두고 본인 또는 부양의무자 중 한 명 이상이 실제 거주하며"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "basic_livelihood",
+      "quote": "「국민기초생활 보장법」 제2조제2호의 수급자 및 제2조제10호의 차상위계층"
+     },
+     {
+      "kind": "check",
+      "value": "near_poor",
+      "quote": "「국민기초생활 보장법」 제2조제2호의 수급자 및 제2조제10호의 차상위계층"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 주 소득원의 실업으로 긴급 지원을 받는 가구",
+      "quote": "주 소득원의 실업으로 생활이 어려워 긴급 지원을 받는 가구"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 한국장학재단 장학금 지원 대상 학교 재학 대학생",
+        "quote": "지원대학 : 한국장학재단의 장학금 지원 대상 학교"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "check",
+            "value": "freshman",
+            "quote": "신입생 : 국어, 수학, 외국어 3개 영역의 수능 개별 표준점수가"
+           },
+           {
+            "kind": "unparsed",
+            "value": "[미지원] 수능 국어·수학·외국어 개별 표준점수 모두 전국 평균 이상 또는 최종학년 국어·수학·영어 평균 등급 6등급 이내",
+            "quote": "국어, 수학, 외국어 3개 영역의 수능 개별 표준점수가 모두 전국 평균 이상이거나 최종학년 국어, 수학, 영어 3개 영역의 평균 등급이 6등급 이내인 자"
+           }
+          ]
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "enrollment",
+            "value": "enrolled",
+            "quote": "재학생 : 직전 두 학기의 성적이 평균 2.0 이상인 자(4.5점 환산)"
+           },
+           {
+            "kind": "unparsed",
+            "value": "[미지원] 직전 두 학기 성적 평균 2.0 이상(4.5점 환산)",
+            "quote": "재학생 : 직전 두 학기의 성적이 평균 2.0 이상인 자(4.5점 환산)"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 전국규모 예·체능계 경연대회 3위 이내 입상자(입상 기간 제한 있음)",
+      "quote": "전국규모의 예․체능계 경연대회에서 3위 이내 입상자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 군민 제안 채택 창안자로 선정된 사람",
+      "quote": "군민 제안 채택 창안자로 선정된 사람"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 현저히 타의 모범이 될 만한 선행으로 상장을 수여 받은 자",
+      "quote": "현저히 타의 모범이 될 만한 선행으로 상장을 수여 받은 자"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "education_level",
+      "value": "graduate",
+      "quote": "대학원생, 원격대학(사이버대학, 방송통신대학), 외국대학, 직장인"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "remote_university",
+      "quote": "대학원생, 원격대학(사이버대학, 방송통신대학), 외국대학, 직장인"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 외국대학 재학생",
+      "quote": "대학원생, 원격대학(사이버대학, 방송통신대학), 외국대학, 직장인"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "employed",
+      "quote": "대학원생, 원격대학(사이버대학, 방송통신대학), 외국대학, 직장인"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 평생교육법상 학점은행제 교육원 또는 전문학교 소속",
+      "quote": "평생교육법에 따른 학점은행제 교육원이나 전문학교"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 생활비를 지원받는 특수대학(경찰대, 사관학교 등) 재학생",
+      "quote": "생활비를 지원받는 특수대학(경찰대, 육·해·공군사관학교"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "graduating",
+      "quote": "대학 졸업예정자, 휴학 예정자(복학 시 신청 가능)"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "leave_planned",
+      "quote": "대학 졸업예정자, 휴학 예정자(복학 시 신청 가능)"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 신청학기 성적으로 상반기 장학금을 받은 이력이 있음",
+      "quote": "신청학기 성적으로 상반기 장학금을 받은 이력이 있는 자"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "관내 주소·실제 거주 주체(본인/가구)가 애매해 unparsed. 특별장학금은 중·고생도 대상이나 선발 제외 조항은 공통 적용으로 둠."
+}

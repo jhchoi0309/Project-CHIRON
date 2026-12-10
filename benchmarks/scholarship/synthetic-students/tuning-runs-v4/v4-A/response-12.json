@@ -1,0 +1,118 @@
+{
+ "notice_id": "tune-korea-kubs-ta-2026-1",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "고려대학교",
+    "quote": "대학 게시판: 고려대학교"
+   },
+   {
+    "kind": "major",
+    "value": "경영학과",
+    "quote": "경영학과 Full-Time 박사과정/석박통합과정/석사과정 재학생"
+   },
+   {
+    "kind": "education_level",
+    "value": "graduate",
+    "quote": "경영학과 Full-Time 박사과정/석박통합과정/석사과정 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "경영학과 Full-Time 박사과정/석박통합과정/석사과정 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "full_time",
+    "quote": "경영학과 Full-Time 박사과정/석박통합과정/석사과정 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "within_regular_terms",
+    "quote": "초과학기생 및 수료생 신청 불가"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 수료생",
+      "quote": "초과학기생 및 수료생 신청 불가"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "gpa",
+      "value": "3.5",
+      "period": "any",
+      "op": "gte",
+      "quote": "직전학기 GPA 혹은 전체 GPA가 3.5이상인 학생"
+     },
+     {
+      "kind": "check",
+      "value": "freshman",
+      "quote": "신입생의 경우 해당되지 않음 (신청서에 0으로 기재)"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "credits",
+          "value": 8,
+          "period": "previous_term",
+          "op": "gte",
+          "quote": "직전학기 및 해당학기에 최소 8학점(3과목)이상 취득한 학생"
+         },
+         {
+          "kind": "check",
+          "value": "freshman",
+          "quote": "신입생의 경우 해당학기 수강학점만 충족하면 됨"
+         }
+        ]
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 해당학기 최소 8학점(3과목) 이상 수강",
+        "quote": "직전학기 및 해당학기에 최소 8학점(3과목)이상 취득한 학생"
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 수료요구학점이 8학점 이하로 남아 수료요구학점 전체를 수강함을 증명",
+      "quote": "수료요구학점이 8학점 이하로 남아서 수료요구학점 전체를 수강하는 것을 증명한 경우"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 전공 교과과정 개설상 필요로 8학점 이하 신청 사유서 제출 및 전공주임교수 사전 허락",
+      "quote": "학생이 8학점 이하를 신청하는 사유서를 제출하고 전공주임교수가 사전 허락한 경우"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "employed",
+      "quote": "4대사회보험 가입내역 확인서의 고용보험이 미가입 상태인 학생"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "학점 요건의 예외1·2를 any로 묶음. '해당학기' 수강학점은 숫자 종류가 없어 unparsed."
+}

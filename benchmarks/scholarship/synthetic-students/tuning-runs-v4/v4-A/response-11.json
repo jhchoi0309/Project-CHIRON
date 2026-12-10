@@ -1,0 +1,38 @@
+{
+ "notice_id": "tune-konkuk-daelimsuam-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "건국대학교",
+    "quote": "대학 게시판: 건국대학교"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "아래 요건을 모두 충족하는 재학생"
+   },
+   {
+    "kind": "gpa",
+    "value": "3.0",
+    "period": "previous_term",
+    "op": "gte",
+    "quote": "직전 학기 평점 3.0 이상인 자"
+   },
+   {
+    "kind": "credits",
+    "value": 12,
+    "period": "previous_term",
+    "op": "gte",
+    "quote": "직전 학기 12학점 이상 이수한 자"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 부모 연소득 합계 7,000만 원 이하이며 부모 연간 순수 재산세 합계 60만 원 이하",
+    "quote": "부모 연소득 합계가 7,000만 원 이하이며, 부모의 연간 순수 재산세 합계가 60만 원 이하인 자"
+   }
+  ]
+ },
+ "notes": "학과 내부 선발·총장 날인 후 재단 추천이라 소속 대학 조건 포함. 제출처가 건축대학 행정실이고 '학과 내부 선발'이라 건축대학 소속 한정일 가능성이 있으나 자격으로 명시되지 않아 넣지 않음."
+}

@@ -1,0 +1,214 @@
+{
+ "notice_id": "tune-uljin-univ-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "guardian_residence",
+        "region": "울진군",
+        "years": 2,
+        "quote": "주민등록을 계속하여 2년 이상 울진군에 두고 실거주중인 자로서"
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 만 34세 초과 대학생 또는 직장인 대학생이 아님(해당하면 학생 본인 거주 필요)",
+        "quote": "※ 만 34세 초과 대학생과 직장인 대학생의 경우 학생본인이 주민등록을"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "residency_months",
+        "value": 24,
+        "op": "gte",
+        "region": "울진군",
+        "quote": "울진군에 2년 이상 두고 실거주중인 자만 신청 가능"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 만 34세 초과 대학생 또는 직장인 대학생",
+          "quote": "※ 만 34세 초과 대학생과 직장인 대학생의 경우 학생본인이 주민등록을"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 단독세대, 조손가정, 소년소녀가장 등(거주사실확인 및 증빙서류 제출)",
+          "quote": "단독세대, 조손가정, 소년소녀가장 등은 거주"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "전문 학사의 자격을 취득할 수 있는 학교 재학생 및 외국대학 재학생의"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 학사 또는 전문학사 학위를 취득할 수 있는 학교(국내소재 외국대학은 국내법상 허가 대학) 재학생",
+    "quote": "※ 국내소재 외국대학 재학생의 경우 국내법에 의해 허가된 대학교에"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "education_level",
+      "value": "graduate",
+      "quote": "○ 대학원 및 정규대학 교육과정을 초과하여 재학중인 자"
+     }
+    ]
+   },
+   {
+    "kind": "check",
+    "value": "within_regular_terms",
+    "quote": "○ 대학원 및 정규대학 교육과정을 초과하여 재학중인 자"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "remote_university",
+      "quote": "○ 사이버대학, 방송통신대학, 인터넷학점은행제 대학"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 동일학년에 휴학 전 울진군 대학생장학금을 지급받은 복학생",
+      "quote": "○ 동일학년에 휴학 전 울진군 대학생장학금을 지급받은 복학생(이중수혜)"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 2026년 울진사랑특별장학금 수여자",
+      "quote": "○ 2026년 울진사랑특별장학금 수여자"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "credits",
+      "value": 12,
+      "period": "previous_term",
+      "op": "gte",
+      "quote": "○ ‘26년도 1학기 또는 해당학기 이수학점이 12학점 미만인 자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 정규교육과정 4년 이상 대학 최종학년 재학 중 6학점 이상 이수",
+      "quote": "(단, 정규교육과정이 4년이상인 대학 최종학년에 재학중인 자로 6학점 미만인 자)"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 25년도 재학기간 중 예·체능 도 단위 이상 대회 3위 이상 입상(도민체전·생활체육대회 제외)",
+        "quote": "○ ‘25년도 대학생으로 재학기간 중 예·체능(음·미·체 등)도 단위이상 대회에서 3위 이상 입상"
+       },
+       {
+        "kind": "gpa",
+        "value": "2.0",
+        "period": "previous_term",
+        "op": "gte",
+        "scale": "4.5",
+        "quote": "○ ‘26년도 1학기 성적 평점 2.0(4.5만점) 이상"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "check",
+          "value": "basic_livelihood",
+          "quote": "○ 기초생활수급자, 의료급여수급자(차상위 등)"
+         },
+         {
+          "kind": "check",
+          "value": "near_poor",
+          "quote": "○ 기초생활수급자, 의료급여수급자(차상위 등)"
+         }
+        ]
+       },
+       {
+        "kind": "gpa",
+        "value": "1.0",
+        "period": "previous_term",
+        "op": "gte",
+        "scale": "4.5",
+        "quote": "○ ‘26년도 1학기 성적 평점 1.0(4.5만점) 이상"
+       }
+      ]
+     },
+     {
+      "kind": "gpa",
+      "value": "2.0",
+      "period": "previous_term",
+      "op": "gte",
+      "scale": "4.5",
+      "quote": "○ ‘26년도 1학기 성적 평점 2.0(4.5만점) 이상"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "entry_type",
+        "value": "transfer",
+        "quote": "| 5 | 우수대학 편입생 |"
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 26년도 3개 대학(서울대, 연세대, 고려대) 또는 의과계열(의예, 치의예, 한의예) 편입생",
+        "quote": "○ ‘26년도 3개 대학 편입생(서울대, 연세대, 고려대) 및 의과계열(의예, 치의예, 한의예)"
+       },
+       {
+        "operator": "not",
+        "conditions": [
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 울진사랑특별장학금 기수혜",
+          "quote": "※ 우수대학 편입생 중 울진사랑특별장학금을 받았던 경우 지급제외"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "‘26년도 1학기 평점은 공고 시점(2026-7) 기준 직전학기로 보고 term은 인용에 2026이 없어 생략. 학업우수(일반·직장인)는 평점 2.0만 요구해 단독 분기로 둠. 34세 초과·직장인 본인거주 요건은 거주 분기로 근사."
+}
