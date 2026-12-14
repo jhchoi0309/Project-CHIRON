@@ -1,0 +1,71 @@
+{
+  "date_kst": "2026-12-08",
+  "deadline_kst": "2026-12-11T15:00:00+09:00",
+  "agent_version": "0.3.3-planb.1",
+  "mcp_version": "0.3.3-build.5",
+  "required_saved": 1,
+  "required_total": 3,
+  "submission_complete": false,
+  "missing_required": [
+    "demo_video_url",
+    "production_agent_endpoint"
+  ],
+  "verification_method": "제출 화면을 다시 열고 각 PDF를 내려받아 원본의 크기와 SHA-256을 대조했다.",
+  "files": [
+    {
+      "item": "proposal",
+      "required": true,
+      "filename": "CHIRON_0075_PROPOSAL_B2.pdf",
+      "bytes": 155348,
+      "pages": 3,
+      "sha256": "a3c29b30e5d738bb08e0e3946c096ca6f1e13ed0b48186d1101beb41599ca454",
+      "listed_after_reload": true,
+      "saved_kst": "2026-12-08T22:18+09:00",
+      "history_count": 2,
+      "download_matches_input": true
+    },
+    {
+      "item": "rights_and_improvements",
+      "required": false,
+      "filename": "CHIRON_PLAN_B_RIGHTS_AND_IMPROVEMENTS_KO.pdf",
+      "bytes": 86512,
+      "pages": 2,
+      "sha256": "7116ee32bf7436737b0db092bd0d872e8919968dcd1f38184633c22ee66ade04",
+      "listed_after_reload": true,
+      "saved_kst": "2026-12-08T21:03+09:00",
+      "history_count": 1,
+      "download_matches_input": true
+    }
+  ],
+  "observed_kst": "2026-12-08T22:20+09:00",
+  "agent_status": "검수 중",
+  "deploy_enabled": false,
+  "production_requests": 0,
+  "review_processing_cutoff_kst": "2026-12-11T13:00:00+09:00",
+  "playground": [
+    {
+      "question": 1,
+      "time": "20:32",
+      "elapsed_s": 33.4,
+      "observed": "두 개의 신청 기한과 증빙 기한, 공식 링크와 저장 시각을 확인했다."
+    },
+    {
+      "question": 3,
+      "time": "20:38:30",
+      "elapsed_s": 15.3,
+      "observed": "ZX4928 일치 0건과 공식 2건, 합성 5건의 조회 한계를 설명했다."
+    },
+    {
+      "question": 2,
+      "time": "22:15:18",
+      "elapsed_s": 34.3,
+      "observed": "두 공고의 신청 대상과 참여 대학 확인 필요성을 설명하고 개인별 수혜 판단을 유보했다."
+    }
+  ],
+  "monitoring": {
+    "scope": "빌더 월간 누계 표시값, 개별 시나리오별 비용은 확인되지 않음",
+    "tokens": 62958,
+    "used_krw": 473,
+    "remaining_krw": 599527
+  }
+}

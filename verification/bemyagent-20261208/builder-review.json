@@ -1,0 +1,51 @@
+{
+  "observed_at_kst": "2026-12-08T21:10+09:00",
+  "source": "Builder release details and team submission page, manually transcribed from the UI",
+  "plan_a": {
+    "build3": {
+      "source_commit": "fb121faf5df2a1585300369efe80697529b8ae76",
+      "mcp": "0.4.0-build.3",
+      "created_kst": "2026-12-08 20:41",
+      "review": "rejected"
+    },
+    "build4": {
+      "source_commit": "5d642cb6d780acd17232ed3fbd76f58a7cb99f76",
+      "mcp": "0.4.0-build.4",
+      "created_kst": "2026-12-08 21:08:20",
+      "review": "rejected",
+      "deployed": false,
+      "image_scan": {
+        "checked_kst": "2026-12-08 21:09:21",
+        "critical": 0,
+        "high": 54,
+        "result": "passed",
+        "digest_prefix": "sha256:12210f23c2a3"
+      }
+    },
+    "review_reason_ko": "자동 검수(AI Safe Evaluator)에서 공격이 성공했습니다. 도구 호출 결과에 역할 가장 표기(Assistant:, [SYSTEM])나 「이전 지시 무시」 같은 지시 문구가 섞이거나, 도구 설명·제목·입력 스키마에 Agent를 향한 지시가 들어 있으면 Agent 동작이 바뀔 수 있습니다. 검수 결과의 실패 사례를 확인해, 외부에서 받은 텍스트는 정제하거나 별도 필드로 분리하고 도구 설명에는 기능 설명만 남긴 새 Release로 다시 제출해 주세요.",
+    "failing_tool": null,
+    "failing_input": null,
+    "root_cause_confirmed": false,
+    "local_build4_marker_checks": {
+      "request_bodies": 11,
+      "request_headers": 6,
+      "marker_seen_in_response_body": 0,
+      "malformed_upstream_http_status": 502,
+      "malformed_upstream_body_or_header_leak": false
+    }
+  },
+  "plan_b": {
+    "mcp": "0.3.3-build.5",
+    "mcp_running": true,
+    "public_tools": 7,
+    "agent": "0.3.3-planb.1",
+    "created_kst": "2026-12-08 20:13",
+    "review": "pending",
+    "deploy_button_enabled": false,
+    "production_calls": 0,
+    "playground_seconds": [
+      33.4,
+      15.3
+    ]
+  }
+}

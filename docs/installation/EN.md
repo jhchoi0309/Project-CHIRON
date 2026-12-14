@@ -1,18 +1,12 @@
-# PROJECT CHIRON Public Alpha installation
+# PROJECT CHIRON v0.4.2 Public Alpha installation
 
-[v0.4.2.dev0 개발판](../RELEASE-0.4.2.dev0.md)은 자격 기록의 판정 시각과 공고 본문 검토 경로를 시험하는 버전입니다. 기본 설치 대상은 공개판 v0.4.0입니다.
+Use `project-chiron-v0.4.2.zip` from the [v0.4.2 release](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2) for a new installation or an update. If the file is unavailable, keep your existing installation. Check the ZIP digest and source commit before installation. The public ZIP starts with one synthetic scholarship. The internal QA kit contains the historical validation cohort.
 
-[v0.4.1rc2 검증용 후보와 설치 조건](../RELEASE-0.4.1rc2.md)
+With your permission, a local client can use your training history and prior scholarships to check eligibility. CHIRON checks when a record was observed and when it took effect. Incomplete evidence may leave a requirement unresolved. For PDF and DOCX output, install the optional document dependencies in a dedicated environment. You review and submit your own application. [Release scope and installation options](../RELEASE-0.4.2.md), [local portfolio walkthrough (Korean)](../OWNER-APPLICATION-PILOT.md)
 
-The v0.4.0 Public Alpha prepares four application documents as PDF and DOCX for local review. Install the optional document dependencies in a dedicated environment and connect a local AI client with the owner’s approval. Live recruitment-site form filling, applicant time savings and independent eligible-case recall remain unverified. [Installation and supported scope](../RELEASE-0.4.0.md), [local portfolio walkthrough (Korean)](../OWNER-APPLICATION-PILOT.md)
-
-Use the v0.4.0 Public Alpha installation ZIP for a new installation or an update. GitHub lists the alpha as a pre-release. [Changes and verification limits](../RELEASE-0.4.0.md)
-
-For an ordinary install or update, use the published release and its verified archive. Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
+Keep an existing newer candidate in place unless the owner requests a version change. For a frozen device test, start with the [device instructions](../DEVICE-VERIFICATION.md). [Update and data preservation](../UPDATE-AND-UNINSTALL.md)
 
 ## Install or update through your AI client
-
-For a v0.4.0 install, check that its GitHub release is published and contains `project-chiron-v0.4.0.zip`. Use the tagged verifier to compare the archive digest and source commit. If the release is unavailable, keep the existing installation or explicitly choose the previous v0.3.3 Public Alpha. The public ZIP starts with one synthetic scholarship. The similarly named internal QA ZIP contains the historical validation cohort.
 
 Send this to the AI agent you already use on your computer:
 
@@ -24,10 +18,10 @@ Install the CHIRON skill and MCP from this repository. Configure it for my curre
 For an update, send the same repository URL and this request.
 
 ```text
-Update CHIRON to v0.4.0 Public Alpha. Preserve my personal data and existing client settings, then verify my installed connection.
+Update CHIRON to v0.4.2 Public Alpha. Preserve my personal data and existing client settings, then verify my installed connection.
 ```
 
-The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. The current main branch selects v0.4.0 with `python scripts/fetch_release.py --output-dir ./chiron-download`. From a checkout of the release tag, run `python scripts/fetch_release.py --tag v0.4.0 --output-dir ./chiron-download` to verify the public installation ZIP. Pass the downloaded ZIP as `--source` and its verified digest as `--sha256` to `scripts/install.py update`, using your existing prefix, data directory and client scope. For offline use, verify the supplied ZIP against a separately trusted SHA-256 and extract it. The full QA kit retains the historical benchmark data. Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [published files and release notes](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)
+The agent needs permission to read files and run local commands. It checks the release, picks the current client and previews the change. The current main branch selects v0.4.2 with `python scripts/fetch_release.py --output-dir ./chiron-download`. From a checkout of the release tag, run `python scripts/fetch_release.py --tag v0.4.2 --output-dir ./chiron-download` to verify the public installation ZIP. Pass the downloaded ZIP as `--source` and its verified digest as `--sha256` to `scripts/install.py update`, using your existing prefix, data directory and client scope. For offline use, compare the ZIP to the digest in a separately trusted `project-chiron-v0.4.2.zip.sha256` before extracting it. The full QA kit retains the historical benchmark data. Use existing Git or GitHub CLI credentials for private mirrors. [Agent procedure](../AGENT-INSTALL.md), [published files and release notes](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2)
 
 ## Local installation
 

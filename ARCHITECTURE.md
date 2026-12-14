@@ -1,5 +1,9 @@
 # PROJECT CHIRON 아키텍처
 
+## 공개 HTTP 도구와 로컬 설치의 경계
+
+`create_app`에서 공모전용 `public_profile`을 지정하면 공개 HTTP 경로에서만 해당 도구와 결과 스키마를 등록한다. 개인 HTTP 경로에는 프로필을 전달하지 않는다. 기본 stdio와 HTTP에는 기존 도구를 제공한다. [공모전 후보별 범위](docs/BRANCH-INVENTORY.md)
+
 ## 12월 6일 개발판의 자격 근거 처리
 
 M04와 M05는 수집한 문서 전체를 로컬에서 읽고 제목, 본문 행, 상위 항목과 표 위치를 연결한다. 연구 실행기가 `chiron.document-review/1`을 요청할 때만 검토용 후보를 만든다. M07은 공고 식별자, 원문과 판본, 인용 위치, 개별 조건의 뜻을 다시 대조한다. 검토 결과는 항상 부분 상태이며 필수 조건식으로 저장되지 않는다. M08은 기존 판정 경로에서 M09의 자격 기록을 판정 시점에 맞춰 사용한다. M17은 검토할 수 있는 공고와 실제로 판정한 결과를 구분해 센다. [문서 구조](docs/modules/document-structure.md), [검증 계약](docs/modules/evidence-algorithm.md), [판정 시점](docs/modules/eligibility-algorithm.md)

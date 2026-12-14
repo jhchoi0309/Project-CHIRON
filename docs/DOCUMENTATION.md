@@ -2,7 +2,7 @@
 
 ## 현재 후보와 역사 기록
 
-일반 설치와 업데이트는 [v0.4.0 공개 알파 안내](RELEASE-0.4.0.md)를 따릅니다. 실제 게시한 버전은 [GitHub 릴리스 목록](https://github.com/jhchoi0309/Project-CHIRON/releases)에서 확인하세요. v0.3.3의 동작과 한계는 [개발 아키텍처](../ARCHITECTURE.md)와 [엔진별 비교](../verification/033/README.md)에서 확인합니다. v0.3.2의 동작은 [0.3.2 통합 검증](../verification/032-next/README.md), 직전 기준은 [0.3.2rc1 검증 기록](../verification/prebuilder-oss/README.md)에서 확인합니다. rc2부터 rc6까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
+일반 설치와 업데이트는 [v0.4.2 공개 알파 안내](RELEASE-0.4.2.md)를 따릅니다. 실제 게시한 버전은 [GitHub 릴리스 목록](https://github.com/jhchoi0309/Project-CHIRON/releases)에서 확인하세요. v0.3.3의 동작과 한계는 [개발 아키텍처](../ARCHITECTURE.md)와 [엔진별 비교](../verification/033/README.md)에서 확인합니다. v0.3.2의 동작은 [0.3.2 통합 검증](../verification/032-next/README.md), 직전 기준은 [0.3.2rc1 검증 기록](../verification/prebuilder-oss/README.md)에서 확인합니다. rc2부터 rc6까지의 수치, 당시 실패와 게시 상태는 버전별 문서에서 확인할 수 있습니다.
 
 v0.3.2와 v0.3.3 통합 시점의 GitHub 브랜치와 PR은 [체크포인트 이력](../CHECKPOINT.md)에서 확인합니다. 당시 실험에 사용한 커밋을 재현하려면 [복원 번들과 체크섬](../checkpoints/v0.3.3/README.md)을 사용합니다.
 
@@ -45,7 +45,7 @@ python scripts/verify_docs.py
 
 | 판단에 사용할 기준 | 문서 |
 | --- | --- |
-| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [v0.4.0 공개 범위와 설치 파일](RELEASE-0.4.0.md), [v0.3.3 설치 파일과 범위](RELEASE-0.3.3.md), [rc2 게시 기록](RELEASE-0.3.0rc2.md), [rc6 개발 후보](RELEASE-0.3.0rc6.md), [rc5 검증](RELEASE-0.3.0rc5.md), [rc4 품질 검증](../verification/rc4-quality/README.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
+| 지금 확인한 기능과 남은 실기 | [현재 상태](CURRENT_STATE.md), [v0.4.2 공개 범위와 설치 파일](RELEASE-0.4.2.md), [v0.4.0 공개 범위와 설치 파일](RELEASE-0.4.0.md), [v0.3.3 설치 파일과 범위](RELEASE-0.3.3.md), [rc2 게시 기록](RELEASE-0.3.0rc2.md), [rc6 개발 후보](RELEASE-0.3.0rc6.md), [rc5 검증](RELEASE-0.3.0rc5.md), [rc4 품질 검증](../verification/rc4-quality/README.md), [v0.3.0rc1 실측](../verification/v030rc1/README.md) |
 | 사용자 설치와 진단 | [설치](INSTALLATION.md), [장비 검증](DEVICE-VERIFICATION.md), [클라이언트 검증](CLIENT-VERIFICATION.md) |
 | 구조와 작업 범위 | [아키텍처](../ARCHITECTURE.md), [개발 로드맵](../ROADMAP.md), [보안](../SECURITY.md) |
 | 지난 버전에서 관측한 결과 | [변경 이력](../CHANGELOG.md), [성능평가](../BENCHMARK.md), [이전 CI 기록](../verification/README.md) |
