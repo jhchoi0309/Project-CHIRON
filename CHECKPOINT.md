@@ -1,5 +1,9 @@
 # PROJECT CHIRON 개발 체크포인트 이력
 
+## 2026년 12월 14일, v0.4.2 게시 확인
+
+[PR #53](https://github.com/jhchoi0309/Project-CHIRON/pull/53)의 병합 커밋은 `d65e68e`다. [공개 태그](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2)는 `6206203`을 가리킨다. 설치 ZIP의 제품 커밋과 일치하고, 첨부 파일 16개가 모두 게시 전 지문과 일치했다. [검증 결과와 범위](verification/release-042/README.md)
+
 ## 2026년 12월 14일, v0.4.2 공개 알파 통합
 
 기준은 `bf3f45b`다. 원격 작업 브랜치 40개 중 22개는 이미 기준 커밋에 포함돼 있었다. 나머지 18개의 변경을 검토해 공모전 도구, 검증 자료와 제품을 통합했다. 외부 포크의 제안 #21과 #52는 범위에서 제외했다. [커밋별 통합 내역](docs/BRANCH-INVENTORY.md), [설치와 변경점](docs/RELEASE-0.4.2.md)

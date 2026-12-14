@@ -1,0 +1,125 @@
+{
+  "tag": "v0.4.2",
+  "git_commit": "62062038a02935b286f818dc782a4ee5d37a6152",
+  "tree": "cb1624d5c71e098fca98eb4a9f46b5a41c520bae",
+  "merge_commit": "d65e68ecf2ab023c7bc823a6b33f5539ffbfa4bf",
+  "release_url": "https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2",
+  "release_id": 481630902,
+  "prerelease": true,
+  "draft": false,
+  "published_at": "2026-12-14T12:46:45Z",
+  "assets": [
+    {
+      "id": 879645457,
+      "name": "application-extras-sbom.cdx.json",
+      "size": 11670,
+      "digest": "sha256:72dfc5537f436f2dc2a272a16e213a5e2358a65d55d34c2feb322a217dabbfae",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645560,
+      "name": "chiron-antigravity-0.4.2.zip",
+      "size": 15987,
+      "digest": "sha256:b4c3fc13082816624b9fb671ed73a02bb6b1dda13665cd852aecb5d9285437a6",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645605,
+      "name": "chiron-claude-code-0.4.2.zip",
+      "size": 16419,
+      "digest": "sha256:4ad6f3f11ed9280757a71e8f0f737cf04c07989f7835ac6e55f5c01a9cbec117",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645668,
+      "name": "chiron-claude-desktop-0.4.2.mcpb",
+      "size": 7406,
+      "digest": "sha256:c4974c5fa5fc348c6e9c67966f7d28c47c5b4b0c8bb67c76645b7c58a4b7cb9b",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645705,
+      "name": "chiron-codex-marketplace-0.4.2.zip",
+      "size": 17570,
+      "digest": "sha256:836340342e76ea63337f3872de378531e0c0000ccacc8bf090f66fab319822a2",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645742,
+      "name": "chiron-gemini-0.4.2.zip",
+      "size": 16075,
+      "digest": "sha256:8ccfdcdb37548f7dd5f92f8f5d5a55a2f8985a5f9a10228793d3d453098955d8",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645801,
+      "name": "chiron-installer-skill-0.4.2.zip",
+      "size": 5186,
+      "digest": "sha256:86910754e972731700d1d43a031460099abef80a328b8d642d0a6593fd17b243",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645848,
+      "name": "chiron-openai-0.4.2.zip",
+      "size": 16856,
+      "digest": "sha256:0e7733605449a0f48d5a8ba9b40c63294a05fc822249f64accc661e7b6478da3",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645889,
+      "name": "identity.json",
+      "size": 1020,
+      "digest": "sha256:5f01236c21c1019ce6b19bf8726904cf1b40de23a8b7ac87c6978725745b5352",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646004,
+      "name": "project-chiron-0.4.2-source.zip",
+      "size": 22425357,
+      "digest": "sha256:2d1e40fe312498910986bdbba48fb0f6e787cf9642df0ea1278e2bfb07a1db55",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646241,
+      "name": "project-chiron-v0.4.2.zip",
+      "size": 10026159,
+      "digest": "sha256:aeb8fd4b124abd56d89487efeb09df397ef399565acf1b0fd45d1c7ec1d1ca4e",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646398,
+      "name": "project-chiron-v0.4.2.zip.sha256",
+      "size": 92,
+      "digest": "sha256:e4e4df56091fdd8b9c02337dfa22e520713b90d9d558b37bee20aae93cc9ecdb",
+      "state": "uploaded"
+    },
+    {
+      "id": 879645923,
+      "name": "project_chiron-0.4.2-py3-none-any.whl",
+      "size": 505634,
+      "digest": "sha256:1135a99009f1dbbc2d958c3d29572f4da1f32bd604aaf9543bca33edfd26ba01",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646435,
+      "name": "release-sbom.cdx.json",
+      "size": 27951,
+      "digest": "sha256:6d1885a7ad3963116b3083ef2bcd65903a88d77a876e0373a2fcdd8d91365b7f",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646484,
+      "name": "runtime-macos-arm64-cp314.cdx.json",
+      "size": 23849,
+      "digest": "sha256:e797f7da10295daa290076c18e11c6957a801a386449aaea1c1b47bdb51ee63b",
+      "state": "uploaded"
+    },
+    {
+      "id": 879646541,
+      "name": "SHA256SUMS",
+      "size": 1430,
+      "digest": "sha256:fec726459a30770fac64588189b21be1c29630e3a89ecfec6cb94f2b0118c42e",
+      "state": "uploaded"
+    }
+  ]
+}
