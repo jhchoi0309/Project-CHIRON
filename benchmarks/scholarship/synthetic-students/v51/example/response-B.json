@@ -1,0 +1,58 @@
+{
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "가나대학교",
+    "quote": "가나대학교 2027-1학기 희망장학금 선발 안내"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "본교 학부 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "본교 학부 재학생"
+   },
+   {
+    "kind": "gpa",
+    "period": "previous_term",
+    "op": "gte",
+    "value": "3.0",
+    "scale": "4.5",
+    "quote": "직전학기 평점 3.0 이상(4.5 만점)"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "basic_livelihood",
+      "about": "applicant",
+      "quote": "기초생활수급자 또는 차상위계층"
+     },
+     {
+      "kind": "check",
+      "value": "near_poor",
+      "about": "applicant",
+      "quote": "기초생활수급자 또는 차상위계층"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "other_scholarship",
+      "about": "applicant",
+      "quote": "타 장학금 수혜자는 지원 불가"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "v46": {
+  "accuracy": 677,
+  "pairs": 736,
+  "false_eligible": 0,
+  "false_ineligible": 1,
+  "false_conditional": 6,
+  "eligible_hit": [
+   3,
+   9
+  ],
+  "conditional_hit": [
+   16,
+   17
+  ],
+  "confusion": {
+   "CONDITIONAL->CONDITIONAL": 16,
+   "CONDITIONAL->INELIGIBLE": 1,
+   "ELIGIBLE->CONDITIONAL": 5,
+   "ELIGIBLE->ELIGIBLE": 3,
+   "ELIGIBLE->NEEDS_VERIFICATION": 1,
+   "INELIGIBLE->CONDITIONAL": 6,
+   "INELIGIBLE->INELIGIBLE": 656,
+   "INELIGIBLE->NEEDS_VERIFICATION": 46,
+   "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 2
+  }
+ },
+ "v44_rvote": {
+  "accuracy": 678,
+  "pairs": 736,
+  "false_eligible": 0,
+  "false_ineligible": 2,
+  "false_conditional": 6,
+  "eligible_hit": [
+   3,
+   9
+  ],
+  "conditional_hit": [
+   16,
+   17
+  ],
+  "confusion": {
+   "CONDITIONAL->CONDITIONAL": 16,
+   "CONDITIONAL->INELIGIBLE": 1,
+   "ELIGIBLE->CONDITIONAL": 5,
+   "ELIGIBLE->ELIGIBLE": 3,
+   "ELIGIBLE->INELIGIBLE": 1,
+   "INELIGIBLE->CONDITIONAL": 6,
+   "INELIGIBLE->INELIGIBLE": 657,
+   "INELIGIBLE->NEEDS_VERIFICATION": 45,
+   "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 2
+  }
+ },
+ "two_runs": {
+  "accuracy": 661,
+  "pairs": 736,
+  "false_eligible": 0,
+  "false_ineligible": 1,
+  "false_conditional": 2,
+  "eligible_hit": [
+   3,
+   9
+  ],
+  "conditional_hit": [
+   10,
+   17
+  ],
+  "confusion": {
+   "CONDITIONAL->CONDITIONAL": 10,
+   "CONDITIONAL->INELIGIBLE": 1,
+   "CONDITIONAL->NEEDS_VERIFICATION": 6,
+   "ELIGIBLE->CONDITIONAL": 3,
+   "ELIGIBLE->ELIGIBLE": 3,
+   "ELIGIBLE->NEEDS_VERIFICATION": 3,
+   "INELIGIBLE->CONDITIONAL": 2,
+   "INELIGIBLE->INELIGIBLE": 646,
+   "INELIGIBLE->NEEDS_VERIFICATION": 60,
+   "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 2
+  }
+ }
+}

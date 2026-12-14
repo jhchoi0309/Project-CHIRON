@@ -1,0 +1,72 @@
+{
+ "notice_id": "tune-hallym-campus-2027-1",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "한림대학교",
+    "quote": "대학 게시판: 한림대학교"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 이중지원대상자(타기관 장학금·대출 등으로 등록금 범위 초과)가 아님",
+    "quote": "이중지원대상자(타기관 수혜 장학금,대출 등으로 등록금 범위 초과자)해당 사유 해소 후 신청가능"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "national_merit",
+      "quote": "법령이 정한 국가유공자 및 자녀"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "disability",
+        "quote": "장애인복지법에 의해 등록된 학생 중 국가장학금 대상자"
+       },
+       {
+        "kind": "check",
+        "value": "national_scholarship",
+        "quote": "장애인복지법에 의해 등록된 학생 중 국가장학금 대상자"
+       }
+      ]
+     },
+     {
+      "kind": "check",
+      "value": "sibling_same_school",
+      "quote": "형제자매가 본교(학부)에 동시에 재학 중인 학생"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 2026-2학기 학생자치기구 등에서 학교 발전을 위해 활동",
+        "quote": "2026-2학기 학생자치기구 등에서 학교 발전을 위해 활동한 학생"
+       },
+       {
+        "kind": "gpa",
+        "value": "2.50",
+        "period": "previous_term",
+        "op": "gte",
+        "term": "2026-2",
+        "quote": "2026-2학기 평균평점 2.50이상"
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 단과대학/스쿨별 최소이수학점 이수",
+        "quote": "(단과대학/스쿨별 최소이수학점 이수)"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "리더십장학금 평점은 '2026-2학기'로 학기 명시되어 previous_term+term으로 표기."
+}

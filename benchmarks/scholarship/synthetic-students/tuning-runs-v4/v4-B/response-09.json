@@ -1,0 +1,44 @@
+{
+ "notice_id": "tune-inha-ilju-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_type",
+    "value": "university",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "domestic_degree",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "year_in",
+    "value": [
+     2
+    ],
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "gpa",
+    "value": "3.0",
+    "period": "unspecified",
+    "op": "gte",
+    "scale": "4.5",
+    "quote": "평점평균 3.0 / 4.5 이상 (예체능 포함/전공 무관)"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 멘토링 봉사활동 가능자(학기당 30시간)",
+    "quote": "멘토링 봉사활동 가능자 (학기당 30시간)"
+   }
+  ]
+ },
+ "notes": "재단 직접 신청이라 소속 대학 제외. '직전 학기 3.5 이상 유지'는 선발 후 의무로 보고 제외. 평점 기간 미기재로 unspecified."
+}

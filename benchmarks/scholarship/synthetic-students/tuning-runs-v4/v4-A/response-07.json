@@ -1,0 +1,230 @@
+{
+ "notice_id": "tune-hanshin-grad-2027-1",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "한신대학교",
+    "quote": "대학 게시판: 한신대학교"
+   },
+   {
+    "kind": "education_level",
+    "value": "graduate",
+    "quote": "2027학년도 1학기 대학원 재학생(복학예정자 포함)"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "enrollment",
+      "value": "enrolled",
+      "quote": "2027학년도 1학기 대학원 재학생(복학예정자 포함)"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 2027학년도 1학기 복학예정자",
+      "quote": "2027학년도 1학기 대학원 재학생(복학예정자 포함)"
+     }
+    ]
+   },
+   {
+    "kind": "check",
+    "value": "within_regular_terms",
+    "quote": "정규학기가 아닌 초과학기 등록생(수료생 포함) 불가"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 일반대학원 또는 정신분석대학원 소속",
+        "quote": "평점평균 3.0미만(외국인 학생은 2.0미만)인 자(일반,정신분석대학원)"
+       },
+       {
+        "kind": "credits",
+        "value": 6,
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "직전학기 6학점 미만 이수, 평점평균 3.0미만(외국인 학생은 2.0미만)인 자"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "gpa",
+          "value": "3.0",
+          "period": "previous_term",
+          "op": "gte",
+          "quote": "직전학기 6학점 미만 이수, 평점평균 3.0미만(외국인 학생은 2.0미만)인 자"
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "operator": "not",
+            "conditions": [
+             {
+              "kind": "citizenship",
+              "value": "KR",
+              "quote": "(외국인 학생은 2.0미만)"
+             }
+            ]
+           },
+           {
+            "kind": "gpa",
+            "value": "2.0",
+            "period": "previous_term",
+            "op": "gte",
+            "quote": "직전학기 6학점 미만 이수, 평점평균 3.0미만(외국인 학생은 2.0미만)인 자"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 특별장학금 대상 재직자(공무원·공공기관·지방의회 의원·MOU 기관 재직자·목사 등, 대학원별 상이)",
+          "quote": "공무원, 공무원에 준하는자, 국가 및 지방자치단체 재직자"
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 본교 학부 또는 대학원 졸업자",
+            "quote": "본교 학부 및 대학원 졸업자"
+           },
+           {
+            "operator": "not",
+            "conditions": [
+             {
+              "kind": "unparsed",
+              "value": "[본인확인] 학석사연계과정으로 입학한 재학생",
+              "quote": "학석사연계과정으로 입학한 재학생은 본교출신장학금 신청 불가"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 본교 교직원 직계자녀(정신분석대학원은 교직원 본인 포함)",
+          "quote": "본교 교직원 직계자녀"
+         },
+         {
+          "kind": "check",
+          "value": "sibling_same_school",
+          "quote": "본교에 2인 이상의 가족(부부, 직계가족, 형제·자매·남매)이 정규 과정에 재학 중인 경우 대학원생 1인에게 지급"
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 일반대학원 소속",
+            "quote": "| 일반대학원 | 복지 장학금 | 40% |"
+           },
+           {
+            "operator": "any",
+            "conditions": [
+             {
+              "kind": "check",
+              "value": "basic_livelihood",
+              "quote": "경제적 사정이 곤란한 자(기초생활수급자, 차상위계층, 가계곤란자 등)"
+             },
+             {
+              "kind": "check",
+              "value": "near_poor",
+              "quote": "경제적 사정이 곤란한 자(기초생활수급자, 차상위계층, 가계곤란자 등)"
+             },
+             {
+              "kind": "unparsed",
+              "value": "[정성] 경제적 사정이 곤란한 자(가계곤란자 등)",
+              "quote": "경제적 사정이 곤란한 자(기초생활수급자, 차상위계층, 가계곤란자 등)"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "check",
+          "value": "disability",
+          "quote": "장애인복지법에 의거 장애인으로 등록된 장애학생"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 교육대학원 소속",
+        "quote": "| 교육대학원 | 교육대학원 장학금 | 50% |"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 초·중등교육법·고등교육법상 학교, 교육행정, 연수·연구기관 등의 정규직 교직원",
+          "quote": "초·중등교육법제2조, 고등교육법 제2조의 학교, 교육행정, 연수·연구기관등의정규직 교직원"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 특별장학금 대상 재직자(공무원·공공기관·지방의회 의원·MOU 기관 재직자·목사·전임전도사·파송선교사)",
+          "quote": "목사, 전임전도사, 파송선교사"
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 본교 학부 또는 대학원 졸업자",
+            "quote": "본교 학부 및 대학원 졸업자"
+           },
+           {
+            "operator": "not",
+            "conditions": [
+             {
+              "kind": "unparsed",
+              "value": "[본인확인] 학석사연계과정으로 입학한 재학생",
+              "quote": "학석사연계과정으로 입학한 재학생은 본교출신장학금 신청 불가"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 본교 교직원 또는 교직원 직계자녀",
+          "quote": "본교 교직원(2년이상 재직자) / 본교 교직원(2년미만 재직자) / 본교 교직원 직계자녀"
+         },
+         {
+          "kind": "check",
+          "value": "sibling_same_school",
+          "quote": "본교에 2인 이상의 가족(부부, 직계가족, 형제·자매·남매)이 정규 과정에 재학 중인 경우 대학원생 1인에게 지급"
+         },
+         {
+          "kind": "check",
+          "value": "disability",
+          "quote": "장애인복지법에 의거 장애인으로 등록된 장애학생"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "학점·평점 제한은 일반·정신분석대학원에만 적용되어 대학원별로 분기. 대학원별 특별장학금 직군 목록은 unparsed로 묶음."
+}

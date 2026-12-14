@@ -1,0 +1,49 @@
+{
+ "notice_id": "tune-inha-ilju-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_type",
+    "value": "university",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "domestic_degree",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "일주학술문화재단 34기 국내학사 장학생 선발 안내"
+   },
+   {
+    "kind": "year_in",
+    "value": [
+     2
+    ],
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "국내 4년제 대학교 2학년 1학기 재학생"
+   },
+   {
+    "kind": "gpa",
+    "value": "3.0",
+    "period": "unspecified",
+    "op": "gte",
+    "scale": "4.5",
+    "quote": "평점평균 3.0 / 4.5 이상 (예체능 포함/전공 무관)"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 멘토링 봉사활동 가능자(학기당 30시간)",
+    "quote": "멘토링 봉사활동 가능자 (학기당 30시간)"
+   }
+  ]
+ },
+ "notes": "'2학년 1학기 재학생'의 학기는 year_in 2만 표기. 재단 직접 신청이라 소속 대학 조건 제외. 성적 3.5 유지는 선발 후 의무로 제외."
+}

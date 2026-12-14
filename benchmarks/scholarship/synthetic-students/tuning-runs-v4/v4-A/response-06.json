@@ -1,0 +1,66 @@
+{
+ "notice_id": "tune-hallym-work-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "한림대학교",
+    "quote": "대학 게시판: 한림대학교"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "성적 2.0이상, 정규학기 재학생"
+   },
+   {
+    "kind": "check",
+    "value": "within_regular_terms",
+    "quote": "성적 2.0이상, 정규학기 재학생"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "enrollment",
+      "value": "leave",
+      "quote": "휴학생, 대학원생, 4학년 조기취업자, 산업체 위탁생, 시간제 등록생 등은 선발대상에서 제외"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "education_level",
+      "value": "graduate",
+      "quote": "휴학생, 대학원생, 4학년 조기취업자, 산업체 위탁생, 시간제 등록생 등은 선발대상에서 제외"
+     }
+    ]
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 4학년 조기취업자, 산업체 위탁생, 시간제 등록생",
+      "quote": "4학년 조기취업자, 산업체 위탁생, 시간제 등록생 등은 선발대상에서 제외"
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[미지원] 최소 이수학점 이수(15학점 이상, 4학년은 12학점), 기간 불명",
+    "quote": "최소 이수학점 이수(15학점 이상, 4학년은 12학점)"
+   },
+   {
+    "kind": "gpa",
+    "value": "2.0",
+    "period": "unspecified",
+    "op": "gte",
+    "quote": "성적 2.0이상, 정규학기 재학생"
+   }
+  ]
+ },
+ "notes": "최소 이수학점은 기간(직전학기 여부)이 없어 unparsed. 성적 2.0은 기간·만점 없음."
+}

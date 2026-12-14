@@ -1,0 +1,123 @@
+{
+ "notice_id": "tune-tu-gradschol-2025-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "동명대학교",
+    "quote": "대학 게시판: 동명대학교"
+   },
+   {
+    "kind": "education_level",
+    "value": "graduate",
+    "quote": "1. 신청대상: 대학원 재학생 중 직전학기 성적 3.0 이상인자중"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "1. 신청대상: 대학원 재학생 중 직전학기 성적 3.0 이상인자중"
+   },
+   {
+    "kind": "gpa",
+    "value": "3.0",
+    "period": "previous_term",
+    "op": "gte",
+    "quote": "1. 신청대상: 대학원 재학생 중 직전학기 성적 3.0 이상인자중"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "citizenship",
+        "value": "KR",
+        "quote": "재학생(내국인) | 연구조교장학A"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 입학당시 성적우수장학생으로 선발된 학생",
+            "quote": "입학당시 성적우수장학생으로 선발된 학생으로 직전학기 성적 4.0이상이고 전일제 학생인 자"
+           },
+           {
+            "kind": "gpa",
+            "value": "4.0",
+            "period": "previous_term",
+            "op": "gte",
+            "quote": "입학당시 성적우수장학생으로 선발된 학생으로 직전학기 성적 4.0이상이고 전일제 학생인 자"
+           },
+           {
+            "kind": "check",
+            "value": "full_time",
+            "quote": "입학당시 성적우수장학생으로 선발된 학생으로 직전학기 성적 4.0이상이고 전일제 학생인 자"
+           },
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 박사의 경우 이전학위(학사, 석사) 성적 4.0 이상",
+            "quote": "(박사의 경우 이전학위 학사,석사 성적 4.0이상인 경우에 한함)"
+           }
+          ]
+         },
+         {
+          "kind": "check",
+          "value": "employed",
+          "quote": "면학장학 | 직장인 학생(근로자, 사업자) (직전학기 성적 3.0/4.5 이상)"
+         },
+         {
+          "kind": "check",
+          "value": "full_time",
+          "quote": "연구장학A | 전일제(Full-Time) 학생 (직전학기 성적 3.0/4.5 이상)"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 특수대학원 학생(계약학과 제외)",
+          "quote": "연구장학B | 특수대학원 학생(계약학과 제외)"
+         },
+         {
+          "kind": "check",
+          "value": "basic_livelihood",
+          "quote": "학업장려장학A | 국민기초생활보장 수급대상자"
+         },
+         {
+          "kind": "check",
+          "value": "near_poor",
+          "quote": "학업장려장학B | 차상위계급 수급대상자"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "not",
+        "conditions": [
+         {
+          "kind": "citizenship",
+          "value": "KR",
+          "quote": "외국인 | 외국인장학A"
+         }
+        ]
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 어학성적 TOPIK 3급, IELTS 5.5, TOEFL iBT 80, TOEFL PBT550, TEPS 550 이상 중 하나(외국인장학B 기준, A는 더 높음)",
+        "quote": "TOPIK 3급, IELTS 5.5, TOEFL iBT 80, TOEFL PBT550, TEPS 550 이상인 외국인"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "내국인 트랙 각 평점 3.0/4.5는 공통 평점 3.0과 같아 반복하지 않음. 외국인장학A·B는 낮은 기준(B)만 자격으로 적음. 산학협력장학은 자격 기준표에 없어 제외."
+}

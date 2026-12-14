@@ -1,0 +1,2367 @@
+{
+  "partition": "tuning",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "records": {
+    "tune-csu-campus-2027-1": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "총신대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 2027학년도 1학기 기준 정규학기 8학기 이내인 재학생 또는 복학 예정자"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 직전학기 실천(채플)과 기독교인성과 섬김의 리더 성적 P"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 재학 중 징계 받은 사실(학사경고 제외)"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "any",
+                "conditions": [
+                  {
+                    "operator": "all",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 기초생활수급자 또는 차상위계층"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 2027-1 한국장학재단 국가장학금 신청"
+                      }
+                    ]
+                  },
+                  {
+                    "operator": "all",
+                    "conditions": [
+                      {
+                        "operator": "any",
+                        "conditions": [
+                          {
+                            "kind": "multichild",
+                            "value": true
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 다문화가정"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 한부모가정"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 보호자 건강보험료 월 납부 7만원 미만"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 2027-1 한국장학재단 국가장학금 신청"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] [본 교단 소속] 선교사 자녀 또는 미자립 농어촌 개척교회 교역자 자녀"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 장애인으로 등록된 학생"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "operator": "not",
+                    "conditions": [
+                      {
+                        "kind": "citizenship",
+                        "value": "KR"
+                      }
+                    ]
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "year_in",
+                            "value": [
+                              1,
+                              2,
+                              3
+                            ]
+                          },
+                          {
+                            "kind": "credits",
+                            "period": "previous_term",
+                            "op": "gte",
+                            "value": 17
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "year_in",
+                            "value": [
+                              4
+                            ]
+                          },
+                          {
+                            "kind": "credits",
+                            "period": "previous_term",
+                            "op": "gte",
+                            "value": 12
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 직전학기 미취득학점(F) 없음"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 2026-2학기 중 40시간 이상 또는 2026년 6~8월 중 80시간 이상 봉사"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 국가유공자 본인 및 자녀"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 북한이탈주민"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 본교 학부 2명 이상 가족 재학(2027-1학기 기준)"
+                      }
+                    ]
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "year_in",
+                            "value": [
+                              1,
+                              2,
+                              3
+                            ]
+                          },
+                          {
+                            "kind": "credits",
+                            "period": "previous_term",
+                            "op": "gte",
+                            "value": 17
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "year_in",
+                            "value": [
+                              4
+                            ]
+                          },
+                          {
+                            "kind": "credits",
+                            "period": "previous_term",
+                            "op": "gte",
+                            "value": 12
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전 학기 평점평균 2.5 이상(만점 미기재)"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 직전학기 미취득학점(F) 없음"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-dongjin-chem-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "citizenship",
+            "value": "KR"
+          },
+          {
+            "kind": "education_level",
+            "value": "graduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 국내 대학원 재학(석사, 석박사통합, 박사과정)"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[정성] 화학 관련 전공(화학, 화학공학, 화학생명(생물)공학, 신소재공학, 고분자공학, 재료화학공학, 반도체공학, 유기나노공학 등 화학 소재 관련학과)"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 석사·석박사통합과정"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 현재 재학 중인 과정에서 1개 학기 이상 성적 보유"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 평점 평균 3.2/4.5 (3.0/4.3) 이상(기간 미기재)"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 박사과정"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 현재 과정 및 직전 과정(석사) 성적이 각각 평점 평균 3.2/4.5 (3.0/4.3) 이상"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 2026년 2학기 타 재단·기업·지방자치단체 생활비성 장학금 수혜(국가장학금·교내 장학금 제외)"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-ganghwa-tuition-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "education_level",
+                "value": "graduate"
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 대상대학(고등교육법 제2조 학교, 전공대학·평생교육시설, 기능대학 학위취득과정) 재학, 외국대학 제외"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "aid_bracket",
+                "op": "lte",
+                "value": 8
+              },
+              {
+                "kind": "multichild",
+                "value": true
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "residency_months",
+                "op": "gte",
+                "value": 36,
+                "region": "인천광역시 강화군"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 강화군 내 중학교 또는 고등학교 3년 재학 후 졸업한 사람"
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] (보호자) 공고일 기준 3년 이상 계속하여 강화군에 주민등록이 되어 있거나 현재 군에 주민등록이 되어 있고 과거 합산 10년 이상 주민등록"
+          },
+          {
+            "kind": "age",
+            "op": "lt",
+            "value": 30,
+            "as_of": "2026-01-01"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 신입생, 편입생, 재입학생의 첫 학기(성적기준 미적용)"
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "credits",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": 12
+                  },
+                  {
+                    "kind": "percentile",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "60"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 졸업예정자 중 12학점 미만 이수자"
+                  },
+                  {
+                    "kind": "percentile",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "60"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 「국민기초생활 보장법」에 따른 수급권자, 차상위계층"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 100분위 성적 50점(기간 미기재)"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 「장애인복지법」에 따른 장애인(성적기준 미적용)"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-hallym-campus-2027-1": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "한림대학교"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 법령이 정한 국가유공자 및 자녀"
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 장애인복지법에 의해 등록된 학생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 국가장학금 대상자"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "education_level",
+                    "value": "undergraduate"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 형제자매가 본교(학부)에 동시에 재학 중"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[정성] 2026-2학기 학생자치기구 등에서 학교 발전을 위해 활동한 학생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 2026-2학기 평균평점 2.50 이상(만점 미기재)"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 단과대학/스쿨별 최소이수학점 이수"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 이중지원대상자(타기관 수혜 장학금, 대출 등으로 등록금 범위 초과자)로 사유 미해소"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-hallym-rotary-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "한림대학교"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "credits",
+            "period": "previous_term",
+            "op": "gte",
+            "value": 12
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 직전학기 평점평균 2.60 이상(만점 미기재)"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 2026년 1월부터 신청기간까지의 봉사시간을 증빙할 수 있는 자"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-hallym-work-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "한림대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 정규학기 재학생"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 4학년 조기취업자"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 산업체 위탁생"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 시간제 등록생"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "year_in",
+                    "value": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 최소 이수학점 15학점 이상(기간 미기재)"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "year_in",
+                    "value": [
+                      4
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 최소 이수학점 12학점 이상(기간 미기재)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 성적 2.0 이상(기간·만점 미기재)"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-hanshin-grad-2027-1": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "한신대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "graduate"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 정규등록생"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 정규학기가 아닌 초과학기 등록생(수료생 포함)"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 일반대학원 소속"
+                  },
+                  {
+                    "kind": "credits",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": 6
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 평점평균 3.0 이상(외국인 학생은 2.0 이상, 만점 미기재)"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 일반대학원 장학 대상 중 하나: 공무원·공공기관·MOU기관 재직자·목사·창업보육센터 입주기업 임직원·벤처기업인(특별), 본교 교직원 직계자녀(한신가족), 본교 2인 이상 가족 정규과정 재학(나눔), 등록 장애학생(사랑)"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[정성] 경제적 사정이 곤란한 자(기초생활수급자, 차상위계층, 가계곤란자 등)"
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 본교 학부 및 대학원 졸업자"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 학석사연계과정으로 입학한 재학생"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 교육대학원 소속"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 교육대학원 장학 대상 중 하나: 학교·교육행정·연수·연구기관 정규직 교직원(교육대학원), 공무원·공공기관·위탁기관 임직원·지방의회 의원·MOU기관 재직자·목사·전임전도사·파송선교사(특별), 본교 교직원 또는 직계자녀(한신가족), 본교 2인 이상 가족 정규과정 재학(나눔), 등록 장애학생(사랑)"
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 본교 학부 및 대학원 졸업자"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 학석사연계과정으로 입학한 재학생"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 정신분석대학원 소속"
+                  },
+                  {
+                    "kind": "credits",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": 6
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 평점평균 3.0 이상(외국인 학생은 2.0 이상, 만점 미기재)"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 정신분석대학원 장학 대상 중 하나: 공무원·공공기관·위탁기관 임직원·지방의회 의원·MOU기관 재직자·목사·전임전도사·파송선교사·관련단체 재직자(특별), 한신대 교직원 또는 직계자녀(한신가족), 본교 2인 이상 가족 정규과정 재학(나눔), 등록 장애학생(사랑)"
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 본교 학부 및 대학원 졸업자"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 학석사연계과정으로 입학한 재학생"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-hwaseong-kkumdream-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "aid_bracket",
+                    "op": "lte",
+                    "value": 5
+                  },
+                  {
+                    "kind": "education_level",
+                    "value": "undergraduate"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 자립준비청년"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "residency_months",
+                "op": "gte",
+                "value": 12,
+                "region": "경기도 화성시"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 부모·친권자 중 1명이 주민등록상 공고일 기준 1년 이상 화성시 계속 거주"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-inha-ilju-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_type",
+            "value": "university"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "registered_semesters",
+            "op": "eq",
+            "value": 3,
+            "term": "2026-1"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 평점평균 3.0 / 4.5 이상(직전학기·누적 미기재)"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 멘토링 봉사활동 가능자 (학기당 30시간)"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-inje-lowincome-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 공고일 및 신청일 기준 인제군 관내에 주소를 두고 본인 또는 부양의무자 중 한 명 이상 실제 거주"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 국민기초생활 보장법상 수급자 또는 차상위계층 가구의 자녀"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 주 소득원의 실업으로 긴급 지원을 받는 가구의 자녀"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 대학생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 한국장학재단의 장학금 지원 대상 학교"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 신입생"
+                          },
+                          {
+                            "operator": "any",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 국어·수학·외국어 수능 개별 표준점수가 모두 전국 평균 이상"
+                              },
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 최종학년 국어·수학·영어 평균 등급 6등급 이내"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 재학생"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전 두 학기의 성적이 평균 2.0 이상(4.5점 환산)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 전국규모 예·체능계 경연대회 3위 이내 입상(2025년 1월 이후)"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 군민 제안 채택 창안자"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[정성] 현저히 타의 모범이 될 만한 선행으로 상장 수여"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "education_level",
+                "value": "graduate"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 원격대학(사이버대학, 방송통신대학)·외국대학 재학생 또는 직장인"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 학점은행제 교육원이나 전문학교"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 생활비를 지원받는 특수대학(경찰대, 사관학교 등)"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 대학 졸업예정자 또는 휴학 예정자"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 신청학기 성적으로 상반기 장학금을 받은 이력"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-konkuk-daelimsuam-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "건국대학교"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 직전 학기 평점 3.0 이상(만점 미기재)"
+          },
+          {
+            "kind": "credits",
+            "period": "previous_term",
+            "op": "gte",
+            "value": 12
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 부모 연소득 합계가 7,000만 원 이하이며, 부모의 연간 순수 재산세 합계가 60만 원 이하"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-korea-kubs-ta-2026-1": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "고려대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "graduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "major",
+            "value": "경영학과"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] Full-Time 박사과정/석박통합과정/석사과정"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "operator": "any",
+                "conditions": [
+                  {
+                    "kind": "regular_semester_exceeded",
+                    "value": true,
+                    "term": "2026-1"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 수료생"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 신입생"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[미지원] 직전학기 GPA 혹은 전체 GPA 3.5 이상(만점 미기재)"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "credits",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": 8
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 해당학기 8학점(3과목) 이상 취득"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 신입생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 해당학기 8학점(3과목) 이상 수강"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 수료요구학점이 8학점 이하로 남아 수료요구학점 전체 수강을 증명"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 8학점 이하 신청 사유서 제출 및 전공주임교수 사전 허락"
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 4대사회보험 가입내역 확인서의 고용보험 미가입"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-paju-happy-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "residency_months",
+                "op": "gte",
+                "value": 12,
+                "region": "경기도 파주시",
+                "as_of": "2026-06-24"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 주민등록상 부·모인 세대주(부모가 없는 경우 법정 보호자)가 공고일 현재 1년 이상 파주시에 계속 거주"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 파주시 관내 소재 초·중등학교 재학"
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 파주시 관내 소재 초·중등학교 졸업(예정)"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 국내대학 재학"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[정성] 분야별 선발 기준에 적합(첨부 공고문)"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 2026년 상반기 행복장학생 선발"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-pknu-special-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "국립부경대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 수업연한 이내자"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "credits",
+                        "period": "previous_term",
+                        "op": "gte",
+                        "value": 12
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 7학기(건축학전공 9학기) 이상 이수자"
+                      }
+                    ]
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 기초생활수급자(본인 명의)"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 1.75 이상(만점 미기재)"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 국가장학금 수혜 예정자"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 차상위계층"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 1.75 이상(만점 미기재)"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 국가장학금 수혜 예정자"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 아동복지시설 출신자"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 1.75 이상(만점 미기재)"
+                          },
+                          {
+                            "operator": "not",
+                            "conditions": [
+                              {
+                                "kind": "unparsed",
+                                "value": "[본인확인] 입양된 학생"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[정성] 긴급한 경제사정의 변화 발생 등(장학사정관 추천, 학생복지과 사전 협의)"
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 장애인복지법에 따른 등록 장애인"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 1.6 이상(만점 미기재)"
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 해당학기 가족이 우리대학에 재적 중인 2026학년도 신(편)입생"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 2.5 이상(만점 미기재)"
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 국가고시 1차 또는 최종 합격자(입학 후 응시)"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 2.5 이상(만점 미기재)"
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 학·군 제휴협정 위탁 전형 입학자"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 2.5 이상(만점 미기재)"
+                          }
+                        ]
+                      },
+                      {
+                        "operator": "all",
+                        "conditions": [
+                          {
+                            "kind": "unparsed",
+                            "value": "[본인확인] 직전학기 기간 중 봉사활동 80시간 이상"
+                          },
+                          {
+                            "kind": "unparsed",
+                            "value": "[미지원] 직전학기 평점평균 2.5 이상(만점 미기재)"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 북한이탈주민(교육지원대상자)"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 수업연한 이내자"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 국가유공자 자녀"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 평점평균 1.6 이상(만점 미기재, 학점 제한 없음)"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 국가유공자 본인(성적 및 수업연한 제한 없음)"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-ponychung-housing-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 학부생 중 잔여학기가 2학기 이상인 자 (입학예정자 불가)"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "not",
+                "conditions": [
+                  {
+                    "kind": "region",
+                    "value": "서울특별시",
+                    "basis": "current"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 지방 출신으로 서울에서 자취 중인 자"
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 미성년자가 아닌 자"
+          },
+          {
+            "kind": "aid_bracket",
+            "op": "lte",
+            "value": 4
+          },
+          {
+            "kind": "gpa",
+            "period": "cumulative",
+            "op": "gte",
+            "value": "3.5",
+            "scale": "4.5"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 부모(있을 경우) 모두 서울 외 지역 거주할 것"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 2026년 1월 10일 전 즉시 입주 가능한 자"
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-seoulfuture-chungchun-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "citizenship",
+            "value": "KR"
+          },
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "year_in",
+            "value": [
+              1
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 서울 소재 4년제 대학·전문(전공)대학의 정규학기 학부 신입생"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 입학년도 고교 졸업자로 대학교 1학년 1학기 재학생"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 기초생활수급자"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 법정차상위계층"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 복지시설 거주(이력)자"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-snu-sungryun-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "서울대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "undergraduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 이공 계열 학부 재학생"
+          },
+          {
+            "kind": "regular_semester_exceeded",
+            "value": false,
+            "term": "2026-2"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "year_in",
+                "value": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "year_in",
+                    "value": [
+                      4
+                    ]
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 재추천 대상(1회 한정, 성련장학금 수혜 학기 성적이 직전 학기보다 하락하지 않았거나 3.8/4.3 이상)"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "unparsed",
+            "value": "[미지원] 매학기 12학점 이상 이수"
+          },
+          {
+            "kind": "gpa",
+            "period": "cumulative",
+            "op": "gte",
+            "value": "3.3",
+            "scale": "4.3"
+          },
+          {
+            "kind": "aid_bracket",
+            "op": "lte",
+            "value": 6,
+            "term": "2026-1"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 1년 이내에 휴학·교환학생 예정자"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-tu-gradschol-2025-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "동명대학교"
+          },
+          {
+            "kind": "education_level",
+            "value": "graduate"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 입학당시 성적우수장학생으로 선발된 학생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 성적 4.0 이상(만점 미기재)"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 전일제 학생"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 박사의 경우 이전학위 학사, 석사 성적 4.0 이상"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 직장인 학생(근로자, 사업자)"
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "3.0",
+                    "scale": "4.5"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 전일제(Full-Time) 학생"
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "3.0",
+                    "scale": "4.5"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 특수대학원 학생(계약학과 제외)"
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "3.0",
+                    "scale": "4.5"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 국민기초생활보장 수급대상자"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 성적 3.0 이상(만점 미기재)"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "citizenship",
+                    "value": "KR"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 차상위계급 수급대상자"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[미지원] 직전학기 성적 3.0 이상(만점 미기재)"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "operator": "not",
+                    "conditions": [
+                      {
+                        "kind": "citizenship",
+                        "value": "KR"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "3.0",
+                    "scale": "4.5"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] TOPIK 4급, IELTS 6.0, TOEFL iBT 85, TOEFL PBT563, TEPS 600 이상"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "operator": "not",
+                    "conditions": [
+                      {
+                        "kind": "citizenship",
+                        "value": "KR"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "3.0",
+                    "scale": "4.5"
+                  },
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] TOPIK 3급, IELTS 5.5, TOEFL iBT 80, TOEFL PBT550, TEPS 550 이상"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-uljin-univ-2026": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 만 34세 이하이며 직장인이 아닌 대학생"
+                  },
+                  {
+                    "operator": "any",
+                    "conditions": [
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 부 또는 모(부모가 없는 경우 보호자)가 공고일(2026. 7. 8.) 기준 2년 이상 울진군에 주민등록·실거주"
+                      },
+                      {
+                        "kind": "unparsed",
+                        "value": "[본인확인] 단독세대, 조손가정, 소년소녀가장 등으로 거주사실 확인 및 증빙서류 제출"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 만 34세 초과 대학생 또는 직장인 대학생"
+                  },
+                  {
+                    "kind": "residency_months",
+                    "op": "gte",
+                    "value": 24,
+                    "region": "경상북도 울진군",
+                    "as_of": "2026-07-08"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 학사 또는 전문학사 학위를 취득할 수 있는 학교(외국대학은 국내 전문학사 이상 상당) 재학생"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 2025년도 재학기간 중 예·체능 도 단위 이상 대회 3위 이상 입상(도민체전·생활체육대회 제외)"
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "2.0",
+                    "scale": "4.5",
+                    "term": "2026-1"
+                  }
+                ]
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 기초생활수급자 또는 의료급여수급자(차상위 등)"
+                  },
+                  {
+                    "kind": "gpa",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": "1.0",
+                    "scale": "4.5",
+                    "term": "2026-1"
+                  }
+                ]
+              },
+              {
+                "kind": "gpa",
+                "period": "previous_term",
+                "op": "gte",
+                "value": "2.0",
+                "scale": "4.5",
+                "term": "2026-1"
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 2026년도 3개 대학(서울대, 연세대, 고려대) 또는 의과계열 편입생(울진사랑특별장학금 수혜 이력 없음)"
+              }
+            ]
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "kind": "credits",
+                "period": "previous_term",
+                "op": "gte",
+                "value": 12
+              },
+              {
+                "operator": "all",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 정규교육과정 4년 이상 대학 최종학년 재학"
+                  },
+                  {
+                    "kind": "credits",
+                    "period": "previous_term",
+                    "op": "gte",
+                    "value": 6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "education_level",
+                "value": "graduate"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 정규대학 교육과정을 초과하여 재학중인 자"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 동일학년에 휴학 전 울진군 대학생장학금을 받은 복학생"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 사이버대학, 방송통신대학, 인터넷학점은행제 대학"
+              }
+            ]
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 2026년 울진사랑특별장학금 수여자"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    },
+    "tune-yonsei-bkeng-2026-2": {
+      "applicant_group": null,
+      "expression": {
+        "operator": "all",
+        "conditions": [
+          {
+            "kind": "institution_name",
+            "value": "연세대학교"
+          },
+          {
+            "kind": "enrollment",
+            "value": "enrolled"
+          },
+          {
+            "kind": "education_level",
+            "value": "graduate"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 2026-2학기 기준 석사 1-4학기 또는 박사 1-8학기"
+          },
+          {
+            "operator": "not",
+            "conditions": [
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 국가연구장학금·우수외국인장학금·학석사연계장학금·정부초청·기타 외부장학금 등 타 장학금 수혜자"
+              }
+            ]
+          },
+          {
+            "kind": "gpa",
+            "period": "previous_term",
+            "op": "gte",
+            "value": "3.3",
+            "scale": "4.3"
+          },
+          {
+            "kind": "unparsed",
+            "value": "[본인확인] 직전 학기까지 F 없음, C+ 이하 성적 2개 미만"
+          },
+          {
+            "operator": "any",
+            "conditions": [
+              {
+                "operator": "not",
+                "conditions": [
+                  {
+                    "kind": "unparsed",
+                    "value": "[본인확인] 4대보험 직장가입자"
+                  }
+                ]
+              },
+              {
+                "kind": "unparsed",
+                "value": "[본인확인] 6학점 이하의 시간강의를 하는 경우"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "INELIGIBLE",
+        "inu_b": "INELIGIBLE",
+        "inu_c": "INELIGIBLE",
+        "hallym_a": "INELIGIBLE",
+        "hallym_b": "INELIGIBLE",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "INELIGIBLE",
+        "swu_b": "INELIGIBLE",
+        "inha_a": "INELIGIBLE",
+        "korea_a": "INELIGIBLE",
+        "hongik_a": "INELIGIBLE",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      }
+    }
+  }
+}

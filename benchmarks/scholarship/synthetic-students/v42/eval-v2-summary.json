@@ -1,0 +1,57 @@
+{
+ "pairs": 700,
+ "accuracy": 641,
+ "confusion": {
+  "CONDITIONAL->CONDITIONAL": 5,
+  "CONDITIONAL->NEEDS_VERIFICATION": 5,
+  "ELIGIBLE->CONDITIONAL": 1,
+  "ELIGIBLE->ELIGIBLE": 6,
+  "ELIGIBLE->NEEDS_VERIFICATION": 1,
+  "INELIGIBLE->INELIGIBLE": 621,
+  "INELIGIBLE->NEEDS_VERIFICATION": 51,
+  "NEEDS_VERIFICATION->CONDITIONAL": 1,
+  "NEEDS_VERIFICATION->NEEDS_VERIFICATION": 9
+ },
+ "false_eligible": 0,
+ "false_ineligible": 0,
+ "false_conditional": 1,
+ "eligible_hit": [
+  6,
+  8
+ ],
+ "conditional_hit": [
+  5,
+  10
+ ],
+ "freeze": "4ac2a8b1a23459cd084f240dbe48a0dfb11057aa6c775315a5b1175c52d1d2c8  catalog.py\n72524a90fe0c9636bd63f6a1d8d0bbd8ddaef0ae0610eb7c0bb58a4c12103b3d  judge.py\n09b8a6cfbd6193037608d6822d24b80ceafa757f6deacde275594dd314d3efaa  predict.py\n9de3ae98ae204f0f96d86670799ef5cc99a34d10d3321f99fc5fa72c5536c18d  prompt-full-v4.md\nf986a59ae362b9e4f2073b0e61299b2484a4c4be4c69a86e2a0969847d0db8e2  students.py\nc22626b37e447e8332ac59ceee2f3e2cd94184aa312fcdf31a1d549d9655ffb9  gold_map.py\n90374803b35927b9a052bbe0b2a905d80b45e3e74366b2b16d3c70a69cc76f26  /home/user/chiron-00b/src/chiron/full_document_review.py\n60ea4e142cf1a05b05f7adb38d5897b46ea83f6c6aacf33884dc1da0c9ad96ea  eval2_gold.py\n7b61fc65fa8af52c50447870a1fba41733405da6bf2b9ad87cd51a87e0bc4436  eval2_students.py\n4e5acc34c92af4deb09f42adfa7fef3639b0b87efb9ca06787123a439f4876f6  load_ev2.py\nfca1802cd1f7fd627a15b0e364cbcf1cc7c152c9daef8399b7bf67f22f3e06a6  ev2/tasks/task-01.txt\n09aa3bb271d666dbdc2c506be90a321f7634aa4721425d90c970f9468aeda7f9  ev2/tasks/task-02.txt\nee0b4352811864118915fc90d2e9e0a03a026f88c9509496a85bf7f240ea4634  ev2/tasks/task-03.txt\nee2863d8ee1a5ee0d173f97bba14cb5d3dbf209ff8c780b54ee26ebffddeafc2  ev2/tasks/task-04.txt\n5d20c0c5a9fc85b4be46a17128c1aea7e2aea1b6001ee0b5bb50ca461c65436e  ev2/tasks/task-05.txt\n07b5a272cc8a9fe5e32b7fb5aa283b51658df84350646c11a17bc8c1bc26c60b  ev2/tasks/task-06.txt\n6ede279673a3ba055d1840b2122de85c06b4d77644173e810ea1a568bebe6a09  ev2/tasks/task-07.txt\n7fa922eb34d7f6ecfae09b26f39a13e7afb5d9236f9ca4e06830a70f37153b1b  ev2/tasks/task-08.txt\n96f7c1baad4d9925b1137538a399bfea835331723b30310dbd4da9cc95b8bcac  ev2/tasks/task-09.txt\n15e67455f8b1928b0d2577086b2bcacff8a480e6530fdf9b41f49f0c409af795  ev2/tasks/task-10.txt\n1b98f5f9ec71c3cd2898456176f52bcf28b4e68a6d42ea28738284457ce376ff  ev2/tasks/task-11.txt\n531ecd0a6add8457ef505a12285e5c8034de0613eaec0e4663a0bd9b1d67fe57  ev2/tasks/task-12.txt\nf493529cab107ee7d43e6ebf5d19b4af7f09307500db7313ca6a24a298983a7a  ev2/tasks/task-13.txt\n4eb41403acf06c220c984ad2bfc4c1dd51aaf15e217ce6e886427a79026e61c3  ev2/tasks/task-14.txt\n102621c5d468a83c58363521d37cf80d6a4b4afc29eeae504f4b3e343325418a  /mnt/project-files/bemyagent/scholarship-gold/eval-v2/raw/w12/cases.py\na77b26f48639163776c11da2cc8af856347c2b2751c95353c7f3b17354de43b6  /mnt/project-files/bemyagent/scholarship-gold/eval-v2/raw/w13/cases.py\n",
+ "response_sha256": {
+  "ev2-mgsf-living-2026.A": "a4b9f2de0a0c1dcabc6b6a83ae3b09aafb31e6179fc4fabeb6bae17ecc662680",
+  "ev2-mgsf-living-2026.B": "7074ac0a1621353fafab317c0b0a06d3e34d38a80f25509d8feecead0d1e1e7d",
+  "ev2-yisf-excellent-2026.A": "88fc328f5f241fa1acab62c017fed2e135d4a7129ff46a5a4e7bf2595453d270",
+  "ev2-yisf-excellent-2026.B": "082aada0756762b7d41c843be85528f96b73f02f64cbe429fc915feec06ccb04",
+  "ev2-tongyeong-lowincome-2026.A": "6a4a84cdae1b0a644a36b3485ebac355f9e65809357eb89f2ee32cac29d36bad",
+  "ev2-tongyeong-lowincome-2026.B": "755a06a19d0b2dcb08c4807299f9985f79fd94f629798ccda1b3482236bdc401",
+  "ev2-insan-new-2026.A": "6f82120fc7ee62d82f2699131ce8249f45a41db34e95d0120df5f29fe5309d17",
+  "ev2-insan-new-2026.B": "17ebd5e46e77c8eb35270636bb201272663964172bd7f136224eb74858ce1c2e",
+  "ev2-nonsan-study-2026.A": "8bfbde66914a4080beb1dfab37d0355fff379eb26db2170e27f98d6bed203fea",
+  "ev2-nonsan-study-2026.B": "91617443c0fa9d8055f55e81ced716af0f60c1df2ab5ec7af5c317b864825151",
+  "ev2-dbkjk-dreamleader-2025.A": "7bb8416a2c19dd93e59ccf6f007a814b7b36692fd89f0f114f1a14887b259ea0",
+  "ev2-dbkjk-dreamleader-2025.B": "58526ab4e4e72a425df86c68d53ba01775038e65a49ae8c989900dd5b4cc7ed1",
+  "ev2-uri-excellent-2025.A": "1911c33eee80374010c5ee0903d2f24b22b7d3679b97e1bb0fe934b579f8175d",
+  "ev2-uri-excellent-2025.B": "29850982ce718055f6aa72a14695fc75bb68a9ea16cb551a97e387e59ff9152d",
+  "ev2-pnu-tuitionwork-2026-1.A": "5d976f7a5aefc429476e4830a09ce3c580893bbb822351eb51e68d5e0f3f9820",
+  "ev2-pnu-tuitionwork-2026-1.B": "5bf7d5000e7c7b9853cf0a72d82dd185ec41e975393d5592112e98a357280a84",
+  "ev2-hansung-family-2026-1.A": "a7fb73970c68fd4b339b75dab85161cd06a247924e0ba15d030cc979f37ec958",
+  "ev2-hansung-family-2026-1.B": "467fe761bffe26f4fc8ed91511139185ad2674ccbb2b67c6e62ec7fecef4430e",
+  "ev2-knu-cstutor-2026-2.A": "549759ac05dd3dc7f49fd401d8c530e682e821081736f655380a9e70cfdfa7bf",
+  "ev2-knu-cstutor-2026-2.B": "4528b14af4efca92fe899bb08888f49b41d37b04f0f8033bdd2726134d20af76",
+  "ev2-hknu-tuition-2026-1.A": "5e94150f7c50611348c29ec22c502aa492b437d855603320b2f443dcce06bb9d",
+  "ev2-hknu-tuition-2026-1.B": "7f80486c99c4387753ba34eb0f383c593195f7bf133fcd73475138b2b474e3be",
+  "ev2-dcu-oncampus2-2026-2.A": "97f48bc3e94af946de4aab0eeff8cbc79f55c5723f6458cdfa826dbb1ed81348",
+  "ev2-dcu-oncampus2-2026-2.B": "de223c3d04eddf87e1eac1e4d337af1102f3bc7f9173bedaab15858b9f79600b",
+  "ev2-nambu-family-2026-1.A": "9d6f81c7ef13b31990125494fa0f4a96dfba83c26cb4b3c78b704f35bda945e0",
+  "ev2-nambu-family-2026-1.B": "cc126de40699c93290285b3fd954f9748a57508aeb2f019352e8638a337e7323",
+  "ev2-snu-csework-2026-2.A": "802310c924fb9cb8e5b078a8a795ca693a813844bbdb086d79d32dfd8caa74f9",
+  "ev2-snu-csework-2026-2.B": "13b14a1480758d0120ba32960dea200a8319f9b70115362e503205d5668ea0ec"
+ }
+}

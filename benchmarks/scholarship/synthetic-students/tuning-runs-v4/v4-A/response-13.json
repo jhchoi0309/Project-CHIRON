@@ -1,0 +1,57 @@
+{
+ "notice_id": "tune-paju-happy-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "guardian_residence",
+      "region": "파주시",
+      "years": 1,
+      "quote": "주민등록상 부·모인 세대주(부모가 없는 경우 법정 보호자) 또는 학생이 1년 이상 파주시에 계속 거주"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 학생 본인이 공고일 현재 주민등록상 1년 이상 파주시에 계속 거주",
+      "quote": "또는 학생이 1년 이상 파주시에 계속 거주하고 있는 자로서"
+     }
+    ]
+   },
+   {
+    "kind": "check",
+    "value": "hometown_school",
+    "region": "파주시",
+    "quote": "파주시 관내 소재 학교에 재학 또는 졸업(예정)후 국내대학에 재학 중인 학생"
+   },
+   {
+    "kind": "check",
+    "value": "domestic_degree",
+    "quote": "졸업(예정)후 국내대학에 재학 중인 학생 중 분야별 선발 기준에 적합하고"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[정성] 분야별 선발 기준에 적합하고 신청제외 사유가 없을 것(세부 기준은 첨부 공고문)",
+    "quote": "분야별 선발 기준에 적합하고, 신청제외 사유가 없는 학생"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "prior_award",
+      "value": "2026년 상반기 파주시행복장학회 행복장학생",
+      "quote": "2026년 상반기 행복장학생에 선발된 학생은 제외됩니다."
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 읍면동·학교장·관련기관 추천(본인 신청 불가)",
+    "quote": "장학금 신청 본인신청 안됨 (읍면동, 학교장, 관련기관 경유하여 추천 공문 접수)"
+   }
+  ]
+ },
+ "notes": "분야별 선발 기준·신청제외 사유는 첨부 공고문에만 있어 unparsed. hometown_school은 초·중등교육법상 학교(초등 포함) 재학/졸업으로 '중·고등학교'보다 다소 넓음."
+}

@@ -1,0 +1,54 @@
+{
+ "notice_id": "tune-hwaseong-kkumdream-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "aid_bracket",
+        "value": 5,
+        "op": "lte",
+        "quote": "한국장학재단 학자금 지원구간 5구간 이내 대학생 또는 자립준비청년"
+       },
+       {
+        "kind": "check",
+        "value": "domestic_degree",
+        "quote": "한국장학재단 학자금 지원구간 5구간 이내 대학생 또는 자립준비청년"
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 자립준비청년",
+      "quote": "한국장학재단 학자금 지원구간 5구간 이내 대학생 또는 자립준비청년"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "residency_months",
+      "value": 12,
+      "op": "gte",
+      "region": "경기도 화성시",
+      "quote": "본인 또는 부모·친권자 중 1명이 주민등록상 공고일 기준 1년 이상 화성시 계속 거주"
+     },
+     {
+      "kind": "check",
+      "value": "guardian_residence",
+      "region": "화성시",
+      "years": 1,
+      "quote": "본인 또는 부모·친권자 중 1명이 주민등록상 공고일 기준 1년 이상 화성시 계속 거주"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "재단 홈페이지 직접 신청이라 소속 대학 제외. region의 '경기도'는 본문에 없음. 공고일 날짜 미기재로 as_of 없음."
+}

@@ -1,0 +1,234 @@
+{
+ "notice_id": "tune-csu-campus-2027-1",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "총신대학교",
+    "quote": "대학 게시판: 총신대학교"
+   },
+   {
+    "kind": "registered_semesters",
+    "value": 8,
+    "op": "lte",
+    "term": "2027-1",
+    "quote": "신청 대상: 2027학년도 1학기 기준 정규학기 8학기 이내인 재학생 및 복학 예정자"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "enrollment",
+      "value": "enrolled",
+      "quote": "8학기 이내인 재학생 및 복학 예정자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 복학 예정자",
+      "quote": "8학기 이내인 재학생 및 복학 예정자"
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 직전학기 실천(채플)과 기독교인성과 섬김의 리더 성적이 P",
+    "quote": "실천(채플)과 기독교인성과 섬김의 리더 성적이 P인 자"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "discipline",
+      "quote": "재학 중 징계 받은 사실이 없는 자(학사경고는 징계에 포함하지 않음)"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "national_scholarship",
+        "quote": "은혜장학금 A,B 신청자는 반드시 ‘2027학년도 1학기 국가장학금 1차’를 신청"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "check",
+          "value": "basic_livelihood",
+          "quote": "은혜장학금A 국가장학금 신청자 중 기초생활수급자, 차상위계층"
+         },
+         {
+          "kind": "check",
+          "value": "near_poor",
+          "quote": "은혜장학금A 국가장학금 신청자 중 기초생활수급자, 차상위계층"
+         },
+         {
+          "kind": "multichild",
+          "value": true,
+          "quote": "은혜장학금B 국가장학금 신청자 중 다자녀, 다문화, 한부모가정, 보호자 건강보험료 월 납부 7만원 미만"
+         },
+         {
+          "kind": "check",
+          "value": "multicultural",
+          "quote": "은혜장학금B 국가장학금 신청자 중 다자녀, 다문화, 한부모가정, 보호자 건강보험료 월 납부 7만원 미만"
+         },
+         {
+          "kind": "check",
+          "value": "single_parent",
+          "quote": "은혜장학금B 국가장학금 신청자 중 다자녀, 다문화, 한부모가정, 보호자 건강보험료 월 납부 7만원 미만"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 보호자 건강보험료 월 납부 7만원 미만",
+          "quote": "은혜장학금B 국가장학금 신청자 중 다자녀, 다문화, 한부모가정, 보호자 건강보험료 월 납부 7만원 미만"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "year_in",
+            "value": [
+             1,
+             2,
+             3
+            ],
+            "quote": "1~3학년 이수 학점 17학점 이상, 4학년 이수학점 12학점 이상인 자"
+           },
+           {
+            "kind": "credits",
+            "value": 17,
+            "period": "previous_term",
+            "op": "gte",
+            "quote": "1~3학년 이수 학점 17학점 이상"
+           }
+          ]
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "year_in",
+            "value": [
+             4
+            ],
+            "quote": "4학년 이수학점 12학점 이상인 자"
+           },
+           {
+            "kind": "credits",
+            "value": 12,
+            "period": "previous_term",
+            "op": "gte",
+            "quote": "4학년 이수학점 12학점 이상인 자"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "operator": "not",
+        "conditions": [
+         {
+          "kind": "check",
+          "value": "f_grade",
+          "quote": "미취득학점(F)이 없는 자 (단, 은혜, 교역자자녀, 사랑장학금 예외)"
+         }
+        ]
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "gpa",
+            "value": "2.5",
+            "period": "previous_term",
+            "op": "gte",
+            "term": "2026-2",
+            "quote": "장학금 수혜 직전 학기 평점평균이 2.5 이상인 자 *2026학년도 2학기 성적 확정 후 일괄 심사"
+           },
+           {
+            "operator": "any",
+            "conditions": [
+             {
+              "kind": "unparsed",
+              "value": "[본인확인] 2026-2학기(9-12월) 중 40시간 이상 또는 2026년 6~8월(하계방학) 중 80시간 이상 봉사",
+              "quote": "2026-2학기 9-12월(학기) 중 40시간 이상 또는 ‘2026년 6~8월(하계방학기간) 중 80시간 이상 봉사자만 신청가능"
+             },
+             {
+              "kind": "check",
+              "value": "sibling_same_school",
+              "quote": "가족우대장학금 | 본교 학부 2명 이상 가족 재학"
+             },
+             {
+              "operator": "all",
+              "conditions": [
+               {
+                "kind": "unparsed",
+                "value": "[본인확인] 보훈·북한이탈주민장학금 신규 신청자",
+                "quote": "보훈장학금 | 국가유공자 본인 및 자녀(신규자만 신청)"
+               },
+               {
+                "operator": "any",
+                "conditions": [
+                 {
+                  "kind": "check",
+                  "value": "national_merit",
+                  "quote": "보훈장학금 | 국가유공자 본인 및 자녀(신규자만 신청)"
+                 },
+                 {
+                  "kind": "check",
+                  "value": "north_korean",
+                  "quote": "북한이탈주민장학금 | 북한이탈주민(신규자만 신청)"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 외국 국적 학생(외국인장학금 신규자만 신청)",
+          "quote": "외국인장학금(교외장학금) 외국 국적의 학생 *신규자만 신청"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 본 교단 소속 선교사 자녀 또는 미자립 농어촌 개척교회 교역자 자녀",
+      "quote": "[본 교단 소속] 선교사 자녀, 미자립 농어촌 개척교회 교역자 자녀"
+     },
+     {
+      "kind": "check",
+      "value": "disability",
+      "quote": "사랑장학금 장애인으로 등록된 학생 *매학기 신청자만 지급"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "은혜A·B는 국가장학금 신청 공통이라 하나로 묶음. 외국인장학금은 평점 예외지만 이수학점·F 기준 적용으로 해석. 봉사 기간 조건은 unparsed."
+}

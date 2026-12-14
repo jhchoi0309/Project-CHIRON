@@ -1,0 +1,205 @@
+{
+ "notice_id": "tune-ganghwa-tuition-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "aid_bracket",
+      "value": 8,
+      "op": "lte",
+      "quote": "강화군 출신 대학생(소득분위 1~8구간)"
+     },
+     {
+      "kind": "multichild",
+      "value": true,
+      "quote": "다자녀가정 소득기준 미적용"
+     },
+     {
+      "kind": "check",
+      "value": "basic_livelihood",
+      "quote": "수급자 및 차상위계층 대학생 | 복지대상"
+     },
+     {
+      "kind": "check",
+      "value": "near_poor",
+      "quote": "수급자 및 차상위계층 대학생 | 복지대상"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "residency_months",
+      "value": 36,
+      "op": "gte",
+      "region": "인천광역시 강화군",
+      "quote": "공고일기준 3년 이상 계속하여 강화군에 주민등록이 되어 있거나"
+     },
+     {
+      "kind": "check",
+      "value": "hometown_school",
+      "region": "강화군",
+      "quote": "강화군 내 중학교 또는 고등학교 3년 재학 후 졸업한 사람"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "guardian_residence",
+      "region": "강화군",
+      "years": 3,
+      "quote": "(보호자) 공고일 기준 3년 이상 계속하여 강화군에 주민등록이 되어있거나"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 보호자가 현재 강화군에 주민등록되어 있고 과거 합산 10년 이상 주민등록",
+      "quote": "현재 군에 주민등록이 되어 있고 과거 합산 10년 이상 주민등록이 되어 있었던 사람"
+     }
+    ]
+   },
+   {
+    "kind": "age",
+    "value": 30,
+    "op": "lt",
+    "as_of": "2026-01-01",
+    "quote": "만 30세 미만 대학생(2026년도 1월 1일 기준)"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "외국대학 및 대학원 제외"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 고등교육법 제2조 학교, 평생교육법상 전공대학·평생교육시설, 기능대학 학위과정 재학(외국대학 제외)",
+    "quote": "「고등교육법」제2조에 따른 학교"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "freshman",
+      "quote": "첫 학기에 한해 성적기준 미적용"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "entry_type",
+          "value": "transfer",
+          "quote": "신입생, 편입생, 재입학생"
+         },
+         {
+          "kind": "entry_type",
+          "value": "readmitted",
+          "quote": "신입생, 편입생, 재입학생"
+         }
+        ]
+       },
+       {
+        "kind": "unparsed",
+        "value": "[본인확인] 편입·재입학 후 첫 학기",
+        "quote": "첫 학기에 한해 성적기준 미적용"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "credits",
+        "value": 12,
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "직전학기 12학점 이상 이수하여 100분위 성적 60점 이상취득"
+       },
+       {
+        "kind": "percentile",
+        "value": "60",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "직전학기 12학점 이상 이수하여 100분위 성적 60점 이상취득"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "graduating",
+        "quote": "졸업예정자 중 12학점 미만 이수자에 한하여 성적 60점 이상 취득 시"
+       },
+       {
+        "kind": "percentile",
+        "value": "60",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "졸업예정자 중 12학점 미만 이수자에 한하여 성적 60점 이상 취득 시"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "check",
+          "value": "basic_livelihood",
+          "quote": "「국민기초생활 보장법」에 따른 수급권자, 차상위계층"
+         },
+         {
+          "kind": "check",
+          "value": "near_poor",
+          "quote": "「국민기초생활 보장법」에 따른 수급권자, 차상위계층"
+         }
+        ]
+       },
+       {
+        "kind": "percentile",
+        "value": "50",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "100분위 성적 50점"
+       }
+      ]
+     },
+     {
+      "kind": "check",
+      "value": "disability",
+      "quote": "「장애인복지법」에 따른 장애인"
+     }
+    ]
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 강화군 등록금 지원 누적 횟수가 소속 학과 정규학기 수 이내",
+    "quote": "소속 학과 정규학기 수에 한함(최대 8회)"
+   },
+   {
+    "operator": "not",
+    "conditions": [
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 지원일 기준 강화군에 주민등록이 되어 있지 않음",
+      "quote": "지원일 기준 강화군에 주민등록이 되어 있지 않은 경우"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "강화군 직접 접수라 소속 대학 조건 제외. region의 '인천광역시'는 본문에 없음(강화군만 명시). 수급자 50점 기준에 12학점 요건 적용 여부 불명."
+}

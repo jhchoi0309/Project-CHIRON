@@ -1,0 +1,66 @@
+{
+ "notice_id": "tune-seoulfuture-chungchun-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "citizenship",
+    "value": "KR",
+    "quote": "- 대한민국 국적자이며, 서울 소재 4년제 대학"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 서울 소재 4년제 대학·전문(전공)대학 재학",
+    "quote": "서울 소재 4년제 대학·전문(전공)대학의 정규학기 학부 신입생"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "대학·전문(전공)대학의 정규학기 학부 신입생"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "(입학년도 고교 졸업자로, 대학교 1학년 1학기 재학생)"
+   },
+   {
+    "kind": "check",
+    "value": "freshman",
+    "quote": "(입학년도 고교 졸업자로, 대학교 1학년 1학기 재학생)"
+   },
+   {
+    "kind": "year_in",
+    "value": [
+     1
+    ],
+    "quote": "(입학년도 고교 졸업자로, 대학교 1학년 1학기 재학생)"
+   },
+   {
+    "kind": "unparsed",
+    "value": "[본인확인] 입학년도 고교 졸업자",
+    "quote": "(입학년도 고교 졸업자로, 대학교 1학년 1학기 재학생)"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "basic_livelihood",
+      "quote": "- 기초생활수급자, 법정차상위계층, 복지시설 거주(이력)자 중 하나에 해당하는 자"
+     },
+     {
+      "kind": "check",
+      "value": "near_poor",
+      "quote": "- 기초생활수급자, 법정차상위계층, 복지시설 거주(이력)자 중 하나에 해당하는 자"
+     },
+     {
+      "kind": "check",
+      "value": "welfare_facility",
+      "quote": "- 기초생활수급자, 법정차상위계층, 복지시설 거주(이력)자 중 하나에 해당하는 자"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": ""
+}

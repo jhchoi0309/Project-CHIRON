@@ -1,0 +1,612 @@
+{
+  "partition": "tuning",
+  "manifest_sha256": "93f1c160a3830c2f1ab28642fcdcb686af23d1691b07b82fd974abf1daf0c7ba",
+  "inputs_sha256": "3ddb10566114c57be991c7cf4757fea4cabbda660ef4a65bdf8ccf44c3283cd6",
+  "profiles_sha256": "8877738ebd8ba0b5b8b5b6880daf0a57a7b54e11edebf6747570105f8a742730",
+  "policy": "off",
+  "capture_necessity": false,
+  "extraction": "chiron.scoped-relations/1",
+  "schema": "chiron.research-tuning-predictions/1",
+  "product": {
+    "commit": "00b2822cbf606b69bf26512d8897e0136d76e9c3",
+    "source_tree": "1d7ef5c558c51de39b4e36e4f6f5419a8562c38f",
+    "source_dirty": false,
+    "driver_sha256": "d9ec8326b8eefd7091cdd52b59e4214b408e6d22bd28c6a85f9361646071780a",
+    "protocol_sha256": "7825a6af1b6671adcc7795bc7e34c4e54fdf35d57b5fdc850d7158fe7e02b1ab",
+    "scorer_sha256": "232e5a5e307c63ef93d36941f280be7638815f6503eeddbbe0c52d16042de052"
+  },
+  "model_calls": 0,
+  "failures": {},
+  "records": {
+    "tune-csu-campus-2027-1": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-dongjin-chem-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "EVIDENCE_CONFLICT"
+      ]
+    },
+    "tune-ganghwa-tuition-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-hallym-campus-2027-1": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "EVIDENCE_CONFLICT",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-hallym-rotary-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "INELIGIBLE",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "INELIGIBLE",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-hallym-work-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "EVIDENCE_CONFLICT"
+      ]
+    },
+    "tune-hanshin-grad-2027-1": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-hwaseong-kkumdream-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-inha-ilju-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": []
+    },
+    "tune-inje-lowincome-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-konkuk-daelimsuam-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-korea-kubs-ta-2026-1": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "EVIDENCE_CONFLICT",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-paju-happy-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-pknu-special-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-ponychung-housing-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-seoulfuture-chungchun-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": []
+    },
+    "tune-snu-sungryun-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-tu-gradschol-2025-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "CROSS_DOCUMENT_SCOPE_UNRESOLVED",
+        "MISSING_ATTACHMENT"
+      ]
+    },
+    "tune-uljin-univ-2026": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "INVALID_EVIDENCE"
+      ],
+      "relation_nodes": [],
+      "warnings": [
+        "DETAIL_IDENTITY_UNCONFIRMED"
+      ]
+    },
+    "tune-yonsei-bkeng-2026-2": {
+      "relation_status": "NEEDS_VERIFICATION",
+      "applicant_group": null,
+      "expression": null,
+      "exceptions": [],
+      "decisions": {
+        "inu_a": "NEEDS_VERIFICATION",
+        "inu_b": "NEEDS_VERIFICATION",
+        "inu_c": "NEEDS_VERIFICATION",
+        "hallym_a": "NEEDS_VERIFICATION",
+        "hallym_b": "NEEDS_VERIFICATION",
+        "hallym_c": "NEEDS_VERIFICATION",
+        "swu_a": "NEEDS_VERIFICATION",
+        "swu_b": "NEEDS_VERIFICATION",
+        "inha_a": "NEEDS_VERIFICATION",
+        "korea_a": "NEEDS_VERIFICATION",
+        "hongik_a": "NEEDS_VERIFICATION",
+        "grad_a": "NEEDS_VERIFICATION",
+        "unknown": "NEEDS_VERIFICATION"
+      },
+      "proof_policies": {},
+      "relation_blockers": [
+        "FULL_PLAINTEXT_AND_TITLE_REQUIRED"
+      ],
+      "relation_nodes": [],
+      "warnings": []
+    }
+  }
+}

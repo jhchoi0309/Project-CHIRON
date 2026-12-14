@@ -1,0 +1,39 @@
+{
+ "notice_id": "tune-hallym-rotary-2026",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "한림대학교",
+    "quote": "대학 게시판: 한림대학교"
+   },
+   {
+    "kind": "enrollment",
+    "value": "enrolled",
+    "quote": "2026년 1월부터 신청기간까지의 봉사시간을 증빙할 수 있는 재학생"
+   },
+   {
+    "kind": "credits",
+    "value": 12,
+    "period": "previous_term",
+    "op": "gte",
+    "quote": "직전학기 취득학점 12학점 이상 및 평점평균 2.60 이상"
+   },
+   {
+    "kind": "gpa",
+    "value": "2.60",
+    "period": "previous_term",
+    "op": "gte",
+    "quote": "직전학기 취득학점 12학점 이상 및 평점평균 2.60 이상"
+   },
+   {
+    "kind": "check",
+    "value": "volunteer_hours",
+    "hours": 1,
+    "quote": "2026년 1월부터 신청기간까지의 봉사시간을 증빙할 수 있는 재학생"
+   }
+  ]
+ },
+ "notes": "학생지원팀 방문 제출·학교 선발이라 소속 대학 포함. 지도교수 추천서는 제출 서류로 보고 제외."
+}

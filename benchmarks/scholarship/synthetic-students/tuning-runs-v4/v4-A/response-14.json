@@ -1,0 +1,230 @@
+{
+ "notice_id": "tune-pknu-special-2026-2",
+ "rule": {
+  "operator": "all",
+  "conditions": [
+   {
+    "kind": "institution_name",
+    "value": "국립부경대학교",
+    "quote": "대학 게시판: 국립부경대학교"
+   },
+   {
+    "kind": "education_level",
+    "value": "undergraduate",
+    "quote": "특별장학금 신청자격 및 제출서류 (학부)"
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "check",
+      "value": "within_regular_terms",
+      "quote": "※ 교내장학 자격요건 : 수업연한 이내자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 국가유공자 본인(성적 및 수업연한 제한 없음)",
+      "quote": "(국가유공자 본인은 성적 및 수업연한 제한 없음)"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "kind": "credits",
+      "value": 12,
+      "period": "previous_term",
+      "op": "gte",
+      "quote": "직전학기 12학점 이상 취득자"
+     },
+     {
+      "kind": "unparsed",
+      "value": "[본인확인] 7학기(건축학전공 9학기 이상) 이수자는 이수학점 제한 제외",
+      "quote": "단, 7학기(건축학전공 9학기 이상) 이수자는 이수학점 제한 제외"
+     },
+     {
+      "kind": "check",
+      "value": "national_merit",
+      "quote": "직전학기 평점평균 1.6이상(학점 제한없음)"
+     }
+    ]
+   },
+   {
+    "operator": "any",
+    "conditions": [
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "gpa",
+        "value": "1.75",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "직전학기 평점평균 1.75이상"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "operator": "any",
+            "conditions": [
+             {
+              "kind": "check",
+              "value": "basic_livelihood",
+              "quote": "기초생활수급자 증명서 1부 (본인 명의)"
+             },
+             {
+              "kind": "check",
+              "value": "near_poor",
+              "quote": "‘차상위계층’ 확인 가능한 증빙서류*1부"
+             }
+            ]
+           },
+           {
+            "operator": "not",
+            "conditions": [
+             {
+              "kind": "check",
+              "value": "national_scholarship",
+              "quote": "※ 국가장학금 수혜 예정자는 신청 불가"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "check",
+            "value": "welfare_facility",
+            "quote": "백경사다리 장학금(아동복지시설 출신자)"
+           },
+           {
+            "operator": "not",
+            "conditions": [
+             {
+              "kind": "check",
+              "value": "adopted",
+              "quote": "※ 입양된 학생은 제외"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "unparsed",
+      "value": "[정성] 장학사정관 추천: 긴급한 경제사정의 변화 발생 등, 학생복지과 사전 협의 필요",
+      "quote": "긴급한 경제사정의 변화 발생 등 관련 증빙서류 / ※ 학생복지과 사전 협의 필요"
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "gpa",
+        "value": "1.6",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "특수교육대상(장애인) 장학금** | - 직전학기 평점평균 1.6이상"
+       },
+       {
+        "kind": "check",
+        "value": "disability",
+        "quote": "「장애인복지법」에 따른 장애인증명서 또는 장애인복지카드 사본"
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "gpa",
+        "value": "2.5",
+        "period": "previous_term",
+        "op": "gte",
+        "quote": "가족 장학금 | - 직전학기 평점평균 2.5이상"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "operator": "all",
+          "conditions": [
+           {
+            "kind": "check",
+            "value": "sibling_same_school",
+            "quote": "해당학기 가족이 우리대학에 재적(학사학위취득유예자 제외) 중인"
+           },
+           {
+            "kind": "unparsed",
+            "value": "[본인확인] 2026학년도 신(편)입생",
+            "quote": "재적(학사학위취득유예자 제외) 중인 2026학년도 신(편)입생"
+           }
+          ]
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 국가고시 1차 또는 최종 합격(우리대학 입학(편입) 후 응시한 시험만 인정)",
+          "quote": "1차 및 최종합격 증명서 1부. / ※우리대학 입학(편입) 후 응시한 시험성적만 인정"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 학·군 제휴협정 위탁 전형 입학자",
+          "quote": "학·군 제휴협정 위탁 전형 입학자"
+         },
+         {
+          "kind": "check",
+          "value": "volunteer_hours",
+          "hours": 80,
+          "quote": "직전학기 기간 중 80시간 이상 활동자"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "operator": "all",
+      "conditions": [
+       {
+        "kind": "check",
+        "value": "national_merit",
+        "quote": "국가유공자 및 자녀 장학금 | <신규자만 신청>"
+       },
+       {
+        "operator": "any",
+        "conditions": [
+         {
+          "kind": "gpa",
+          "value": "1.6",
+          "period": "previous_term",
+          "op": "gte",
+          "quote": "직전학기 평점평균 1.6이상(학점 제한없음)"
+         },
+         {
+          "kind": "unparsed",
+          "value": "[본인확인] 국가유공자 본인(성적 제한 없음)",
+          "quote": "(국가유공자 본인은 성적 및 수업연한 제한 없음)"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "kind": "check",
+      "value": "north_korean",
+      "quote": "북한 이탈주민 지원 장학금 | <신규자만 신청>"
+     }
+    ]
+   }
+  ]
+ },
+ "notes": "국가유공자 본인의 성적·수업연한 면제, '학점 제한없음'을 예외로 any 처리. '신규자만 신청'은 기존 수혜자 자동 계속 수혜라는 절차여서 자격에서 뺌. 가족 장학금의 '2026학년도 신(편)입생'은 2학기 공고라 freshman(이번 학기 첫 학기)과 달라 unparsed."
+}
