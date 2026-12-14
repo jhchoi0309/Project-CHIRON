@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "system": "Darwin",
+  "release": "27.2.0",
+  "architecture": "arm64",
+  "python": "3.14.7",
+  "candidate": {
+    "git_commit": "62062038a02935b286f818dc782a4ee5d37a6152",
+    "verified_files": 211,
+    "zip_sha256": "aeb8fd4b124abd56d89487efeb09df397ef399565acf1b0fd45d1c7ec1d1ca4e",
+    "distribution": "public-synthetic"
+  },
+  "baseline": {
+    "git_commit": "2d0d301e5824c28f29a71bdca9a28aa5c5d37fca",
+    "verified_files": 195,
+    "zip_sha256": "48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4",
+    "distribution": "public-synthetic"
+  },
+  "candidate_version": "0.4.2",
+  "candidate_wheel_sha256": "1135a99009f1dbbc2d958c3d29572f4da1f32bd604aaf9543bca33edfd26ba01",
+  "baseline_wheel_sha256": "6b6d82d637f80444c701875617593ef0f23b4516f97a48e70681794462bebb05",
+  "mcp_wheelhouse_lock_sha256": "0d685b10ea2db91581fcfc933f0d6a539201fb31f4fda4ba7e043c7ce52c4255",
+  "installation_offline": true,
+  "public_stdio": {
+    "fresh": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "same_notice_after_reconnect": true,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1
+    },
+    "baseline": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "same_notice_after_reconnect": true,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1
+    },
+    "upgrade": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "same_notice_after_reconnect": true,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1
+    },
+    "rollback": {
+      "protocol_version": "2025-11-25",
+      "called_tools": [
+        "get_coverage",
+        "get_opportunity",
+        "get_opportunity_evidence",
+        "get_opportunity_history",
+        "get_source_status",
+        "list_sources",
+        "search_opportunities"
+      ],
+      "initialized_sessions": 2,
+      "same_notice_after_reconnect": true,
+      "unicode_query": "장학",
+      "unicode_matches_in_first_page": 1
+    }
+  },
+  "installed_product_origin_checks": 3,
+  "old_schema": 7,
+  "new_schema": 9,
+  "unchanged_private_tables": 17,
+  "pre_migration_backup_verified": true,
+  "private_db_untouched_by_installer": true,
+  "scope_checks": {
+    "existing_permissions": {
+      "profile": true,
+      "portfolio": true,
+      "work_state": true,
+      "read_only_write_denied": true,
+      "writer_write_allowed": true
+    },
+    "writer_before": [],
+    "writer_after": [
+      "assess_opportunity_readiness",
+      "find_opportunities_by_readiness",
+      "list_qualification_records",
+      "record_qualification",
+      "update_opportunity_requirement"
+    ],
+    "reader_after": []
+  },
+  "permission_type": "POSIX",
+  "unchanged_permissions": 5,
+  "unchanged_token_files": 3,
+  "fresh_private_db_absent": true,
+  "public_history_preserved": true,
+  "rollback_refused_after_migration": true,
+  "restored_original_tables_and_rows": true,
+  "rolled_back_version": "0.4.0",
+  "registration_restored": true
+}

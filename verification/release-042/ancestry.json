@@ -1,0 +1,207 @@
+[
+  {
+    "branch": "bemyagent-v033",
+    "sha": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "bemyagent-v033-build6",
+    "sha": "e6a48b227df16b93f5892abd42eb8cc33a271068",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "bemyagent-v033-linux-check",
+    "sha": "0b8b5e71dec33d455c80518f79b5730a54c5eba0",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "bemyagent-v040-candidate",
+    "sha": "1b3b231a60cdc230d47aac155d296153e819891f",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-progress-20261208",
+    "sha": "0019d0b4b8bac994a1b0bd6d07936c19de19ddc5",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v040-build3",
+    "sha": "fb121faf5df2a1585300369efe80697529b8ae76",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v040-build3-transport",
+    "sha": "79d680d69427768a7dca20ff53b64e0363375ce2",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v040-build4",
+    "sha": "5d642cb6d780acd17232ed3fbd76f58a7cb99f76",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v040-secure-boundaries",
+    "sha": "96dc7a19bad6c5801576849b71a7d39fcf3cb1a1",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-catalog-provenance",
+    "sha": "114cbbf20b253539aa738d7e9b0de5015d56a3ce",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-contest1",
+    "sha": "57425f89c680724bdf090418534be5626bdc0b44",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-contest2",
+    "sha": "95dc1051d7b9ee019ffbc769f216d2bd8590f4a6",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-contest3",
+    "sha": "5840621308075b8cace9e92b5d7d44dd462ca8bc",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-runtime-audit",
+    "sha": "7a41536b11807fcc624494bdf403e2bdd814ad30",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner-compat1",
+    "sha": "3e1078e534114b7b1580f88c77d293d27f7cc267",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner-compat2",
+    "sha": "db6f4589c94a4fd89ab29e02e9f3aa29df5334ea",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner-seven",
+    "sha": "865327475e6ec0096af091e4cc65f58e28f29590",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner-seven-provenance",
+    "sha": "ae0acd18f44aa32a22c25e6846ded84e56808216",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner1",
+    "sha": "cba40c6308772965ee523b0ae2e93aa334386304",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "competition/bemyagent-v042-scanner2",
+    "sha": "42aa7582a8872e36b958ea8b5da74006abc715ab",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "deploy/be-my-agent-v0.3.3",
+    "sha": "548d1d8714ce82f8a4a33366ee9398d7dd312b8c",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "develop/040-workflow-intelligence",
+    "sha": "32b8057415db9c0d3b3cf25b1d9f4aee2cd8340c",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "develop/application-copilot-040",
+    "sha": "30b1371c52dca39a6773e8e7c7378961da0f3ae8",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "develop/be-my-agent-v040",
+    "sha": "c6d3681439c8ddf7b1762bd37b584729e991f133",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "develop/persistent-eligibility-profile",
+    "sha": "a2a56dbdf054241dadaabe4a5c6e76b6b5af1402",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "develop/qualification-readiness-validation",
+    "sha": "0e896a53d349bd1dcbc68b49e93d2b1ff63fea1b",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "docs/20261205-team-handoff",
+    "sha": "84d35e8674572c4dac5a3b3159cbeaa493a28b92",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "docs/branch-state-20261202",
+    "sha": "a4554b8c34a7a0c65fb652597346c057a6b2a74b",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "fix/document-review-and-qualification-time",
+    "sha": "4052e1a6554cc8826c8060cfa8273b39bbc4b47c",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "integrate/contest-history-dec04",
+    "sha": "61298fe6b84706f984e97aba77e719b9db7be6f7",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "recovery/transport-c53255f",
+    "sha": "4759f447198ca73d580ddaf58bad8a2681d0cce2",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "recovery/v041rc1-verified-20261205",
+    "sha": "cb2eaf99782adb8b9c81683fc79c110afe4bfa22",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "release/040-public-alpha-final",
+    "sha": "77006cbc37b6302b40cf3111bc9eaef018da322e",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "release/040-publication",
+    "sha": "8a7048860ac09ac3fe301361d5f5df304b6965c3",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "release/041-final-distribution",
+    "sha": "ed22e423760264569dc7e69233be02c3f72f594b",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "release/public-042-20261214",
+    "sha": "62062038a02935b286f818dc782a4ee5d37a6152",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "release/public-alpha-033",
+    "sha": "e2150661f7e24d6f969bff772c66c4f1bf302d91",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "research/eligibility-generalization-20261205",
+    "sha": "ab2197ccaf51f7dea4bd27de775e87974cba8415",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "research/semantic-evidence-042",
+    "sha": "4bc70db91380a4cbe0179b8e16d0d06a534863a7",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "verification/041-final-distribution",
+    "sha": "21ef20acd542501b777ca6b12d531ffffb5cf105",
+    "commits_outside_main": 0
+  },
+  {
+    "branch": "verification/public-alpha-033",
+    "sha": "89c351d767d9d41744c0c4c091698cf8133410c0",
+    "commits_outside_main": 0
+  }
+]

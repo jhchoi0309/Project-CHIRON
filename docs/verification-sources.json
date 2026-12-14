@@ -2,7 +2,7 @@
   "release_target": "v0.4.2",
   "evidence": "verification/v031",
   "development_deadline_evidence": "verification/v030rc4",
-  "publication": "verification/copilot-040/public-release/github-publication.json",
+  "publication": "verification/release-042/github-publication.json",
   "engine_audit": "docs/modules/public-alpha-engine-audit.md",
   "engine_entry_points": {
     "M01": "src/chiron/collectors/discovery.py:discover_boards",
