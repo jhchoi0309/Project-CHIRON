@@ -1,5 +1,5 @@
 {
-  "release_target": "v0.4.0",
+  "release_target": "v0.4.2",
   "evidence": "verification/v031",
   "development_deadline_evidence": "verification/v030rc4",
   "publication": "verification/copilot-040/public-release/github-publication.json",

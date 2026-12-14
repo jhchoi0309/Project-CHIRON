@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "chiron",
   "displayName": "PROJECT CHIRON",
-  "version": "0.4.2-dev.0",
+  "version": "0.4.2",
   "description": "Search locally stored career opportunities and check their sources and collection coverage.",
   "author": {
     "name": "PROJECT CHIRON"

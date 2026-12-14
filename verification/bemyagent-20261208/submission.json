@@ -1,0 +1,34 @@
+{
+  "date_kst": "2026-12-08",
+  "deadline_kst": "2026-12-11T15:00:00+09:00",
+  "agent_version": "0.3.3-planb.1",
+  "mcp_version": "0.3.3-build.5",
+  "required_saved": 1,
+  "required_total": 3,
+  "submission_complete": false,
+  "missing_required": [
+    "demo_video_url",
+    "production_agent_endpoint"
+  ],
+  "verification_method": "Team submission page after reload. SHA-256 values computed on local upload inputs.",
+  "files": [
+    {
+      "item": "proposal",
+      "required": true,
+      "filename": "CHIRON_0075_PROPOSAL_B.pdf",
+      "bytes": 153604,
+      "pages": 3,
+      "sha256": "ae2937087f2ec188717bb57c458c01425d99c62d0585935c847e624715a70106",
+      "listed_after_reload": true
+    },
+    {
+      "item": "rights_and_improvements",
+      "required": false,
+      "filename": "CHIRON_PLAN_B_RIGHTS_AND_IMPROVEMENTS_KO.pdf",
+      "bytes": 86512,
+      "pages": 2,
+      "sha256": "7116ee32bf7436737b0db092bd0d872e8919968dcd1f38184633c22ee66ade04",
+      "listed_after_reload": true
+    }
+  ]
+}

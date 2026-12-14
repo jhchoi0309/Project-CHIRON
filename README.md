@@ -1,20 +1,12 @@
 # PROJECT CHIRON
 
-**v0.4.0 Public Alpha | Local-first Career Intelligence**
-
-[v0.4.2.dev0 개발판](docs/RELEASE-0.4.2.dev0.md)은 자격 기록의 판정 시각과 공고 본문 검토 경로를 시험하는 버전입니다. 기본 설치 대상은 공개판 v0.4.0입니다.
-
-개발판에서 모델이 공고의 자격 조건을 제안하고 원문과 대조하는 실험을 했습니다. 튜닝 260쌍의 판정은 그대로였습니다. 검토 중인 조건을 근거로 자동 탈락시키지 않습니다. [실험 결과와 한계](verification/semantic-042/README.md)
-
-v0.4.1rc2는 운영체제별 설치와 복원 수정을 반영한 출시 후보입니다. 일반 설치와 업데이트는 공개판 v0.4.0을 사용합니다. [후보 설치와 복원](docs/RELEASE-0.4.1rc2.md)
-
-제품 개발과 팀 협업의 기준 브랜치는 `main`입니다. 장학 자격의 실험용 거절 정책은 기본 설정에서 꺼져 있습니다. 공모전용 `bemyagent-v040-candidate`는 동결 상태입니다. [개발 현황](docs/CURRENT_STATE.md), [12월 6일 팀 인수인계](docs/handoffs/2026-12-06-eligibility.md)
+**v0.4.2 Public Alpha | Local-first Career Intelligence**
 
 PROJECT CHIRON(Autonomous Career Intelligence System)은 대학생과 취업 준비생이 공고의 공식 근거를 확인하고 지원을 준비하는 개인용 AI 도구입니다. 승인한 AI 클라이언트에서 같은 로컬 커리어 메모리를 이어 쓸 수 있습니다. 첫 사용 사례는 장학금, 생활비 지원, 교내 근로의 자격 확인입니다.
 
-공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.4.0.md)
+공개 설치본에는 연결을 시험할 합성 공고 한 건이 들어 있습니다. 실제 지원 기회를 찾으려면 공식 게시판을 갱신한 뒤 조회 시각, 원문과 확인하지 못한 조건을 함께 보세요. [알파 릴리스와 검증 한계](docs/RELEASE-0.4.2.md)
 
-개발 소스에서는 “지금 지원할 수 있는 장학금을 찾아 줘”라고 요청하면 공식 접수 기간과 내 필수 자격이 함께 확인된 공고를 찾습니다. 학과 추천처럼 준비할 조건이 남았다면 “조건부로 지원 가능한 공고를 보여 줘”라고 요청하세요. [개발판 자격 준비 사용법](docs/QUALIFICATION-READINESS.md)
+개인 자격 기록 조회를 허용한 로컬 AI에 “지금 지원할 수 있는 장학금을 찾아 줘”라고 요청하면 공식 접수 기간과 내 필수 자격이 함께 확인된 공고를 찾습니다. 학과 추천처럼 준비할 조건이 남았다면 “조건부로 지원 가능한 공고를 보여 줘”라고 요청하세요. [자격 기록과 지원 준비](docs/QUALIFICATION-READINESS.md)
 
 ## 기업별 지원 서류 준비하기
 
@@ -32,11 +24,11 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘. 정상 작동 여부까지 확인해 줘.
 ```
 
-이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.4.0으로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.4.0` 태그로 지정합니다. GitHub에서 Public Alpha는 Pre-release로 표시합니다. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
+이미 설치한 경우에는 같은 링크와 함께 “CHIRON을 v0.4.2로 업데이트하고 기존 개인 데이터와 설정을 보존해 줘”라고 요청하세요. 배포 버전은 GitHub의 `v0.4.2` 태그로 지정합니다. [릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2)에서 `project-chiron-v0.4.2.zip`을 확인하세요. [업데이트와 복구](docs/UPDATE-AND-UNINSTALL.md)
 
 **English:** “Install the CHIRON skill and MCP from this repository. Configure it for my current AI client and verify that it works.” [English installation](docs/installation/EN.md)
 
-에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공식 다운로드](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0), [공개 알파 안내](docs/RELEASE-0.4.0.md), [설치 절차](docs/AGENT-INSTALL.md)
+에이전트는 설치할 버전과 현재 앱을 확인하고 그 앱에 필요한 설정을 보여 줍니다. 설치가 끝나면 한글로 장학 공고를 검색하고 같은 공고의 상세와 근거를 확인합니다. 앱에서 재시작이나 로컬 도구 사용 승인을 요청할 수 있습니다. 에이전트는 공식 GitHub Releases에서 해당 버전의 설치 ZIP을 받아 검증합니다. 오프라인에서는 별도로 받은 공개용 ZIP과 SHA-256으로 시작할 수 있습니다. 전체 공고 표본을 포함한 개발 검증 키트는 따로 관리합니다. [공개 알파 안내](docs/RELEASE-0.4.2.md), [설치 절차](docs/AGENT-INSTALL.md)
 
 | 사용 환경 | 연결 경로 |
 | --- | --- |
@@ -61,15 +53,17 @@ Windows, macOS, Linux용 진입점을 제공합니다. 실기 검증 결과는 �
 
 ## 공모전용 Docker 이미지
 
-v0.4.0 빌더 후보는 `deploy/be-my-agent/Dockerfile.v040`으로 공개 wheel을 설치합니다. 합성 포트폴리오로 두 직무의 지원 초안과 검토 결과를 제공합니다. 루트 Dockerfile은 기존 v0.3.3 복원에 사용합니다. [빌더 후보와 운영 검증 상태](docs/BUILDER.md)
+공모전용 이미지는 고정된 공고와 합성 자료로 동작합니다. 개인 컴퓨터에 CHIRON을 설치할 때는 위의 공개 ZIP을 사용하세요. [공모전 후보와 운영 검증 상태](docs/BUILDER.md)
 
 이전 공개판 v0.3.3은 장학금 자격 판정에서 정정된 조건을 반영하고, 게시판 수집 규칙을 복구한 뒤 마감 근거가 사라졌는지 다시 확인합니다. 지원서를 준비할 때에는 문항의 주제와 경험을 대조하고, 지원금 조합은 지급일과 참석 일정까지 고려합니다. 과거 개발 커밋은 [Git 번들](checkpoints/v0.3.3/README.md)로 복원할 수 있습니다. [v0.3.3 엔진별 실험](verification/033/README.md), [v0.3.2 기준 실험](verification/032-next/README.md)
 
-## 개발판에서 학과 추천과 수혜 이력 확인하기
+## 학과 추천과 수혜 이력 확인하기
 
-개발 소스에서는 이수한 직무교육과 이전 장학금을 개인 기기에 기록해 다음 공고에 다시 쓸 수 있습니다. 학과 추천이 필수인 공고를 찾으면 추천을 받기 전과 받은 뒤의 자격을 구분합니다. 공개 v0.4.0 설치 안내는 위와 같습니다. [개발판 자격 기록 사용법](docs/QUALIFICATION-READINESS.md)
+v0.4.2에서는 이수한 직무교육과 이전 장학금을 개인 기기에 기록해 다음 공고에 다시 쓸 수 있습니다. 학과 추천이 필수인 공고라면 추천을 받기 전과 받은 뒤의 자격을 구분합니다. 과거 시점의 자격을 조회할 때는 해당 시점까지 확인한 기록과 효력 시작일을 함께 살핍니다. [자격 기록 사용법](docs/QUALIFICATION-READINESS.md)
 
 ## 개발과 검증
+
+개발과 팀 협업의 기준 브랜치는 `main`입니다. 장학 자격의 실험용 거절 정책은 기본 설정에서 꺼져 있습니다. 개발판에서 모델이 제안한 자격 조건을 원문과 대조한 결과, 튜닝 자료 260쌍의 판정은 그대로였습니다. 검토 중인 조건으로 자동 탈락시키지 않습니다. [개발 현황](docs/CURRENT_STATE.md), [실험 결과와 한계](verification/semantic-042/README.md), [v0.4.1rc2의 설치와 복원](docs/RELEASE-0.4.1rc2.md)
 
 v0.4.0은 macOS에서 GitHub 배포본으로 신규 설치와 업데이트를 확인했습니다. Work에서 공식 채용 공고 URL과 짧은 요청만으로 지원 서류 준비 도구를 선택했습니다. Windows, Ubuntu, macOS의 GitHub 실행기에서는 합성 채용 양식을 검증했습니다. 개인 Windows 및 Ubuntu 장비의 실제 AI 앱 조합, 실제 채용 사이트 입력과 사용자 시간 절감은 미검증입니다. [다운로드본 검증](verification/copilot-040/public-release/README.md), [Work의 자연어 요청](verification/copilot-040/final-client/README.md), [장비별 검증 범위](docs/DEVICE-VERIFICATION.md)
 

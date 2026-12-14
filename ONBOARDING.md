@@ -6,7 +6,7 @@
 
 ## 팀원 첫 검증
 
-v0.4.0의 새 설치에는 [공식 알파 설치 절차](docs/RELEASE-0.4.0.md)를 사용한다. 장비별 검증은 [버전별 실행 안내](docs/DEVICE-VERIFICATION.md)에서 대상 커밋을 먼저 확인한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.
+v0.4.2의 새 설치에는 [공식 알파 설치 절차](docs/RELEASE-0.4.2.md)를 사용한다. 장비별 검증은 [버전별 실행 안내](docs/DEVICE-VERIFICATION.md)에서 대상 커밋을 먼저 확인한다. 제품 커밋, Python ABI, 자료의 SHA-256과 최초 실패 단계가 JSON에 남는다. 독립 장학금 정답은 담당자가 따로 보관하며 [평가 계약](benchmarks/scholarship/RC4-INDEPENDENT.md)에 따라 예측 이후 채점한다.
 
 ## 팀원 검증 순서
 

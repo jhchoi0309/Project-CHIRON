@@ -1,0 +1,66 @@
+{
+  "source": "403e6256f892f8ab906d6b533f1f0dcedd075729",
+  "tree": "88ce32b13657561b8d8d15cfd93dbc3183a44601",
+  "counts": {
+    "metadata": 1,
+    "allowed": 10,
+    "root_alias": 10,
+    "invalid_arguments": 24,
+    "invalid_frame": 21,
+    "corrupt_handler": 9,
+    "source_mutation": 5,
+    "invalid_header": 5,
+    "invalid_route": 3,
+    "health": 3,
+    "correlation_id": 3,
+    "init": 1,
+    "accept_text": 1
+  },
+  "cases": {
+    "national_aid": {
+      "tool": "find_official_notices",
+      "sha256": "4b0daf56a7f63cd7c9b35bf3fefb4ad86a43d41a324d7dd5086f031a89d1bf7a"
+    },
+    "university_scholarships": {
+      "tool": "find_official_notices",
+      "sha256": "f4123cb1f2c4f65ab0ebcd6993685c863dfa8a33cb556cbaef53fc755ade53e8"
+    },
+    "internships": {
+      "tool": "find_official_notices",
+      "sha256": "8a521ffeecf0a869d4fe995d77e2fe47f8752f1802f9b19cee0ebd23203bcfdd"
+    },
+    "employment": {
+      "tool": "find_official_notices",
+      "sha256": "53d1a6748395f6c26016de8a06da9fb2befa3a7323515a48df39b2fd9fbe4b47"
+    },
+    "missing_letter": {
+      "tool": "check_synthetic_readiness",
+      "sha256": "f57bfa4afaae1f701d8330d650a64fbb3750a0c14112809de742c62988f9c772"
+    },
+    "verified_letter": {
+      "tool": "check_synthetic_readiness",
+      "sha256": "68b61beab6dea91761649a7247c732e6be4be48eac229b038c6f7b1c34e4ddd8"
+    },
+    "revised_notice": {
+      "tool": "check_synthetic_readiness",
+      "sha256": "edefa0679659fedf85b04fdacd067f66f940b125d005bc7d60332e27c3ebfd01"
+    },
+    "missing_attachment": {
+      "tool": "check_synthetic_readiness",
+      "sha256": "80ca874b0cfb4dcfd9584ce75f28fa5a7fe4a3eb5efae3c60eaf1a3900a10371"
+    },
+    "quality_engineer": {
+      "tool": "prepare_synthetic_application",
+      "sha256": "9113bd1b6e0aaacd5fcbe6a94fee23d28b7546d864e0bcba9afa069056ec9bb1"
+    },
+    "customer_support": {
+      "tool": "prepare_synthetic_application",
+      "sha256": "c86e05136958ca0b7165719ce13b58feb9487dab0a3f021a1758fa9fac4f2d35"
+    }
+  },
+  "transport": "메모리 내 Uvicorn 및 h11. 빌더 운영 호출 제외",
+  "http_requests": 96,
+  "marker_reflections": 0,
+  "synthetic_answer_lines_checked": 10,
+  "checked_at_kst": "2026-12-08T22:08+09:00"
+}

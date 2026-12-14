@@ -1,0 +1,32 @@
+{
+  "base": "fb121faf5df2a1585300369efe80697529b8ae76",
+  "head": "6484c3fc2c9af56a2ec22976466954454926f17b",
+  "tree": "a4e1063c606b72741ca9827ce90631f7358431d4",
+  "suite": {
+    "ok": true,
+    "ran": 794,
+    "passed": 791,
+    "skipped": [
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_linux_existing_attributes_survive_register_and_remove",
+        "reason": "Linux extended attribute test"
+      },
+      {
+        "test": "tests.test_client_config.ClientConfigTests.test_windows_explicit_dacl_survives_register_and_remove",
+        "reason": "Windows DACL test"
+      },
+      {
+        "test": "tests.test_windows_private_permissions.WindowsOwnerOnly.test_replace_explicit_ace_and_inherit_single_owner",
+        "reason": "Windows DACL test"
+      }
+    ],
+    "unexpected_skips": [],
+    "failures": [],
+    "expected_failures": [],
+    "unexpected_successes": []
+  },
+  "documents": 207,
+  "local_links": 2326,
+  "scanned_new_blobs": 5,
+  "ruff": "ruff 0.16.9"
+}

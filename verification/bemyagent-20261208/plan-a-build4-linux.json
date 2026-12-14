@@ -1,0 +1,61 @@
+{
+  "id": 147442239735,
+  "name": "candidate",
+  "status": "completed",
+  "conclusion": "success",
+  "run_id": 48056204807,
+  "logs_url": null,
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Build the exact Linux candidate with the pinned public wheel",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Verify the source, transport, and Copilot boundaries without network",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Verify the candidate from a Linux loopback client",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Report container startup results",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Post Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 12
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 13
+    }
+  ],
+  "head_sha": "5d642cb6d780acd17232ed3fbd76f58a7cb99f76",
+  "tree": "a4e1063c606b72741ca9827ce90631f7358431d4",
+  "url": "https://github.com/jhchoi0309/Project-CHIRON/actions/runs/48056204807/job/147442239735"
+}

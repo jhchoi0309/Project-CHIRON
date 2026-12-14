@@ -1,26 +1,12 @@
 # CHIRON 설치
 
-[v0.4.2.dev0 개발판](RELEASE-0.4.2.dev0.md)은 자격 기록의 판정 시각과 공고 본문 검토 경로를 시험하는 버전입니다. 기본 설치 대상은 공개판 v0.4.0입니다.
+## v0.4.2 Public Alpha
 
-v0.4.1rc2를 시험하려면 별도로 받은 설치 ZIP의 SHA-256을 확인한 뒤 파일 경로를 직접 지정하세요. 일반 설치와 업데이트에는 공개판 v0.4.0을 사용합니다. [후보 설치와 복원](RELEASE-0.4.1rc2.md)
+[GitHub 릴리스](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2)에서 설치와 업데이트에 쓰는 `project-chiron-v0.4.2.zip`을 확인하세요. 설치 도구는 ZIP의 SHA-256을 대조하고 파일 안의 제품 커밋이 태그와 일치하는지 검사합니다. 소스 압축 파일과 팀의 내부 QA 키트는 개발과 검증에 사용합니다.
 
-## v0.4.0 Public Alpha 설치
+Python 3.12 이상과 사용자에게 쓰기 권한이 있는 로컬 디스크가 필요합니다. 기본 설치는 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고 현재 앱에 `chiron-mcp`를 연결합니다. 공고는 로컬 stdio에서 공개 읽기 도구로 조회합니다. 소유자가 허용한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [선택형 HTTP 연결](REMOTE-MCP.md)
 
-선택 기능 설치 전에는 출력용 문서 패키지와 브라우저 구성요소의 기록을 따로 확인할 수 있다. macOS arm64에서 검사한 wheel 9개와 별도 브라우저 해시, 공식 배포본 대조 및 해시 지정 오프라인 설치 결과를 보관했다. [선택 패키지 지문과 SBOM](../verification/copilot-040/dependencies/README.md)
-
-서류 작성에는 전용 가상환경에 `application-documents`를 설치합니다. 개인 AI에서 사용할 때는 `mcp` 옵션도 필요합니다. Python 3.12 이상과 한글 글꼴을 준비하세요. [설치 명령과 선택 기능](RELEASE-0.4.0.md), [포트폴리오 등록 절차](OWNER-APPLICATION-PILOT.md)
-
-일반 설치와 업데이트에 쓰는 파일은 `project-chiron-v0.4.0.zip`입니다. 제품 커밋은 `2d0d301`, 설치 ZIP의 SHA-256은 `48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4`입니다.
-
-## 설치 후 실제 공고 받기
-
-설치 예제는 합성 공고 한 건입니다. v0.4.0에서 공식 게시판의 공고를 받으려면 설치 폴더에서 `sh install.sh refresh-public`을 실행하세요. Windows 명령과 실패 시 재시도 기준은 [실시간 수집](LIVE-COLLECTION.md)에 있습니다.
-
-[v0.4.0 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)의 태그와 파일 지문을 확인한 뒤 공개용 ZIP을 사용하세요. 같은 이름의 내부 QA ZIP은 팀의 실장비 검증에 사용합니다.
-
-v0.4.0은 로컬 stdio와 공개 읽기 도구를 기본으로 설치합니다. 승인한 개인 클라이언트는 같은 데이터 폴더를 사용합니다. MCP 환경의 `chiron-remote-mcp`와 `chiron-remote-grant`는 선택 기능입니다. [공용 로컬 메모리](LOCAL-MEMORY.md), [로컬 HTTP](REMOTE-MCP.md)
-
-Python 3.12 이상과 사용자 쓰기 권한이 있는 로컬 디스크가 필요합니다. 일반 설치는 CHIRON 전용 가상환경에 MCP SDK와 PDF 파서를 설치하고, 설치한 배포본의 표본으로 시작합니다. 공개 배포본은 장학금 합성 예시 1건을, 전체 검증 키트는 과거 공고 218건을 사용합니다. AI 클라이언트에 등록하려면 해당 클라이언트를 명령에 지정합니다. 등록된 MCP 서버 이름은 `chiron-mcp`입니다.
+PDF와 DOCX 서류를 직접 만들려면 한글 글꼴과 `application-documents` 의존성이 필요합니다. [선택 기능 설치](RELEASE-0.4.2.md), [포트폴리오 등록](OWNER-APPLICATION-PILOT.md), [v0.4.0 선택 패키지 검증 기록](../verification/copilot-040/dependencies/README.md)
 
 ## 빠른 시작
 
@@ -31,7 +17,13 @@ https://github.com/jhchoi0309/Project-CHIRON
 이 저장소의 CHIRON 스킬과 MCP를 설치하고 현재 사용 중인 AI에 연결해 줘.
 ```
 
-게시 후 최신 `main`의 설치 도구에서는 `python scripts/fetch_release.py --output-dir ./chiron-download`로 v0.4.0을 받습니다. 제품 태그나 이전 체크아웃에서는 버전을 명시해 `python scripts/fetch_release.py --tag v0.4.0 --output-dir ./chiron-download`를 실행하세요. 검증한 ZIP을 풀어 새 설치를 진행합니다. 기존 설치를 업데이트할 때에는 받은 ZIP을 `update --source`에 지정합니다. [업데이트와 데이터 보존](UPDATE-AND-UNINSTALL.md), [에이전트용 지침](AGENT-INSTALL.md), [English installation](installation/EN.md)
+신뢰하는 소스 폴더에서 아래 명령을 실행하세요. 출력의 `status`가 `verified`이고 `tag`가 `v0.4.2`인지 확인합니다. 설치 파일을 받을 수 없으면 기존 설치를 유지하세요.
+
+```sh
+python scripts/fetch_release.py --tag v0.4.2 --output-dir ./chiron-download
+```
+
+처음 설치할 때는 검증한 ZIP을 새 폴더에 풀고 그 안의 `project-chiron` 폴더에서 아래 명령을 실행합니다. 업데이트할 때는 기존 설치 경로와 데이터 폴더를 확인한 뒤 원본 ZIP을 `update --source`에 지정합니다. [업데이트와 데이터 보존](UPDATE-AND-UNINSTALL.md), [에이전트용 지침](AGENT-INSTALL.md), [English installation](installation/EN.md)
 
 **설치 관리자 경로.** 현재 앱 하나에 공개 MCP와 설치 스킬을 연결합니다. 먼저 아래 미리보기로 대상 앱과 범위를 확인합니다. 일반적인 개인 설치는 사용자 범위를 선택합니다. 프로젝트에만 연결할 때는 `--scope project --project-dir "프로젝트 경로"`를 사용하세요.
 
@@ -119,3 +111,7 @@ sh install.sh install --client codex --client claude --scope project --project-d
 다른 위치를 선택했다면 매번 같은 `--prefix`를 전달합니다. 동일 wheel과 프로필로 다시 설치하면 기존 세대를 재사용합니다. `CHIRON_FREEZE=1`에서 `status`와 `doctor`는 실행할 수 있습니다. 변경 작업은 동결을 해제한 뒤 실행합니다.
 
 제거 시 사용자 데이터, 공개 DB 백업, 수정했거나 따로 추가한 파일을 보존합니다. 실행 런처 자체를 다시 만들어야 할 때 기존 디렉터리 전체는 결과의 `launcher_backup` 경로에 남습니다. 중단된 전환은 다음 변경 명령이 재개하거나 검증된 이전 실행 환경으로 되돌립니다. 스키마가 이미 진행돼 이전 실행 환경으로 안전하게 돌아갈 수 없으면 `recovery_pending`을 표시합니다. 이 경우 원인을 해결한 뒤 `repair`를 다시 실행합니다. SQLite의 최신 사용자 변경을 덮어쓰는 방식으로 복구하지 않습니다.
+
+## 설치 후 실제 공고 받기
+
+새로 설치하면 합성 장학 공고 한 건으로 연결을 시험합니다. 공식 게시판에서 공고를 받으려면 압축을 푼 폴더에서 macOS와 Linux는 `sh install.sh refresh-public`, Windows는 `py -3 scripts/install.py refresh-public`을 실행하세요. 최초 설치 때 별도 경로를 지정했다면 같은 `--prefix` 값을 사용합니다. [실시간 수집과 재시도](LIVE-COLLECTION.md)

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "notice_id": "7914",
+      "category": "competition",
+      "title": "제 3회 스마트그리드 아이디어 공모전",
+      "publisher": "한국스마트그리드협회",
+      "official_url": "https://www.ksga.org/web/Board/7914/detailView.do",
+      "source_id": "snapshot:ksga:20261209",
+      "published_at": "2026-11-19",
+      "starts_at": "2026-11-16",
+      "deadline_at": "2026-12-24T14:59:59+09:00",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "smart_grid_topic",
+        "application_form"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "UNVERIFIED"
+    },
+    {
+      "notice_id": "smartcity-ai-2026",
+      "category": "competition",
+      "title": "2026 국가시범도시 AI 아이디어·기술 공모전",
+      "publisher": "스마트도시협회",
+      "official_url": "https://smartcity-ai.kr/",
+      "source_id": "snapshot:smartcity-ai:20261209",
+      "published_at": "2026-11-16",
+      "starts_at": "2026-11-16",
+      "deadline_at": "2026-12-14T18:00:00+09:00",
+      "attachment_status": "not_checked",
+      "requirements": [
+        "smart_city_track",
+        "application_form"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "21530",
+      "category": "extracurricular",
+      "title": "2027년 한국장학재단 창업기숙사 입주생 모집 안내",
+      "publisher": "한국장학재단",
+      "official_url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&seqNo=21530",
+      "source_id": "snapshot:kosaf:20261209",
+      "published_at": "2026-11-25",
+      "starts_at": "2026-11-27T09:00:00+09:00",
+      "deadline_at": "2026-12-22T18:00:00+09:00",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "startup_dorm_enrollment",
+        "startup_dorm_age",
+        "startup_dorm_documents"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "duru-186034",
+      "category": "extracurricular",
+      "title": "제12기 고용·산재보험 바로알리미 모집",
+      "publisher": "근로복지공단",
+      "official_url": "https://www.insurancesupport.or.kr/bbs/bbs_view.php?Vert=&bbs_data=aWR4PTE4NjAzNCZzdGFydFBhZ2U9Jmxpc3RObz0mdGFibGU9JmNvZGU9bmV3cyZzZWFyY2hfaXRlbT0mc2VhcmNoX29yZGVyPSZjYXRlX25hbWU9",
+      "source_id": "snapshot:duru-insurance:20261209",
+      "published_at": "2026-11-30T13:41:00+09:00",
+      "starts_at": "2026-12-01",
+      "deadline_at": "2026-12-21",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "insurance_ambassador_age",
+        "insurance_ambassador_exclusions",
+        "application_form"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "307616",
+      "category": "internship",
+      "title": "한국원자력안전기술원 2027년 1차 청년인턴 공개채용 공고",
+      "publisher": "한국원자력안전기술원 / 잡알리오 기관 공시",
+      "official_url": "https://job.alio.go.kr/recruitview.do?idx=307616",
+      "source_id": "snapshot:alio-kins:20261209",
+      "published_at": "2026-11-30",
+      "starts_at": "2026-11-30",
+      "deadline_at": "2026-12-15T12:00:00+09:00",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "kins_intern_history",
+        "degree_requirement",
+        "full_time_availability"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "mabik-2027-01",
+      "category": "employment",
+      "title": "국립해양생물자원관 2027년 제1차 신규직원 제한경쟁 채용 공고",
+      "publisher": "국립해양생물자원관",
+      "official_url": "https://mabik.re.kr/bbs/BBSMSTR_000000000343/view.do?nttId=B000000015338Lf0aV2",
+      "source_id": "snapshot:mabik:20261209",
+      "published_at": "2026-12-01",
+      "starts_at": "2026-12-01",
+      "deadline_at": "2026-12-15T13:00:00+09:00",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "restricted_recruitment_track",
+        "application_form"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "22012966",
+      "category": "internship",
+      "title": "2026년 12월 캐논코리아 신입사원 채용 인턴전형(채용연계형)",
+      "publisher": "캐논코리아 / 롯데그룹 채용",
+      "official_url": "https://recruit.lotte.co.kr/apply/announcement/detail/22012966",
+      "source_id": "snapshot:lotte-canon-korea:20261209",
+      "published_at": null,
+      "starts_at": "2026-12-01T10:00:00+09:00",
+      "deadline_at": "2026-12-15T18:00:00+09:00",
+      "attachment_status": "not_listed",
+      "requirements": [
+        "canon_degree",
+        "canon_intern_schedule",
+        "canon_multiple_applications"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    },
+    {
+      "notice_id": "bor-1264",
+      "category": "competition",
+      "title": "제30회 보령머드축제 공식 포스터 디자인 공모전",
+      "publisher": "보령축제관광재단",
+      "official_url": "https://mudfestival.or.kr/foundation/board/read?boardManagementNo=1&boardNo=1264&level=2&menuNo=6&page=41&searchCategory=2&searchType=title&searchWord=",
+      "source_id": "snapshot:boryeong-festival:20261209",
+      "published_at": "2026-11-18",
+      "starts_at": "2026-11-18",
+      "deadline_at": "2026-12-18T18:00:00+09:00",
+      "attachment_status": "listed_not_checked",
+      "requirements": [
+        "poster_design_documents"
+      ],
+      "observed_at": "2026-12-09T15:30:09+09:00",
+      "eligibility_status": "PARTIAL"
+    }
+  ]
+}

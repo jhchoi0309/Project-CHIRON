@@ -14,12 +14,12 @@ v0.3.3 개발 커밋 `0310085`의 Mac 설치 시험에서는 v0.3.1의 공개 �
 
 저장소 링크와 함께 “CHIRON을 최신 검증 버전으로 업데이트해 줘. 기존 개인 데이터를 보존하고 정상 작동 여부까지 확인해 줘.”라고 요청하세요. 현재 설치의 버전, 설치할 때의 prefix와 데이터 경로부터 확인합니다. 설치된 릴리스가 이미 최신이면 상태와 연결을 검사합니다. 현재 설치가 게시된 후보보다 앞선다면 유지하고 비교한 버전을 알려드립니다.
 
-공개 알파 채널은 GitHub의 게시된 v0.4.0 사전 릴리스를 사용합니다. 최신 `main`에서 `python scripts/fetch_release.py --output-dir ./chiron-download`를 실행합니다. v0.4.0 제품 태그 또는 이전 체크아웃에서 실행할 때에는 `--tag v0.4.0`을 명시합니다. 검증 결과의 `prerelease`, 태그 커밋, ZIP 경로와 SHA-256을 확인하세요. [공식 배포 파일](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.0)
+[v0.4.2 공개 알파](https://github.com/jhchoi0309/Project-CHIRON/releases/tag/v0.4.2)의 설치 파일은 신뢰한 소스 폴더에서 `python scripts/fetch_release.py --tag v0.4.2 --output-dir ./chiron-download`로 받습니다. 출력에서 `status`가 `verified`인지 확인하고 `prerelease`, 태그 커밋, ZIP 경로와 SHA-256을 기록하세요.
 
-같은 설치 prefix, 데이터 폴더와 클라이언트 범위를 사용합니다. `update`에는 새 ZIP 경로를 지정해야 합니다. 소스를 생략하면 기존 설치에 기록된 소스를 사용합니다. 다음 예에서 ZIP의 경로와 기존 설치 옵션을 자신의 환경에 맞추세요. 먼저 `--yes`를 `--dry-run`으로 바꿔 경로와 버전을 확인합니다.
+같은 설치 prefix, 데이터 폴더와 클라이언트 범위를 사용합니다. 소스를 생략하면 기존 설치에 기록된 소스를 사용합니다. 아래 명령의 `ZIP_SHA256`을 검증 결과의 `zip_sha256` 값으로 바꾸고 설치 경로와 옵션을 확인하세요. 미리보기가 맞으면 `--dry-run`을 `--yes`로 바꿔 적용합니다.
 
 ```sh
-python scripts/install.py update --source ./chiron-download/project-chiron-v0.4.0.zip --sha256 48afe7629ca176fc3a0d6c5fd8c0f2b2ce9f0de3b0a54864bb0b95e9a56b75b4 --yes
+python scripts/install.py update --source ./chiron-download/project-chiron-v0.4.2.zip --sha256 ZIP_SHA256 --dry-run
 ```
 
 설치에 사용한 `scripts/install.py`와 같은 `--prefix`를 사용하세요. Windows에서는 아래 `python`을 `py -3`으로 바꿀 수 있습니다. 새 릴리스는 팀에서 승인한 배포 경로나 기존 권한이 있는 Git 저장소에서 받습니다.

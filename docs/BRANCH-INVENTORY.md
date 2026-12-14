@@ -1,5 +1,36 @@
 # 개발 브랜치와 복구 이력 인벤토리
 
+## 2026년 12월 14일 v0.4.2 통합
+
+작업을 시작할 때 [원격 브랜치별 마지막 커밋](../verification/release-042/branches.json)을 기록했다. `main`의 `bf3f45b`에 작업 브랜치 40개 중 22개가 이미 포함돼 있었다. 나머지 18개는 아래 커밋과 선행 이력을 통합한다. 외부 포크의 초안 #21과 #52는 이 목록에 속하지 않는다.
+
+| 원본 커밋 | 통합 범위 |
+| --- | --- |
+| `0019d0b` | 공모전 검증 기록, 기획서 대조와 영상 원고 |
+| `96dc7a1` | v0.4.0 build.3부터 build.5까지의 오류 처리, 응답 대조와 합성 지원서 검증 |
+| `114cbbf`, `db6f458` | 공고 15건, 스캐너, 공개 HTTP 프로필의 입력과 출력 검사, 날짜 근거 |
+| `ae0acd1` | 기존 일곱 도구 계약, 응답 크기와 공식 자료의 근거 검사 |
+| `79d680d`, `4759f44`, `21ef20a` | 전송용 번들, 복구와 0.4.1rc2 배포 검사 이력. 일회성 워크플로와 중복 번들은 각 커밋에서 보존한다. |
+
+### 공모전 후보 재현
+
+루트 Dockerfile은 v0.4.0 build.5를 사용한다. 로컬 v0.4.2에서는 [다섯 도구](../deploy/contest042/README.md), [스캐너](../deploy/contest_scan/README.md)와 일곱 도구를 각각 검사할 수 있다. 배포용 설치 ZIP은 공모전용 자료와 서버를 포함하지 않는다. 공모전의 빌드 제외 규칙과 고정 지문 검사는 판본별로 다르므로 해당 커밋의 Dockerfile과 워크플로를 함께 사용한다.
+
+| 후보 | 고정 소스와 빌드 설정 |
+| --- | --- |
+| 전체 | [5840621](https://github.com/jhchoi0309/Project-CHIRON/tree/5840621308075b8cace9e92b5d7d44dd462ca8bc) |
+| 스캐너 | [42aa758](https://github.com/jhchoi0309/Project-CHIRON/tree/42aa7582a8872e36b958ea8b5da74006abc715ab) |
+| 호환판 | [114cbbf](https://github.com/jhchoi0309/Project-CHIRON/tree/114cbbf20b253539aa738d7e9b0de5015d56a3ce) |
+| 일곱 도구 | [ae0acd1](https://github.com/jhchoi0309/Project-CHIRON/tree/ae0acd18f44aa32a22c25e6846ded84e56808216) |
+
+이전 후보를 살펴보려면 새 경로에 해당 커밋을 펼친다. 아래 예시는 전체 후보를 선택한다.
+
+```sh
+git worktree add --detach ../chiron-contest3 5840621308075b8cace9e92b5d7d44dd462ca8bc
+```
+
+아래는 각 날짜에 확인한 브랜치 상태다.
+
 ## 12월 6일 모델 제안 검증
 
 PR #36을 병합한 `main`의 `db984f9`에서 원격 브랜치 24개를 확인했다. `research/semantic-evidence-042`는 이번 검증과 PR에만 쓴다. 기존 복구 이력과 검증 이력, Builder 브랜치를 유지한다. [제품과 검증 내역](handoffs/2026-12-06-semantic.md)
